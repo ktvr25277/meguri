@@ -1,6 +1,6 @@
 // 味の計算(ブラウザの中だけで行う)。6つの味 [華やか, 芳醇, 重厚, 穏やか, ドライ, 軽快] を、
 // 全国の平均と散らばりで「標準化」して比べます(軸ごとに値の幅が違うため)。
-import { t } from './i18n.js?v=20261213f';
+import { t } from './i18n.js?v=20261213h';
 const AX = 6;
 let ST = null, BR = [];
 const day = () => Math.floor(Date.now() / 864e5);
@@ -42,7 +42,7 @@ export const MOODS = [
 const avg = (z, ix) => ix.reduce((s, i) => s + z[i], 0) / (ix.length || 1);
 export function moodPicks(id, n = 8, pref = null) {
   const m = MOODS.find(x => x.id === id); if (!ST || !m) return [];
-  const sc = BR.filter(b => !pref || b.d.p === pref).map(b => ({ b, s: avg(b.z, m.pos) - 0.5 * avg(b.z, m.neg) })).sort((a, b) => b.s - a.s);
+  const sc = BR.filter(b => !pref || pref.has(b.d.p)).map(b => ({ b, s: avg(b.z, m.pos) - 0.5 * avg(b.z, m.neg) })).sort((a, b) => b.s - a.s);
   const out = [], kura = new Set();
   for (const o of sc) { if (kura.has(o.b.d.k)) continue; kura.add(o.b.d.k); out.push(o.b); if (out.length >= n) break; }
   return out;
@@ -50,7 +50,7 @@ export function moodPicks(id, n = 8, pref = null) {
 
 // 今日の一本(日付で決まる。味データのある蔵からひとつ)
 export function todayPick(pref = null) {
-  if (!ST) return null; const pool = pref ? BR.filter(b => b.d.p === pref) : BR; if (!pool.length) return null;
+  if (!ST) return null; const pool = pref ? BR.filter(b => pref.has(b.d.p)) : BR; if (!pool.length) return null;
   const r = rnd(day() * 7919 + 13); return pool[Math.floor(r() * pool.length)];
 }
 

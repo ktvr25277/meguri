@@ -400,3 +400,5 @@ body{line-break:strict;word-break:auto-phrase}
 /* 低めのタイル(新しい醸造所・人気のビール) */
 .tile2.rec .t2-body{padding:10px 12px;gap:0}.tile2.rec .t2-name{font-size:15px}.tile2.rec .rec-ym{margin:2px 0}.tile2.rec .t2-one{font-size:12.5px}
 .scope{font-size:13px;font-weight:700;color:#8a4a00;margin-right:4px}
+.chip.prefsel{appearance:auto;padding:0 12px;height:44px;font:inherit;font-weight:700;cursor:pointer;max-width:100%}
+.chip[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--b-dk,#17624f)}

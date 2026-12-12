@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213f';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213f';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213f';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213f';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213f';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213f';
+import { state, toggleFav, setVote } from './store.js?v=20261213h';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213h';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213h';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213h';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213h';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213h';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -238,8 +238,8 @@ function popular(ctx) {
   if (data.rank) {
     root.append(keyline());
     const box = h('div', { class: 'tiles2' });
-    const P = state.pref, top = data.rank.top.filter(o => { const d = data.byKey.get(o.k); return d && (!P || d.p === P); });
-    if (P && !top.length) { root.append(h('p', { class: 'lead' }, t('pop.pref.none', { p: prefName(P) }))); const bs = prefBrands(P, 4); if (bs.length) root.append(h('div', { class: 'tiles2' }, bs.map(b => brandTile(ctx, b)))); }
+    const P = SCOPE, top = data.rank.top.filter(o => { const d = data.byKey.get(o.k); return d && (!P || P.has(d.p)); });
+    if (P && !top.length) { root.append(h('p', { class: 'lead' }, t('pop.pref.none', { p: SCOPE_LABEL }))); const bs = [...P].flatMap(p => prefBrands(p, Math.ceil(4 / P.size))).slice(0, 4); if (bs.length) root.append(h('div', { class: 'tiles2' }, bs.map(b => brandTile(ctx, b)))); }
     top.slice(0, ctx.popN()).forEach(o => { const d = data.byKey.get(o.k); if (d) box.append(brandTile(ctx, { n: o.n, d, f: o.f, s: o.s, r: o.r })); });
     root.append(box);
     if (top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
@@ -254,8 +254,8 @@ let moodSel = 'fruity';
 function taste(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   if (!tasteReady()) return root;
-  const P = state.pref, tp = todayPick(P);
-  if (P && !tp) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: prefName(P) }))); return root; }
+  const P = SCOPE, tp = todayPick(P);
+  if (P && !tp) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL }))); return root; }
   if (tp) root.append(h('div', { class: 'today' }, h('div', { class: 'tdt' }, h('b', {}, t('taste.today')), h('span', {}, t('taste.today.d'))), h('div', { class: 'tiles2 one' }, brandTile(ctx, tp))));
   root.append(h('p', { class: 'lead' }, t('taste.pick')),
     h('div', { class: 'moods', role: 'group' }, MOODS.map(m => h('button', { class: 'mood' + (m.id === moodSel ? ' on' : ''), 'aria-pressed': String(m.id === moodSel), onclick: () => { moodSel = m.id; ctx.actions.refresh(); } },
@@ -323,8 +323,8 @@ function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
   const box = h('div', { class: 'tiles2', id: 'tiles-tips' });
-  const works = data.works.filter(o => { const d = o.k && data.byKey.get(o.k); return !state.pref || (d && d.p === state.pref); });
-  if (state.pref && !works.length) root.append(h('p', { class: 'lead' }, t('scope.none', { p: prefName(state.pref) })));
+  const works = data.works.filter(o => { const d = o.k && data.byKey.get(o.k); return !SCOPE || (d && SCOPE.has(d.p)); });
+  if (SCOPE && !works.length) root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL })));
   works.forEach(o => {
     const d = o.k && data.byKey.get(o.k);
     box.append(h('button', { class: 'tile2 tip ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
@@ -369,9 +369,9 @@ function similar(ctx, arr) {
 // ---- 画面: 新しい醸造所(ビール) ----
 const openYm = y => y && y.length >= 6 ? t('recent.ym', { y: y.slice(0, 4), m: String(+y.slice(4, 6)) }) : '';
 function recent(ctx) {
-  const { data } = ctx, root = h('div', { class: 'view' }), P = state.pref;
-  const arr = data.items.filter(d => d.t === 'b' && (!P || d.p === P) && d.y && /^\d{6}$/.test(d.y) && d.y <= new Date().toISOString().slice(0, 7).replace('-', '')).sort((a, b) => b.y.localeCompare(a.y)).slice(0, 8);
-  if (!arr.length) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: prefName(P) }))); return root; }
+  const { data } = ctx, root = h('div', { class: 'view' }), P = SCOPE;
+  const arr = data.items.filter(d => d.t === 'b' && (!P || P.has(d.p)) && d.y && /^\d{6}$/.test(d.y) && d.y <= new Date().toISOString().slice(0, 7).replace('-', '')).sort((a, b) => b.y.localeCompare(a.y)).slice(0, 8);
+  if (!arr.length) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL }))); return root; }
   const box = h('div', { class: 'tiles2' });
   arr.forEach(d => box.append(h('button', { class: 'tile2 rec', onclick: () => ctx.actions.select(d.k, true) },
     h('span', { class: 't2-body' },
@@ -384,6 +384,9 @@ function recent(ctx) {
 }
 
 // ---- トップの新着帯(追加から14日だけ出る) ----
+// ---- 表示する場所(全国 / 県 / 現在地周辺)。下の区画はこの範囲だけを出す ----
+let SCOPE = null, SCOPE_LABEL = '';
+export function setScope(set, label) { SCOPE = set; SCOPE_LABEL = label || ''; }
 export function renderNews(ctx) {
   const el = document.getElementById('newsbar'); if (!el) return;
   const list = (ctx.data.news || []).filter(isFresh).slice(0, 4);
@@ -397,7 +400,7 @@ function beerRank(ctx) {
   const rows = [];
   for (const [id, c] of Object.entries(state.totals || {})) {
     if (!id.startsWith('m:')) continue;
-    const d = data.byKey.get(id.slice(2)); if (!d || d.t !== 'b' || (state.pref && d.p !== state.pref)) continue;
+    const d = data.byKey.get(id.slice(2)); if (!d || d.t !== 'b' || (SCOPE && !SCOPE.has(d.p))) continue;
     const like = c[1] || 0, all = (c[1] || 0) + (c[2] || 0) + (c[3] || 0);
     if (like > 0 && all >= 3) rows.push({ d, like, all });
   }
@@ -410,8 +413,8 @@ function beerRank(ctx) {
         h('span', { class: 't2-kura' }, typeTag(o.d), ' ' + prefName(o.d.p)), h('span', { class: 't2-one' }, t('brank.like', { n: o.like, a: o.all }))))));
     root.append(box);
   } else root.append(h('p', { class: 'lead' }, t('brank.empty')));
-  const seed = (data.seed || []).filter(o => { const d = data.byKey.get(o.k); return d && (!state.pref || d.p === state.pref); }).slice(0, 8);
-  if (state.pref && !rows.length && !seed.length) { root.replaceChildren(h('p', { class: 'lead' }, t('scope.none', { p: prefName(state.pref) }))); return root; }
+  const seed = (data.seed || []).filter(o => { const d = data.byKey.get(o.k); return d && (!SCOPE || SCOPE.has(d.p)); }).slice(0, 8);
+  if (SCOPE && !rows.length && !seed.length) { root.replaceChildren(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL }))); return root; }
   if (seed.length) {
     root.append(h('p', { class: 'votehd' }, t('brank.seed')));
     const box = h('div', { class: 'tiles2' });

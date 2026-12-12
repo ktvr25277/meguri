@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213f';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213f';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213f';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213f';
-import { MapView } from './map.js?v=20261213f';
-import { initAuth, openAccount } from './auth.js?v=20261213f';
-import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213f';
-import { initTaste } from './taste.js?v=20261213f';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213h';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213h';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213h';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213h';
+import { MapView } from './map.js?v=20261213h';
+import { initAuth, openAccount } from './auth.js?v=20261213h';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213h';
+import { initTaste } from './taste.js?v=20261213h';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -35,7 +35,7 @@ const actions = {
   popMore() { popN += 10; renderSections(); },
   refresh() { renderSections(); },
   goTip(k) { document.getElementById('sec-tips').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => openTip(ctx, k), 350); },
-  pickPref(j) { shown = 12; set({ pref: j, sel: null }); },
+  pickPref(j) { shown = 12; set({ pref: j, user: null, sel: null }); },
   toast(msg) {
     const e = $('toast'); e.textContent = msg; e.hidden = false;
     clearTimeout(actions._tt); actions._tt = setTimeout(() => (e.hidden = true), 2800);
@@ -127,12 +127,27 @@ function renderLegend() {
     h('span', { class: 'lg' }, h('i', { class: 'sample' }, h('i', { class: 'mk mk-s' }), h('b', { class: 'nb' }, '1')), t('legend.n')));
   box.querySelector('.sample .mk').innerHTML = iconSvg('s', 15);
 }
+const NEAR_KM = 50;
+function computeScope() {
+  const u = state.user;
+  if (u && data) {
+    const ps = new Set(); let best = null, bd = 1e9;
+    data.items.forEach(d => { if (d.la == null) return; const k = km(u.lat, u.lon, d.la, d.lo); if (k < NEAR_KM) ps.add(d.p); if (k < bd) { bd = k; best = d; } });
+    if (!ps.size && best) ps.add(best.p);
+    scopeLabelText = t('scope.near') + '(' + [...ps].slice(0, 4).map(prefName).join(state.lang === 'ja' ? '・' : ', ') + (ps.size > 4 ? '…' : '') + ')';
+    setScope(ps, scopeLabelText); return;
+  }
+  if (state.pref) { scopeLabelText = prefName(state.pref); setScope(new Set([state.pref]), scopeLabelText); return; }
+  scopeLabelText = ''; setScope(null, '');
+}
+let scopeLabelText = '';
 const scoped = id => ['recent', 'taste', 'popular', 'beerrank', 'tips'].includes(id);
-function scopeTitle(id) { const base = t('bn.' + id), p = state.pref; if (!p || !scoped(id)) return base; return state.lang === 'ja' ? prefName(p) + 'の' + base : base + ' in ' + prefName(p); }
+function scopeTitle(id) { const base = t('bn.' + id); if (!scopeLabelText || !scoped(id)) return base; const lab = state.user ? t('scope.near') : scopeLabelText; return state.lang === 'ja' ? lab + 'の' + base : base + ' · ' + lab; }
 function renderTypeBar() {
+  computeScope();
   const box = $('typebar'); if (!box) return;
   ['recent', 'taste', 'popular', 'beerrank', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
-  box.replaceChildren(...(state.pref ? [h('span', { class: 'scope' }, t('scope.now', { p: prefName(state.pref) })), h('button', { class: 'chip', onclick: () => actions.pickPref(null) }, t('scope.all'))] : []), h('span', { class: 'tb-l' }, t('typebar.l')));
+  box.replaceChildren(...(scopeLabelText ? [h('span', { class: 'scope' }, t('scope.now', { p: scopeLabelText })), h('button', { class: 'chip', onclick: () => actions.pickPref(null) }, t('scope.all'))] : []), h('span', { class: 'tb-l' }, t('typebar.l')));
   TYPES.forEach(ty => box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
     const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
     if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
@@ -158,8 +173,10 @@ function renderChips() {
       },
     }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, ty.t === 's' && data ? n + ' / ' + data.items.filter(d => d.t === 's').length.toLocaleString() : String(n)) : null));
   });
-  if (FEATURES.geolocate) box.append(h('button', { class: 'chip', onclick: () => actions.locate() },
+  if (FEATURES.geolocate) box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.user), onclick: () => (state.user ? actions.pickPref(null) : actions.locate()) },
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
+  { const sel = h('select', { class: 'chip prefsel', 'aria-label': t('hero.pref'), onchange: e => { const v = e.target.value; if (v === '__') actions.pickPref(null); else { actions.pickPref(v); goMap(); } } }, h('option', { value: '__' }, t('chip.all')), PREFS.map(([j]) => h('option', { value: j }, prefName(j))));
+    sel.value = state.pref && !state.user ? state.pref : '__'; box.append(sel); }
 }
 let panelQ = 0;
 let savedView = null;
@@ -172,6 +189,7 @@ function renderPanel(keep) {
 }
 function renderSections() {
   if (!data) return;
+  computeScope();
   ['recent', 'taste', 'popular', 'beerrank', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
   renderNews(ctx); renderTypeBar(); applyTypeVisibility();
 }
@@ -182,7 +200,7 @@ on(keys => {
   if (!data) return;
   const has = k => keys.includes(k);
   if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); }
-  if (has('pref')) { renderSections(); renderTypeBar(); }
+  if (has('pref') || has('user')) { renderTypeBar(); renderSections(); }
   if (has('types') || has('pref')) {
     updateMap();
     if (has('pref')) {
