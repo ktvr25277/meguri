@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212h';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212h';
-import { nameOf, typeOf, km } from './data.js?v=20261212h';
-import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212h';
+import { state, toggleFav, setVote } from './store.js?v=20261212i';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212i';
+import { nameOf, typeOf, km } from './data.js?v=20261212i';
+import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212i';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -90,9 +90,9 @@ function renderModal() {
 
 export function voteRow(id, ctx) {
   return h('div', { class: 'vrow' }, [1, 2, 3].map(n => {
-    const mine = state.votes[id] === n ? 1 : 0;
+    const mine = state.votes[id] === n ? 1 : 0, tot = (state.totals[id] || {})[n] || 0;
     return h('button', { class: mine ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); renderModal(); } },
-      h('span', {}, t('vote.' + n)), h('b', { class: 'vc' }, String(mine)));
+      h('span', {}, t('vote.' + n)), h('b', { class: 'vc' }, String(Math.max(tot, mine))));
   }));
 }
 

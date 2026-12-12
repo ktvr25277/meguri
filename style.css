@@ -265,3 +265,6 @@ body.noscroll{overflow:hidden}
 .guide li{padding:12px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f1dcae;display:flex;flex-direction:column;gap:2px}
 .guide li b{font-size:14.5px}.guide li span{font-size:13px;color:var(--sub)}
 .hintfav{color:#8a4a00}
+
+.tbtn.on{background:#e8f6f1}
+.em{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;margin:10px 0;border:1.5px solid var(--line);border-radius:12px;font-size:16px}

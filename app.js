@@ -1,10 +1,11 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212h';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212h';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212h';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212h';
-import { MapView } from './map.js?v=20261212h';
-import { VIEWS, h, footer, openTip } from './views.js?v=20261212h';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212i';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212i';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212i';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212i';
+import { MapView } from './map.js?v=20261212i';
+import { initAuth, openAccount } from './auth.js?v=20261212i';
+import { VIEWS, h, footer, openTip } from './views.js?v=20261212i';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -94,6 +95,7 @@ function renderTop() {
   ['popular', 'tips', 'favs'].forEach(id => { const box = $('s-' + id); if (box && !box.firstChild) box.append(img(PHOTOS[id], 1200), credit(PHOTOS[id])); });
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
+function renderLogin() { const b = $('loginbtn'); b.textContent = state.account ? '👤 ' + t('login.me') : t('login.btn'); b.classList.toggle('on', !!state.account); }
 function renderLegend() {
   const box = $('legend'); box.innerHTML = '';
   const item = (code, text) => { const e = h('span', { class: 'lg' }, h('i', { class: 'mk mk-' + code }), text); e.firstChild.innerHTML = iconSvg(code, 15); return e; };
@@ -149,6 +151,7 @@ on(keys => {
   if (has('sel')) map.setSelected(state.sel);
   if (has('user')) map.setUser(state.user);
   if (has('lang')) { renderTop(); renderChips(); renderLegend(); renderSections(); }
+  if (has('account') || has('lang')) renderLogin();
   if (has('favs') || has('votes') || has('lang')) renderSections();
   schedulePanel(has('favs') || has('votes'));
 });
@@ -180,6 +183,8 @@ async function start() {
   $('loading').remove();
   renderTop(); renderSections();
   map.setLand(data.land);
+  $('loginbtn').onclick = openAccount; renderLogin();
+  initAuth({ toast: m => actions.toast(m) });
   map.setTips(new Set((data.works || []).map(o => o.k))); updateMap(); map.setFavs(state.favs);
   renderChips(); renderLegend();
   map.fitJapan(false);
