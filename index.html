@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12203a">
+<meta name="theme-color" content="#ffffff">
 <title>造り手めぐり 日本のお酒の造り手マップ(クラフトビール・日本酒)</title>
 <meta name="description" content="旅先で、いちばん近いお酒の造り手が一目で分かる地図。日本全国のクラフトビール醸造所と日本酒の蔵を、日本語と英語で探せます。">
 <link rel="canonical" href="https://meguri.bloomsfun.com/">
@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="leaflet.js"></script>
+<script src="leaflet.markercluster.js"></script>
 </head>
 <body>
 <header class="top" id="top">
@@ -21,11 +23,12 @@
 </header>
 
 <section class="hero" id="hero"><div class="wrap">
-  <h1 id="h1"></h1>
-  <p id="hsub"></p>
-  <div class="ctas"><a class="cta" id="cta-go" href="#sec-explore"></a><button class="cta ghost" id="cta-near"></button></div>
-  <div class="prefsel"><select id="pref" aria-label="都道府県"></select></div>
-  <p class="stats" id="stats"></p>
+  <div class="herocard ph" id="herocard"><div class="in">
+    <h1 id="h1"></h1>
+    <p id="hsub"></p>
+    <div class="ctas"><a class="cta" id="cta-go" href="#sec-explore"></a><button class="cta ghost" id="cta-near"></button></div>
+  </div></div>
+  <div class="row2"><select id="pref" aria-label="都道府県"></select><p class="stats" id="stats"></p></div>
 </div></section>
 
 <div class="wrap"><nav class="banners" id="banners" aria-label="機能"></nav></div>
@@ -35,7 +38,7 @@
   <div class="chips" id="chips"></div>
   <div class="mapwrap">
     <div class="stage" id="stage">
-      <canvas id="map" role="img" aria-label="醸造所・酒蔵の地図"></canvas>
+      <div id="map" role="region" aria-label="醸造所・酒蔵の地図"></div>
       <div class="zoom"><button id="zin">+</button><button id="zout">−</button></div>
       <div class="loading" id="loading">読み込み中…</div>
     </div>
@@ -43,9 +46,9 @@
   </div>
 </div></section>
 
-<section class="sec" id="sec-popular"><div class="wrap vwrap"><h2 class="st" id="t-popular"></h2><div id="v-popular"></div></div></section>
-<section class="sec" id="sec-tips"><div class="wrap vwrap"><h2 class="st" id="t-tips"></h2><div id="v-tips"></div></div></section>
-<section class="sec" id="sec-favs"><div class="wrap vwrap"><h2 class="st" id="t-favs"></h2><div id="v-favs"></div></div></section>
+<section class="sec" id="sec-popular"><div class="wrap vwrap"><h2 class="st" id="t-popular"></h2><div class="strip ph" id="s-popular"></div><div id="v-popular"></div></div></section>
+<section class="sec" id="sec-tips"><div class="wrap vwrap"><h2 class="st" id="t-tips"></h2><div class="strip ph" id="s-tips"></div><div id="v-tips"></div></div></section>
+<section class="sec" id="sec-favs"><div class="wrap vwrap"><h2 class="st" id="t-favs"></h2><div class="strip ph" id="s-favs"></div><div id="v-favs"></div></div></section>
 
 <footer class="foot-wrap"><div class="wrap vwrap" id="foot"></div></footer>
 <div class="toast" id="toast" hidden role="status"></div>

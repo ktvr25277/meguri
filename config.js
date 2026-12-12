@@ -22,8 +22,9 @@ export const FEATURES = { geolocate: true, share: true, labels: true };
 // 地図の設定。japan は初期表示で収めたい範囲(経度・緯度)。
 export const MAP = {
   japan: { lon: [122.9, 146.2], lat: [24.0, 45.7] },
-  minW: 0.06, maxW: 40,
-  clusterPx: 42,
+  clusterPx: 46,
+  // 地図の絵(地理院タイル 淡色地図)。Googleマップなどに替えるときは map.js を差し替える。
+  tiles: 'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
 };
 
 // 下のシートの高さ(スマホ)。peek=少しだけ、half=半分、full=ほぼ全部。
@@ -34,4 +35,14 @@ export const SPRITES = {
   beer: { stops: [[0, '#fff6d8'], [0.2, '#ffc062'], [0.45, 'rgba(255,162,31,.85)'], [1, 'rgba(255,154,26,0)']], ink: '#2a1700', dot: '#ffa21f' },
   sake: { stops: [[0, '#ffffff'], [0.2, '#c9f4e8'], [0.45, 'rgba(127,214,189,.85)'], [1, 'rgba(92,200,172,0)']], ink: '#06352a', dot: '#6fd6bd' },
   mix: { stops: [[0, '#ffffff'], [0.25, '#ffe9b0'], [0.5, 'rgba(255,210,120,.8)'], [1, 'rgba(255,200,100,0)']], ink: '#2a1700', dot: '#ffd278' },
+};
+
+// 写真(Unsplashのフリー素材。出典表示は about.html にも載せている)
+const U = id => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&q=70&w=';
+export const PHOTOS = {
+  hero:    { u: U('photo-1612528443849-93d29841db4f'), by: 'Jon Parry', page: 'https://unsplash.com/photos/7NhErt8KytQ', alt: 'クラフトビールの飲み比べ' },
+  explore: { u: U('photo-1766589220777-a4ba921faab6'), by: 'Diego Arenas de Rodrigo', page: 'https://unsplash.com/photos/OTCEgFOCLlI', alt: 'タップから注がれるビール' },
+  popular: { u: U('photo-1722253639683-a68b1a28dcfb'), by: 'Johnny', page: 'https://unsplash.com/photos/E54fb7jv8FM', alt: '新潟の日本酒が並ぶ棚' },
+  tips:    { u: U('photo-1563982546195-cc1678a6ca8b'), by: 'Thyla Jane', page: 'https://unsplash.com/photos/q_LrF-o3XZ0', alt: '明治神宮の酒樽(飾り樽)' },
+  favs:    { u: U('photo-1663060435381-7a3d91a59836'), by: 'monica di loxley', page: 'https://unsplash.com/photos/3Mcn6WhJVds', alt: 'クラフトビールのグラス' },
 };

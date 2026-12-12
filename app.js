@@ -1,8 +1,8 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES } from './config.js';
+import { TYPES, TABS, FEATURES, PHOTOS } from './config.js';
 import { state, on, set, toggleFav, setLang } from './store.js';
 import { t, PREFS, prefName, LANGS } from './i18n.js';
-import { loadAll, typeOf, nameOf } from './data.js';
+import { loadAll, typeOf, nameOf, km } from './data.js';
 import { MapView } from './map.js';
 import { VIEWS, h, footer } from './views.js';
 
@@ -10,6 +10,8 @@ const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
 const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement('span'); e.className = 'ico'; e.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; return e; };
 
+const img = (p, w) => h('img', { src: p.u + w, srcset: [480, 800, 1200, 1800].map(x => p.u + x + ' ' + x + 'w').join(','), sizes: '(min-width:1120px) 1120px, 100vw', alt: p.alt, loading: 'lazy', decoding: 'async' });
+const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'Photo: ' + p.by + ' / Unsplash');
 let data = null, map = null, shown = 12, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
 // ---- 画面から呼ぶ操作 ----
@@ -19,7 +21,7 @@ const actions = {
     if (history.state && history.state.k) history.replaceState({ k }, '', '?k=' + encodeURIComponent(k)); else { history.pushState({ k }, '', '?k=' + encodeURIComponent(k)); pushed = true; }
     set({ sel: k });
     goMap();
-    if (center !== false && d.la != null) requestAnimationFrame(() => map.flyTo(d.lo, d.la, Math.min(map.view.w, 1.0)));
+    if (center !== false && d.la != null) requestAnimationFrame(() => map.flyTo(d.lo, d.la, 12));
   },
   deselect() {
     if (pushed) history.back();                       // 戻るボタンと同じ動き
@@ -40,7 +42,7 @@ const actions = {
   locate() {
     if (!navigator.geolocation) { actions.toast(t('locate.fail')); return; }
     navigator.geolocation.getCurrentPosition(
-      p => { const u = { lat: p.coords.latitude, lon: p.coords.longitude }; set({ user: u, pref: '' }); goMap(); map.flyTo(u.lon, u.lat, 1.4); },
+      p => { const u = { lat: p.coords.latitude, lon: p.coords.longitude }; set({ user: u, pref: '' }); goMap(); map.flyTo(u.lon, u.lat, 11); },
       () => actions.toast(t('locate.fail')), { timeout: 10000, maximumAge: 60000 });
   },
 };
@@ -48,8 +50,8 @@ const actions = {
 const ctx = {
   get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions,
   inView() {
-    const v = map.view;
-    return map.inView().sort((a, b) => Math.hypot(a.X - v.cx, a.Y - v.cy) - Math.hypot(b.X - v.cx, b.Y - v.cy));
+    const c = map.center();
+    return map.inView().sort((a, b) => km(c.la, c.lo, a.la, a.lo) - km(c.la, c.lo, b.la, b.lo));
   },
 };
 
@@ -75,9 +77,11 @@ function renderTop() {
     const c = ty => data.items.filter(d => d.t === ty).length;
     $('stats').textContent = t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length });
   }
+  const hc = $('herocard'); if (!hc.querySelector('img')) hc.prepend(img(PHOTOS.hero, 1200), credit(PHOTOS.hero));
   const nav = $('banners'); nav.innerHTML = '';
-  TABS.forEach(tb => nav.append(h('a', { class: 'bn' + (tb.id === 'explore' ? ' main' : ''), href: '#sec-' + tb.id },
-    icon(tb.icon, 24), h('span', { class: 'tx' }, h('b', {}, t('bn.' + tb.id)), h('span', { class: 'd' }, t('bn.' + tb.id + '.d'))))));
+  TABS.forEach(tb => nav.append(h('a', { class: 'bn', href: '#sec-' + tb.id },
+    img(PHOTOS[tb.id], 800), icon(tb.icon, 20), h('span', { class: 'tx' }, h('b', {}, t('bn.' + tb.id)), h('span', { class: 'd' }, t('bn.' + tb.id + '.d'))))));
+  ['popular', 'tips', 'favs'].forEach(id => { const box = $('s-' + id); if (box && !box.firstChild) box.append(img(PHOTOS[id], 1200), credit(PHOTOS[id])); });
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
 function renderChips() {
@@ -163,7 +167,7 @@ async function start() {
   if (k && data.byKey.has(k)) {
     history.replaceState({ k }, '', '?k=' + encodeURIComponent(k));
     state.sel = k; map.setSelected(k);
-    const d = data.byKey.get(k); if (d.la != null) map.flyTo(d.lo, d.la, 1.0, false);
+    const d = data.byKey.get(k); if (d.la != null) map.flyTo(d.lo, d.la, 12, false);
     setTimeout(goMap, 300);
   }
   renderPanel();
