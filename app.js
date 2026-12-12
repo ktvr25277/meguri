@@ -1,10 +1,10 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js';
-import { state, on, set, toggleFav, setLang } from './store.js';
-import { t, PREFS, prefName, LANGS } from './i18n.js';
-import { loadAll, typeOf, nameOf, km } from './data.js';
-import { MapView } from './map.js';
-import { VIEWS, h, footer } from './views.js';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212c';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212c';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212c';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212c';
+import { MapView } from './map.js?v=20261212c';
+import { VIEWS, h, footer } from './views.js?v=20261212c';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -12,7 +12,7 @@ const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement(
 
 const img = (p, w) => h('img', { src: p.u + w, srcset: [480, 800, 1200, 1800].map(x => p.u + x + ' ' + x + 'w').join(','), sizes: '(min-width:1120px) 1120px, 100vw', alt: p.alt, loading: 'lazy', decoding: 'async' });
 const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'イメージ写真 Photo: ' + p.by + ' / Unsplash');
-let data = null, map = null, shown = 12, popN = 10, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
+let mv = 0, data = null, map = null, shown = 12, popN = 10, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
 // ---- 画面から呼ぶ操作 ----
 const actions = {
@@ -29,6 +29,7 @@ const actions = {
   },
   more() { shown += 20; renderPanel(true); },
   popMore() { popN += 10; renderSections(); },
+  pickPref(j) { shown = 12; set({ pref: j, sel: null }); },
   toast(msg) {
     const e = $('toast'); e.textContent = msg; e.hidden = false;
     clearTimeout(actions._tt); actions._tt = setTimeout(() => (e.hidden = true), 2800);
@@ -49,7 +50,7 @@ const actions = {
 };
 
 const ctx = {
-  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions, popN: () => popN, wide: () => !state.user && map.zoom() < 6.5,
+  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions, popN: () => popN, nums: () => map.nums, wide: () => !state.user && map.zoom() < 6.5,
   inView() {
     if (!state.user && map.zoom() < 6.5) {            // 日本全体が見えているときは、北から南の県の順(「近い順」は意味を持たないので)
       const o = Object.fromEntries(PREFS.map(([j], n) => [j, n]));
@@ -94,7 +95,8 @@ function renderLegend() {
   const box = $('legend'); box.innerHTML = '';
   const item = (code, text) => { const e = h('span', { class: 'lg' }, h('i', { class: 'mk mk-' + code }), text); e.firstChild.innerHTML = iconSvg(code, 15); return e; };
   box.append(h('b', {}, t('legend.t') + ':'), item('b', t('legend.b')), item('s', t('legend.s')),
-    h('span', { class: 'lg' }, h('i', { class: 'mkc' }, '12'), t('legend.c')));
+    h('span', { class: 'lg' }, h('i', { class: 'mkc' }, '12'), t('legend.c')),
+    h('span', { class: 'lg' }, h('i', { class: 'mk mk-b nbw' }, h('b', { class: 'nb' }, '1')), t('legend.n')));
 }
 function renderChips() {
   const box = $('chips'); box.innerHTML = '';
@@ -116,6 +118,7 @@ let panelQ = 0;
 function renderPanel(keep) {
   if (!data) return;
   const body = $('pbody');
+  if (!ctx.wide() && !state.sel) map.numberVisible(ctx.inView().slice(0, shown)); else if (map.nums.size) map.numberVisible([]);
   body.replaceChildren(VIEWS.explore(ctx));
   if (!keep) $('panel').scrollTop = 0;
 }
@@ -123,7 +126,7 @@ function renderSections() {
   if (!data) return;
   ['popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
 }
-const schedulePanel = keep => { cancelAnimationFrame(panelQ); panelQ = requestAnimationFrame(() => { renderPanel(keep); }); };
+const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => renderPanel(keep), 100); };   // 地図の丸の組み直しが済んでから描く
 
 // ---- 状態が変わったとき ----
 on(keys => {
@@ -157,7 +160,7 @@ async function start() {
   map = new MapView($('map'), {
     onTap(d) { if (d) actions.select(d.k, false); else if (state.sel) actions.deselect(); },
     onCluster(items) { map.fitItems(items); },
-    onMove() { if (!state.sel) { shown = 12; schedulePanel(false); } },
+    onMove() { if (!state.sel) { shown = 12; clearTimeout(mv); mv = setTimeout(() => schedulePanel(false), 120); } },
   });
   $('pref').onchange = e => { if (e.target.value === '__') return; shown = 12; set({ pref: e.target.value, sel: null }); goMap(); };
   $('langbtn').onclick = () => setLang(LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length]);
@@ -182,6 +185,6 @@ async function start() {
     const d = data.byKey.get(k); if (d.la != null) map.flyTo(d.lo, d.la, 12, false);
     setTimeout(goMap, 300);
   }
-  renderPanel();
+  renderPanel(); setTimeout(() => renderPanel(), 600);
 }
 start();

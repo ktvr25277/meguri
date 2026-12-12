@@ -1,13 +1,13 @@
 // 地図: Leaflet + 国土地理院の淡色地図タイル。
 // 画面側(app.js)とのやりとりは、この部品の公開メソッドだけ。Googleマップなどに差し替えるときは、同じメソッドを持つ部品に置き換えます。
-import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js';
+import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261212c';
 
 const L = window.L;
 
 export class MapView {
   // o: { onTap(d|null), onCluster(items), onMove() }
   constructor(el, o) {
-    this.o = o; this.items = []; this.favs = new Set(); this.sel = null; this.user = null; this.markers = new Map();
+    this.o = o; this.items = []; this.favs = new Set(); this.sel = null; this.user = null; this.nums = new Map(); this.markers = new Map();
     const j = MAP.japan;
     this.map = L.map(el, {
       zoomControl: false, attributionControl: true, minZoom: 4, maxZoom: 18, worldCopyJump: false,
@@ -47,9 +47,23 @@ export class MapView {
   }
   icon(d) {
     const fav = this.favs.has(d.k);
-    return L.divIcon({ html: iconSvg(d.t, 17), className: 'mk mk-' + d.t + (fav ? ' mk-fav' : ''), iconSize: [30, 30], iconAnchor: [15, 15] });
+    const n = this.nums.get(d.k);
+    return L.divIcon({ html: iconSvg(d.t, 17) + (n ? '<b class="nb">' + n + '</b>' : ''), className: 'mk mk-' + d.t + (fav ? ' mk-fav' : ''), iconSize: [30, 30], iconAnchor: [15, 15] });
   }
   setFavs(s) { this.favs = s; this.markers.forEach(m => m.setIcon(this.icon(m._d))); this.drawSel(); }
+  // 一覧の番号と同じ番号を、地図の点に付ける。地図の丸の中にまとまっている造り手には付かない(丸を押すと拡大します)。
+  // list: 一覧の並び順の造り手。戻り値: 番号が付いた造り手の(キー→番号)
+  numberVisible(list, max = 60) {
+    const next = new Map(); let n = 0;
+    for (const d of list) {
+      const mk = this.markers.get(d.k); if (!mk) continue;
+      if (this.cluster.getVisibleParent(mk) === mk) { next.set(d.k, ++n); if (n >= max) break; }
+    }
+    const ch = new Set([...this.nums.keys(), ...next.keys()].filter(k => this.nums.get(k) !== next.get(k)));
+    this.nums = next;
+    ch.forEach(k => { const mk = this.markers.get(k); if (mk) mk.setIcon(this.icon(mk._d)); });
+    return next;
+  }
   setSelected(k) { this.sel = k; this.drawSel(); }
   drawSel() {
     this.selLayer.clearLayers();

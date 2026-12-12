@@ -1,8 +1,9 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js';
-import { t, prefName, pick } from './i18n.js';
-import { nameOf, typeOf, km } from './data.js';
-import { FEATURES, iconSvg } from './config.js';
+import { state, toggleFav, setVote } from './store.js?v=20261212c';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212c';
+import { nameOf, typeOf, km } from './data.js?v=20261212c';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261212c';
+const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
 // お酒の種類の目印(絵+文字)。ビール=琥珀色のジョッキ、日本酒=青磁色のとっくり
@@ -12,7 +13,7 @@ export function typeTag(d, withText = true) {
   if (withText) e.append(document.createTextNode(t('type.' + (d.t === 'b' ? 'beer' : 'sake'))));
   return e;
 }
-const bigIcon = d => { const e = h('span', { class: 'bi bi-' + d.t, 'aria-hidden': 'true' }); e.innerHTML = iconSvg(d.t, 22); return e; };
+const bigIcon = (d, n) => { const e = h('span', { class: 'bi bi-' + d.t, 'aria-hidden': 'true' }); e.innerHTML = iconSvg(d.t, 22) + (n ? '<b class="nb">' + n + '</b>' : ''); return e; };
 export function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const k in props || {}) {
@@ -36,13 +37,13 @@ export function distText(d, user) {
 }
 
 // 1件分の行(一覧・お気に入りで使う)
-export function makerRow(d, ctx) {
+export function makerRow(d, ctx, n) {
   const ty = typeOf(d);
   const brandLine = d.br && d.br.length ? d.br.slice(0, 2).map(b => b[0]).join('、') : '';
   const dist = distText(d, state.user);
   return h('li', { class: 'row' },
     h('button', { class: 'nm', onclick: () => ctx.actions.select(d.k, true) },
-      bigIcon(d),
+      bigIcon(d, n),
       h('span', { class: 'tx' },
         h('b', {}, nameOf(d)),
         h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
@@ -75,12 +76,20 @@ function explore(ctx) {
   const list = ctx.inView();
   const root = h('div', { class: 'view' });
   if (!s.sel) {
-    root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, ctx.wide() ? t('zoomhint') : t('here.lead'))));
-    const ul = h('ul', { class: 'rows' });
-    if (!list.length) ul.append(h('li', { class: 'empty' }, t('here.empty')));
-    list.slice(0, ctx.shown).forEach(d => ul.append(makerRow(d, ctx)));
-    root.append(ul);
-    if (list.length > ctx.shown) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.more() }, t('more')));
+    if (ctx.wide()) {
+      // 日本全体が見えているときは、一覧ではなく都道府県の選択にする(番号の対応が分かるようにするため)
+      root.append(h('div', { class: 'lhead' }, h('b', {}, t('pref.pick.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('pref.pick'))));
+      const cnt = {}; list.forEach(d => (cnt[d.p] = (cnt[d.p] || 0) + 1));
+      root.append(h('div', { class: 'prefs' }, PREFS.filter(([j]) => cnt[j]).map(([j]) =>
+        h('button', { class: 'pf', onclick: () => ctx.actions.pickPref(j) }, h('span', {}, prefName(j)), h('em', {}, String(cnt[j]))))));
+    } else {
+      root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('rowhint'))));
+      const ul = h('ul', { class: 'rows' });
+      if (!list.length) ul.append(h('li', { class: 'empty' }, t('here.empty')));
+      list.slice(0, ctx.shown).forEach(d => ul.append(makerRow(d, ctx, ctx.nums().get(d.k))));
+      root.append(ul);
+      if (list.length > ctx.shown) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.more() }, t('more')));
+    }
     // 地図に出せていない日本酒の蔵
     const un = data.items.filter(d => d.t === 's' && d.la == null && s.types.sake && (!s.pref || d.p === s.pref));
     if (un.length) {
@@ -145,6 +154,27 @@ function popular(ctx) {
   return root;
 }
 
+// 豆知識に出てくる造り手の場所(文字+小さな地図)。押すと、上の大きな地図がそこへ寄ります。
+function whereBox(ctx, o) {
+  const d = o.k && ctx.data.byKey.get(o.k);
+  if (!d) return null;
+  const box = h('div', { class: 'where' }, h('p', { class: 'wh' }, typeTag(d), ' ', h('b', {}, nameOf(d)), ' ' + prefName(d.p)));
+  if (d.la != null && window.L) {
+    const el = h('div', { class: 'mini', role: 'button', tabindex: '0', 'aria-label': t('pop.seemap') });
+    box.append(el, h('p', { class: 'mn' }, t('tips.mapnote') + ' ・ 地理院タイル'));
+    const go = () => ctx.actions.select(d.k, true);
+    el.addEventListener('click', go); el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      const L = window.L, mm = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false }).setView([d.la, d.lo], 9);
+      L.tileLayer(MAP_TILES, { maxNativeZoom: 18, maxZoom: 18 }).addTo(mm);
+      L.marker([d.la, d.lo], { icon: L.divIcon({ html: iconSvg(d.t, 17), className: 'mk mk-' + d.t, iconSize: [30, 30], iconAnchor: [15, 15] }), interactive: false }).addTo(mm);
+    });
+    io.observe(el);
+  }
+  return box;
+}
+
 // ---- 画面: 豆知識 ----
 function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
@@ -153,6 +183,7 @@ function tips(ctx) {
   data.works.forEach(o => root.append(h('article', { class: 'wk' },
     h('h3', {}, pick({ ja: o.title, en: o.title_en })),
     h('p', { class: 'sm' }, pick({ ja: o.kind, en: o.kind_en }) + ' ・ ' + t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
+    whereBox(ctx, o),
     h('p', {}, pick({ ja: o.text, en: o.text_en })),
     h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
     o.k && data.byKey.get(o.k) ? h('button', { class: 'btn', onclick: () => ctx.actions.select(o.k, true) }, t('pop.seemap')) : null)));

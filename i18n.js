@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js';
+import { state } from './store.js?v=20261212c';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -17,7 +17,7 @@ const D = {
     'pref.all': '全国', 'locate': '現在地', 'locate.fail': '現在地を取得できませんでした。端末の位置情報の許可を確認してください。',
     'zoom.in': '拡大', 'zoom.out': '縮小',
     'here.title': '地図に見えている造り手', 'here.count': '{n}件', 'here.lead': '地図の丸の数字を全部足した数です。地図の中心に近い順に並びます。',
-    'legend.b': 'ビールの醸造所', 'legend.s': '日本酒の蔵', 'legend.c': '丸の数字=そこにまとまっている件数(押すと拡大)', 'legend.t': '地図の見かた', 'pop.score': 'さけのわのスコア', 'pop.votes': 'あなたの感想(数字はこのブラウザでの投票。みんなの集計は準備中)',
+    'legend.b': 'ビールの醸造所', 'legend.s': '日本酒の蔵', 'legend.c': '丸の数字=そこにまとまっている件数(押すと拡大)', 'legend.t': '地図の見かた', 'legend.n': '番号つきの点=一覧の同じ番号の造り手', 'pref.pick.title': '都道府県から選ぶ', 'pref.pick': '都道府県を選ぶと、その県の造り手が番号つきで地図に出ます。地図の丸を押して拡大してもかまいません。', 'rowhint': '番号は地図の点と同じです。番号のない造り手は丸の中にいます。押すと地図がそこへ寄ります。', 'tips.where': '場所', 'tips.mapnote': '地図の目安(市の中心付近)', 'pop.score': 'さけのわのスコア', 'pop.votes': 'あなたの感想(数字はこのブラウザでの投票。みんなの集計は準備中)',
     'here.empty': 'この範囲には、まだ造り手がありません。地図を動かしてみてください。',
     'more': 'もっと見る', 'back': '一覧にもどる', 'close': '閉じる',
     'age': 'お酒は20歳になってから。飲んだら運転しないでください。','unloc.title': '住所が未確認で、地図に出せていない蔵', 'unloc.hint': '都道府県を選ぶと、ここに名前が出ます。',
@@ -54,7 +54,7 @@ const D = {
     'pref.all': 'All Japan', 'locate': 'Near me', 'locate.fail': 'Could not get your location. Please check the location permission on your device.',
     'zoom.in': 'Zoom in', 'zoom.out': 'Zoom out',
     'here.title': 'Makers on the map', 'here.count': '{n}', 'here.lead': 'The total of the circle numbers on the map, nearest to the map center first.',
-    'legend.b': 'Brewery', 'legend.s': 'Sake brewery', 'legend.c': 'Circle number = makers grouped there (tap to zoom in)', 'legend.t': 'Map key', 'pop.score': 'Sakenowa score', 'pop.votes': 'Your take (counts are this browser only; shared totals coming)',
+    'legend.b': 'Brewery', 'legend.s': 'Sake brewery', 'legend.c': 'Circle number = makers grouped there (tap to zoom in)', 'legend.t': 'Map key', 'legend.n': 'Numbered dot = same number in the list', 'pref.pick.title': 'Choose a prefecture', 'pref.pick': 'Pick a prefecture to see its makers as numbered dots, or tap a circle on the map to zoom in.', 'rowhint': 'Numbers match the dots on the map. Makers without a number are inside a circle. Tap one to zoom there.', 'tips.where': 'Where', 'tips.mapnote': 'Approximate (city center)', 'pop.score': 'Sakenowa score', 'pop.votes': 'Your take (counts are this browser only; shared totals coming)',
     'here.empty': 'No makers in this area yet. Try moving the map.',
     'more': 'Show more', 'back': 'Back to list', 'close': 'Close',
     'age': 'You must be 20+ to drink in Japan. Never drink and drive.','unloc.title': 'Sake breweries without a confirmed address (not on the map)', 'unloc.hint': 'Choose a prefecture to list them here.',
