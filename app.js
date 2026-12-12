@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212n';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212n';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212n';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212n';
-import { MapView } from './map.js?v=20261212n';
-import { initAuth, openAccount } from './auth.js?v=20261212n';
-import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212n';
-import { initTaste } from './taste.js?v=20261212n';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212o';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212o';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212o';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212o';
+import { MapView } from './map.js?v=20261212o';
+import { initAuth, openAccount } from './auth.js?v=20261212o';
+import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212o';
+import { initTaste } from './taste.js?v=20261212o';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -56,7 +56,7 @@ const actions = {
 };
 
 const ctx = {
-  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions, popN: () => popN, nums: () => map.nums, wide: () => !state.user && map.zoom() < 6.5,
+  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions, popN: () => popN, nums: () => map.nums, wide: () => !state.user && !state.pref && map.zoom() < 6.5,
   inView() {
     if (!state.user && map.zoom() < 6.5) {            // 日本全体が見えているときは、北から南の県の順(「近い順」は意味を持たないので)
       const o = Object.fromEntries(PREFS.map(([j], n) => [j, n]));

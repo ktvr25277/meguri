@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212n';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212n';
-import { nameOf, typeOf, km } from './data.js?v=20261212n';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261212n';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212n';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212n';
+import { state, toggleFav, setVote } from './store.js?v=20261212o';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212o';
+import { nameOf, typeOf, km } from './data.js?v=20261212o';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261212o';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212o';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212o';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -326,7 +326,8 @@ function tips(ctx) {
 function favs(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   const arr = data.items.filter(d => state.favs.has(d.k));
-  root.append(h('ol', { class: 'guide' }, [1, 2, 3].map(i => h('li', {}, h('b', {}, t('guide.' + i)), h('span', {}, t('guide.' + i + '.d'))))));
+  const gl = h('ol', { class: 'guide' }, [1, 2, 3].map(i => h('li', {}, h('b', {}, t('guide.' + i)), h('span', {}, t('guide.' + i + '.d')))));
+  if (arr.length) root.append(h('details', { class: 'guidebox' }, h('summary', {}, t('guide.how')), gl)); else root.append(gl);
   const ul = h('ul', { class: 'rows' });
   if (!arr.length) ul.append(h('li', { class: 'empty' }, t('favs.none'))); else arr.forEach(d => ul.append(makerRow(d, ctx)));
   root.append(ul, similar(ctx, arr));

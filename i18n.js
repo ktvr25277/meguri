@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261212n';
+import { state } from './store.js?v=20261212o';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -53,6 +53,7 @@ const D = {
     'fav.profile': 'あなたの味の好み', 'fav.profile.d': 'お気に入りと「好き」の日本酒の平均です。', 'fav.near': '好みに近い日本酒', 'fav.diff': 'あえて違う1本', 'fav.diff.up': '好みより「{a}」がぐっと強い銘柄です。', 'fav.diff.down': '好みより「{a}」がぐっと控えめな銘柄です。', 'fav.diff.lead': '好みの外側も試してみませんか。',
     'menu.favs': 'お気に入り', 'tile.vote': 'この銘柄に投票', 'tile.kura': '蔵',
     'search.ph': '蔵・銘柄・醸造所の名前で探す', 'search.none': '見つかりませんでした。ひらがな・カタカナでも探せます。', 'near.title': 'いちばん近い造り手', 'near.note': '日本酒は、地図に出ている蔵だけが対象です。',
+    'guide.how': 'お気に入りの使いかた',
     'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
     'dist': '{km} km', 'near': '現在地から',
   },
@@ -103,6 +104,7 @@ const D = {
     'fav.profile': 'Your taste', 'fav.profile.d': 'The average of your favorite and loved sake.', 'fav.near': 'Close to your taste', 'fav.diff': 'Something different', 'fav.diff.up': 'Much stronger in "{a}" than your taste.', 'fav.diff.down': 'Much milder in "{a}" than your taste.', 'fav.diff.lead': 'Why not try the other side of your taste?',
     'menu.favs': 'Favorites', 'tile.vote': 'Vote for this brand', 'tile.kura': 'Brewery',
     'search.ph': 'Search by maker or brand name', 'search.none': 'No match found.', 'near.title': 'Closest maker', 'near.note': 'For sake, only breweries shown on the map are counted.',
+    'guide.how': 'How to use favorites',
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
   },
