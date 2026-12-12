@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213h';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213h';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213h';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213h';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213h';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213h';
+import { state, toggleFav, setVote } from './store.js?v=20261213i';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213i';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213i';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213i';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213i';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213i';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -233,7 +233,7 @@ function brandModal(ctx, o) {
     d.la == null ? h('p', { class: 'meta' }, t('nomap')) : null,
     h('p', { class: 'meta' }, t('pop.src')));
 }
-function popular(ctx) {
+function popularSake(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   if (data.rank) {
     root.append(keyline());
@@ -244,7 +244,6 @@ function popular(ctx) {
     root.append(box);
     if (top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
     if (P && top.length) root.append(h('p', { class: 'lead' }, t('pop.pref.note')));
-    root.append(h('p', { class: 'lead' }, t('pop.beer.note')));
   }
   return root;
 }
@@ -253,6 +252,7 @@ function popular(ctx) {
 let moodSel = 'fruity';
 function taste(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
+  if (!state.types.sake) { root.append(h('p', { class: 'lead' }, t('taste.nobeer'))); return root; }
   if (!tasteReady()) return root;
   const P = SCOPE, tp = todayPick(P);
   if (P && !tp) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL }))); return root; }
@@ -370,6 +370,7 @@ function similar(ctx, arr) {
 const openYm = y => y && y.length >= 6 ? t('recent.ym', { y: y.slice(0, 4), m: String(+y.slice(4, 6)) }) : '';
 function recent(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' }), P = SCOPE;
+  if (!state.types.beer) { root.append(h('p', { class: 'lead' }, t('recent.nosake'))); return root; }
   const arr = data.items.filter(d => d.t === 'b' && (!P || P.has(d.p)) && d.y && /^\d{6}$/.test(d.y) && d.y <= new Date().toISOString().slice(0, 7).replace('-', '')).sort((a, b) => b.y.localeCompare(a.y)).slice(0, 8);
   if (!arr.length) { root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL }))); return root; }
   const box = h('div', { class: 'tiles2' });
@@ -425,4 +426,10 @@ function beerRank(ctx) {
   }
   return root;
 }
-export const VIEWS = { explore, taste, recent, popular, beerrank: beerRank, tips, favs };
+function popular(ctx) {
+  const root = h('div', { class: 'view' }), b = !!state.types.beer, s = !!state.types.sake, both = b && s;
+  if (b) { if (both) root.append(h('h3', { class: 'sh4' }, t('pop.sub.beer'))); root.append(beerRank(ctx)); }
+  if (s) { if (both) root.append(h('h3', { class: 'sh4' }, t('pop.sub.sake'))); root.append(popularSake(ctx)); }
+  return root;
+}
+export const VIEWS = { explore, recent, popular, taste, tips, favs };

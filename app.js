@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213h';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213h';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213h';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213h';
-import { MapView } from './map.js?v=20261213h';
-import { initAuth, openAccount } from './auth.js?v=20261213h';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213h';
-import { initTaste } from './taste.js?v=20261213h';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213i';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213i';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213i';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213i';
+import { MapView } from './map.js?v=20261213i';
+import { initAuth, openAccount } from './auth.js?v=20261213i';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213i';
+import { initTaste } from './taste.js?v=20261213i';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -93,9 +93,9 @@ function renderTop() {
   sel.add(new Option(t('hero.pref'), '__'));
   PREFS.forEach(([j]) => sel.add(new Option(prefName(j), j)));
   sel.value = state.pref || '__';
-  ['explore', 'recent', 'taste', 'popular', 'beerrank', 'tips', 'favs'].forEach(id => {
+  ['explore', 'recent', 'popular', 'taste', 'tips', 'favs'].forEach(id => {
     $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
-    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon(id === 'beerrank' ? TABS.find(x => x.id === 'popular').icon : '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
+    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
     const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '') : '';
     $('u-' + id).textContent = t('sub.' + id, { ym });
   });
@@ -141,12 +141,12 @@ function computeScope() {
   scopeLabelText = ''; setScope(null, '');
 }
 let scopeLabelText = '';
-const scoped = id => ['recent', 'taste', 'popular', 'beerrank', 'tips'].includes(id);
+const scoped = id => ['recent', 'popular', 'taste', 'tips'].includes(id);
 function scopeTitle(id) { const base = t('bn.' + id); if (!scopeLabelText || !scoped(id)) return base; const lab = state.user ? t('scope.near') : scopeLabelText; return state.lang === 'ja' ? lab + 'の' + base : base + ' · ' + lab; }
 function renderTypeBar() {
   computeScope();
   const box = $('typebar'); if (!box) return;
-  ['recent', 'taste', 'popular', 'beerrank', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
+  ['recent', 'popular', 'taste', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
   box.replaceChildren(...(scopeLabelText ? [h('span', { class: 'scope' }, t('scope.now', { p: scopeLabelText })), h('button', { class: 'chip', onclick: () => actions.pickPref(null) }, t('scope.all'))] : []), h('span', { class: 'tb-l' }, t('typebar.l')));
   TYPES.forEach(ty => box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
     const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
@@ -157,7 +157,7 @@ function renderTypeBar() {
 // ビール専用の区画はビールが、日本酒専用の区画は日本酒が選ばれているときだけ出す
 function applyTypeVisibility() {
   const b = !!state.types.beer, s = !!state.types.sake;
-  [['recent', b], ['beerrank', b], ['taste', s], ['popular', s]].forEach(([id, on]) => { const el = $('sec-' + id); if (el) el.hidden = !on; });
+  
   const tb = $('typebar'); if (tb) tb.hidden = !data;
 }
 function renderChips() {
@@ -190,7 +190,7 @@ function renderPanel(keep) {
 function renderSections() {
   if (!data) return;
   computeScope();
-  ['recent', 'taste', 'popular', 'beerrank', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
+  ['recent', 'popular', 'taste', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
   renderNews(ctx); renderTypeBar(); applyTypeVisibility();
 }
 const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => renderPanel(keep), 100); };   // 地図の丸の組み直しが済んでから描く
@@ -199,7 +199,7 @@ const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => 
 on(keys => {
   if (!data) return;
   const has = k => keys.includes(k);
-  if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); }
+  if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); renderSections(); }
   if (has('pref') || has('user')) { renderTypeBar(); renderSections(); }
   if (has('types') || has('pref')) {
     updateMap();
