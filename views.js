@@ -1,0 +1,175 @@
+// 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
+import { state, toggleFav, setVote } from './store.js';
+import { t, prefName, pick } from './i18n.js';
+import { nameOf, typeOf, km } from './data.js';
+import { FEATURES } from './config.js';
+
+// ---- 小さな道具 ----
+export function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const ymText = y => { y = String(y); return state.lang === 'ja' ? y.slice(0, 4) + '年' + +y.slice(4, 6) + '月' : y.slice(0, 4) + '-' + y.slice(4, 6); };
+const flavTags = f => (f ? f.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(o => t('flav')[o[1]]) : []);
+const subText = d => [prefName(d.p), t('type.' + typeOf(d).id), d.y ? ymText(d.y) : null].filter(Boolean).join(' ・ ');
+
+export function distText(d, user) {
+  if (!user || d.la == null) return '';
+  const v = km(user.lat, user.lon, d.la, d.lo);
+  return t('dist', { km: v < 10 ? v.toFixed(1) : Math.round(v) });
+}
+
+// 1件分の行(一覧・お気に入りで使う)
+export function makerRow(d, ctx) {
+  const ty = typeOf(d);
+  const brandLine = d.br && d.br.length ? d.br.slice(0, 2).map(b => b[0]).join('、') : '';
+  const dist = distText(d, state.user);
+  return h('li', { class: 'row' },
+    h('button', { class: 'nm', onclick: () => ctx.actions.select(d.k, true) },
+      h('span', { class: 'bub ' + ty.sprite }),
+      h('span', { class: 'tx' },
+        h('b', {}, nameOf(d)),
+        h('span', {}, subText(d) + (brandLine ? ' ・ ' + brandLine : '')))),
+    dist ? h('span', { class: 'dist' }, dist) : null,
+    h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': 'favorite', onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
+}
+
+export function voteRow(id, ctx) {
+  return h('div', { class: 'vrow' }, [1, 2, 3].map(n =>
+    h('button', { class: state.votes[id] === n ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); } }, t('vote.' + n))));
+}
+
+export function footer() {
+  return h('div', { class: 'foot' },
+    h('h3', {}, t('info.title')),
+    [1, 2, 3, 4, 5].map(i => h('p', {}, t('foot.' + i))),
+    h('p', {},
+      h('a', { href: 'https://sakenowa.com', target: '_blank', rel: 'noopener' }, 'さけのわ'), ' / ',
+      h('a', { href: 'about.html' }, t('link.about')), ' / ',
+      h('a', { href: 'privacy.html' }, t('link.privacy'))));
+}
+
+// ---- 画面: 探す(一覧) ----
+function explore(ctx) {
+  const { data, state: s } = ctx;
+  const list = ctx.inView();
+  const root = h('div', { class: 'view' });
+  if (!s.sel) {
+    root.append(h('div', { class: 'hero' }, h('h1', {}, t('tagline')), h('p', {}, t('tagline.sub'))));
+    root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('here.lead'))));
+    const ul = h('ul', { class: 'rows' });
+    if (!list.length) ul.append(h('li', { class: 'empty' }, t('here.empty')));
+    list.slice(0, ctx.shown).forEach(d => ul.append(makerRow(d, ctx)));
+    root.append(ul);
+    if (list.length > ctx.shown) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.more() }, t('more')));
+    // 地図に出せていない日本酒の蔵
+    const un = data.items.filter(d => d.t === 's' && d.la == null && s.types.sake && (!s.pref || d.p === s.pref));
+    if (un.length) {
+      const det = h('details', { class: 'unloc' }, h('summary', {}, t('unloc.title') + ' ' + un.length));
+      if (!s.pref) det.append(h('p', {}, t('unloc.hint')));
+      else det.append(h('ul', {}, un.map(d => h('li', {}, h('button', { onclick: () => ctx.actions.select(d.k, false) }, nameOf(d))))));
+      root.append(det);
+    }
+    root.append(footer());
+  } else root.append(detail(ctx, data.byKey.get(s.sel)));
+  return root;
+}
+
+// ---- 画面: 造り手の詳細 ----
+function detail(ctx, d) {
+  const root = h('div', { class: 'detail' });
+  if (!d) return root;
+  root.append(h('button', { class: 'back', onclick: () => ctx.actions.deselect() }, '← ' + t('back')));
+  root.append(h('h2', {}, nameOf(d)));
+  if (d.b) root.append(h('div', { class: 'co' }, d.c));
+  root.append(h('p', { class: 'meta' }, subText(d) + (d.y ? ' ' + t('open') : '')));
+  root.append(h('div', { class: 'tags' },
+    h('span', { class: 'tag' }, t('tour') + ': ' + t('tbd')),
+    h('span', { class: 'tag' }, t('lang') + ': ' + t('tbd')),
+    d.t === 's' && d.la != null ? h('span', { class: 'tag' }, t('loc.est')) : null));
+  if (d.a) root.append(h('p', { class: 'meta' }, d.a));
+  const q = d.t === 's' ? encodeURIComponent(d.c + ' ' + d.p) : d.la != null ? d.la + ',' + d.lo : '';
+  root.append(h('div', { class: 'acts' },
+    h('button', { class: 'btn' + (state.favs.has(d.k) ? ' amber' : ''), onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? t('fav.on') : t('fav.add')),
+    d.u && !/facebook\.com|instagram\.com/.test(d.u) ? h('a', { class: 'btn', href: d.u, target: '_blank', rel: 'noopener noreferrer' }, t('site')) : null,
+    q ? h('a', { class: 'btn', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer' }, t('gmap')) : null,
+    FEATURES.share ? h('button', { class: 'btn', onclick: () => ctx.actions.share(d) }, t('share')) : null));
+  if (d.t === 's' && d.br && d.br.length) {
+    root.append(h('h3', {}, t('brands')));
+    root.append(h('ul', { class: 'brands' }, d.br.map(b => h('li', {}, h('b', {}, b[0]), flavTags(b[1]).map(f => h('span', { class: 'ft' }, f))))));
+  }
+  root.append(h('div', { class: 'vote' }, h('b', {}, t('vote.q')), voteRow('m:' + d.k, ctx), h('p', { class: 'meta' }, t('vote.note'))));
+  return root;
+}
+
+// ---- 画面: 人気 ----
+function popular(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  root.append(h('h2', { class: 'vt' }, t('pop.title')));
+  if (data.rank) {
+    const ym = data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '');
+    root.append(h('p', { class: 'lead' }, t('pop.lead', { ym })));
+    const box = h('div', { class: 'cards' });
+    data.rank.top.slice(0, 20).forEach(o => {
+      const d = data.byKey.get(o.k); if (!d) return;
+      box.append(h('div', { class: 'card' },
+        h('div', { class: 'rk' }, h('span', { class: 'no' }, o.r), h('h3', {}, o.n)),
+        h('p', { class: 'by' }, nameOf(d) + ' (' + prefName(d.p) + ')'),
+        h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
+        voteRow('b:' + o.n + ':' + o.k, ctx),
+        h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')))));
+    });
+    root.append(box);
+  }
+  root.append(h('p', { class: 'lead' }, t('pop.beer')), footer());
+  return root;
+}
+
+// ---- 画面: 豆知識 ----
+function tips(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  root.append(h('h2', { class: 'vt' }, t('tips.title')), h('p', { class: 'lead' }, t('tips.lead')));
+  if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
+  data.works.forEach(o => root.append(h('article', { class: 'wk' },
+    h('h3', {}, pick({ ja: o.title, en: o.title_en })),
+    h('p', { class: 'sm' }, pick({ ja: o.kind, en: o.kind_en }) + ' ・ ' + t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
+    h('p', {}, pick({ ja: o.text, en: o.text_en })),
+    h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
+    o.k && data.byKey.get(o.k) ? h('button', { class: 'btn', onclick: () => ctx.actions.select(o.k, true) }, t('pop.seemap')) : null)));
+  root.append(footer());
+  return root;
+}
+
+// ---- 画面: お気に入り ----
+function favs(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  const arr = data.items.filter(d => state.favs.has(d.k));
+  root.append(h('h2', { class: 'vt' }, t('favs.title')), h('p', { class: 'lead' }, t('favs.lead')));
+  const ul = h('ul', { class: 'rows' });
+  if (!arr.length) ul.append(h('li', { class: 'empty' }, t('favs.none'))); else arr.forEach(d => ul.append(makerRow(d, ctx)));
+  root.append(ul, similar(ctx, arr), footer());
+  return root;
+}
+function similar(ctx, arr) {
+  const box = h('div', { class: 'sim-box' });
+  const vs = [];
+  arr.filter(d => d.t === 's').forEach(d => (d.br || []).forEach(b => { if (b[1]) vs.push(b[1]); }));
+  if (!vs.length) { box.append(h('p', {}, t('sim.lead')), h('p', {}, t('sim.none'))); return box; }
+  const m = [0, 0, 0, 0, 0, 0]; vs.forEach(v => v.forEach((x, i) => (m[i] += x / vs.length)));
+  const mine = new Set(arr.map(d => d.k)), c = [];
+  ctx.data.items.forEach(d => { if (d.t !== 's' || mine.has(d.k)) return; (d.br || []).forEach(b => { if (b[1]) c.push({ d, n: b[0], e: Math.hypot(...b[1].map((x, i) => x - m[i])) }); }); });
+  c.sort((a, b) => a.e - b.e);
+  box.append(h('h3', {}, t('sim.title')), h('ul', { class: 'sim' }, c.slice(0, 8).map(o =>
+    h('li', {}, h('button', { onclick: () => ctx.actions.select(o.d.k, true) }, o.n + ' ・ ' + nameOf(o.d) + ' (' + prefName(o.d.p) + ')')))));
+  return box;
+}
+
+export const VIEWS = { explore, popular, tips, favs };

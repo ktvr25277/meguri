@@ -1,0 +1,85 @@
+// 文言。新しい言語は D に足し、LANGS に入れます。
+import { state } from './store.js';
+
+export const LANGS = ['ja', 'en'];
+export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
+const PEN = Object.fromEntries(PREFS);
+
+const D = {
+  ja: {
+    'app.title': '造り手めぐり', 'beta': 'β版',
+    'tagline': '旅先で、いちばん近い造り手へ。',
+    'tagline.sub': 'クラフトビールと日本酒。造っている場所で味わう、日本のお酒の地図です。',
+    'tab.explore': '探す', 'tab.popular': '人気', 'tab.tips': '豆知識', 'tab.favs': 'お気に入り',
+    'pref.all': '全国', 'locate': '現在地', 'locate.fail': '現在地を取得できませんでした。端末の位置情報の許可を確認してください。',
+    'zoom.in': '拡大', 'zoom.out': '縮小',
+    'here.title': 'この範囲の造り手', 'here.count': '{n}件', 'here.lead': '地図の中心に近い順に並びます。',
+    'here.empty': 'この範囲には、まだ造り手がありません。地図を動かしてみてください。',
+    'more': 'もっと見る', 'back': '一覧にもどる', 'close': '閉じる',
+    'unloc.title': '地図にまだ出せていない蔵', 'unloc.hint': '都道府県を選ぶと、ここに名前が出ます。',
+    'type.beer': 'ビール', 'type.sake': '日本酒',
+    'fav.add': '☆ お気に入り', 'fav.on': '★ お気に入り済み', 'site': 'ホームページ', 'gmap': 'Googleマップ', 'share': '共有',
+    'share.copied': 'リンクをコピーしました。',
+    'tour': '見学', 'lang': '対応言語', 'tbd': '調査中', 'open': '開業', 'brands': '代表的な銘柄', 'loc.est': '位置は、名前から割り出した目安です',
+    'vote.q': 'ここのお酒はどうでしたか?', 'vote.q2': 'この銘柄はどうでしたか?', 'vote.1': '好き', 'vote.2': 'まあまあ', 'vote.3': '合わない',
+    'vote.note': '投票は、このブラウザに保存されます。みんなの集計は、ログイン機能のあとに出ます。', 'voted': '投票しました。',
+    'pop.title': '人気の日本酒', 'pop.lead': '日本酒のレビューサイト「さけのわ」で、{ym}に人気だった銘柄です。', 'pop.beer': 'ビールの人気順は、投票が集まってから出します。', 'pop.seemap': '造り手を地図で見る',
+    'tips.title': '作品に出てきたお酒', 'tips.lead': 'アニメ・映画・ドラマなどに登場したお酒と、その造り手。出典を確認できたものだけ載せています。',
+    'tips.none': '出典を確認できた話から、順に載せていきます。', 'tips.drink': '登場したお酒', 'tips.src': '出典', 'tips.date': '確認日',
+    'favs.title': 'あなたのお気に入り', 'favs.lead': '☆ を押すと、ここに集まります。', 'favs.none': 'まだお気に入りはありません。',
+    'sim.title': '味が近い日本酒', 'sim.lead': '好みが近い人が好きなお酒は、投票が集まると出せるようになります。それまでは、お気に入りの蔵の味に近い日本酒を出します。', 'sim.none': '日本酒の蔵をお気に入りに入れると、味の系統が近い銘柄が出ます。',
+    'flav': ['華やか', '芳醇', '重厚', '穏やか', 'ドライ', '軽快'],
+    'login.soon': 'ログイン(準備中)', 'login.msg': 'ログインは準備中です。お気に入りと投票は、いまはこのブラウザに保存されます。',
+    'info.title': 'このサイトについて',
+    'foot.1': 'お酒は20歳になってから。飲酒運転は法律で禁止されています。',
+    'foot.2': 'ビールの醸造所: きた産業「クラフトビール全国醸造所リスト」(取得できた分)。位置は国土地理院の住所検索で割り出しました。2022年に開業した所は、まだ含まれていません。',
+    'foot.3': '日本酒の蔵・銘柄・味の傾向・人気順: さけのわのデータを使っています。蔵の位置は、名前から割り出した目安です。',
+    'foot.4': '閉店や移転が反映されていない場合があります。お出かけの前に、公式の案内をご確認ください。',
+    'foot.5': 'お気に入りと投票は、お使いのブラウザにだけ保存されます。',
+    'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
+    'dist': '{km} km', 'near': '現在地から',
+  },
+  en: {
+    'app.title': 'Brewery Trail', 'beta': 'Beta',
+    'tagline': 'Find the nearest maker, wherever you travel.',
+    'tagline.sub': "Craft beer and sake. A map of Japan's drinks, to enjoy right where they are made.",
+    'tab.explore': 'Explore', 'tab.popular': 'Popular', 'tab.tips': 'Stories', 'tab.favs': 'Favorites',
+    'pref.all': 'All Japan', 'locate': 'Near me', 'locate.fail': 'Could not get your location. Please check the location permission on your device.',
+    'zoom.in': 'Zoom in', 'zoom.out': 'Zoom out',
+    'here.title': 'Makers in view', 'here.count': '{n}', 'here.lead': 'Sorted by distance from the center of the map.',
+    'here.empty': 'No makers in this area yet. Try moving the map.',
+    'more': 'Show more', 'back': 'Back to list', 'close': 'Close',
+    'unloc.title': 'Makers not on the map yet', 'unloc.hint': 'Choose a prefecture to list them here.',
+    'type.beer': 'Beer', 'type.sake': 'Sake',
+    'fav.add': '☆ Favorite', 'fav.on': '★ Saved', 'site': 'Website', 'gmap': 'Google Maps', 'share': 'Share',
+    'share.copied': 'Link copied.',
+    'tour': 'Tour', 'lang': 'Languages', 'tbd': 'To be checked', 'open': 'Opened', 'brands': 'Brands', 'loc.est': 'Position is estimated from the name',
+    'vote.q': 'How were the drinks here?', 'vote.q2': 'How was this brand?', 'vote.1': 'Love it', 'vote.2': "It's OK", 'vote.3': 'Not for me',
+    'vote.note': "Votes are saved in this browser. Everyone's totals will appear after login is added.", 'voted': 'Vote saved.',
+    'pop.title': 'Popular sake', 'pop.lead': 'Brands that were popular on the sake review site Sakenowa in {ym}.', 'pop.beer': 'Beer rankings will appear once enough votes come in.', 'pop.seemap': 'See the maker on the map',
+    'tips.title': 'Drinks seen in films and shows', 'tips.lead': 'Anime, films and dramas that feature a drink, and who makes it. Only tips with a verified source are listed.',
+    'tips.none': 'We will add tips one by one, as we verify their sources.', 'tips.drink': 'Drink', 'tips.src': 'Source', 'tips.date': 'Checked on',
+    'favs.title': 'Your favorites', 'favs.lead': 'Tap ☆ and it collects here.', 'favs.none': 'No favorites yet.',
+    'sim.title': 'Sake with a similar flavor', 'sim.lead': 'Drinks loved by people with similar taste will show once enough votes are in. Until then, we show sake with a flavor close to your favorite breweries.', 'sim.none': 'Save a sake brewery as a favorite and similar-tasting brands will appear.',
+    'flav': ['Floral', 'Rich', 'Full-bodied', 'Gentle', 'Dry', 'Light'],
+    'login.soon': 'Log in (soon)', 'login.msg': 'Login is coming soon. For now, favorites and votes are saved in this browser.',
+    'info.title': 'About this site',
+    'foot.1': 'Drink responsibly. You must be 20 or older in Japan, and drunk driving is illegal.',
+    'foot.2': 'Breweries: Kita Sangyo craft brewery list (the parts available). Positions via the Geospatial Information Authority of Japan address search. Breweries opened in 2022 are not included yet.',
+    'foot.3': 'Sake breweries, brands, flavor and popularity: data from Sakenowa. Sake positions are estimated from names.',
+    'foot.4': 'Closures and moves may not be reflected. Check the official info before you go.',
+    'foot.5': 'Favorites and votes are saved only in this browser.',
+    'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
+    'dist': '{km} km', 'near': 'From you',
+  },
+};
+
+export function t(k, v) {
+  let s = (D[state.lang] || D.ja)[k];
+  if (s === undefined) s = D.ja[k];
+  if (s === undefined) return k;
+  if (v && typeof s === 'string') for (const a in v) s = s.replace('{' + a + '}', v[a]);
+  return s;
+}
+export const prefName = p => (state.lang === 'ja' ? p : PEN[p] || p);
+export const pick = o => (o ? o[state.lang] || o.ja : '');
