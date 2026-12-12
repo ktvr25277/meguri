@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212j';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212j';
-import { nameOf, typeOf, km } from './data.js?v=20261212j';
-import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212j';
+import { state, toggleFav, setVote } from './store.js?v=20261212k';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212k';
+import { nameOf, typeOf, km } from './data.js?v=20261212k';
+import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212k';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -14,6 +14,15 @@ export function typeTag(d, withText = true) {
   return e;
 }
 const bigIcon = (d, n) => { const e = h('span', { class: 'bi bi-' + d.t, 'aria-hidden': 'true' }); e.innerHTML = iconSvg(d.t, 22) + (n ? '<b class="nb">' + n + '</b>' : ''); return e; };
+// 文節ごとに折り返すための部品。「｜」と「(」の手前で区切り、各かたまりは途中で切らない
+export function phr(str, sep = '') {
+  const f = document.createDocumentFragment();
+  String(str).split(/｜|(?=[(（])/).filter(Boolean).forEach((p, i) => {
+    if (i && sep) f.append(sep);
+    const s = document.createElement('span'); s.className = 'kp'; s.textContent = p; f.append(s);
+  });
+  return f;
+}
 export function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const k in props || {}) {
@@ -205,7 +214,7 @@ function popular(ctx) {
         h('span', { class: 'no' }, o.r),
         voted ? h('span', { class: 'vd' }, '✓ ' + t('voted.mark')) : null,
         o.s ? h('span', { class: 'sc' }, '★ ' + o.s.toFixed(2)) : null,
-        h('span', { class: 'tx' }, h('b', {}, o.n), h('span', { class: 'd' }, nameOf(d) + ' ・ ' + prefName(d.p)))));
+        h('span', { class: 'tx' }, h('b', {}, o.n), h('span', { class: 'd' }, phr(nameOf(d))), h('span', { class: 'd' }, phr(prefName(d.p))))));
     });
     root.append(box);
     if (data.rank.top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
@@ -256,9 +265,9 @@ function tips(ctx) {
     const d = o.k && data.byKey.get(o.k);
     box.append(h('button', { class: 'tile ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
       h('img', { src: o.art || (PHOTOS.tips.u + '600'), alt: '', loading: 'lazy' }),
-      h('span', { class: 'tx' }, h('b', {}, pick({ ja: o.title, en: o.title_en })), h('span', { class: 'd' }, pick({ ja: o.kind, en: o.kind_en })), h('span', { class: 'd' }, (d ? prefName(d.p) + ' ・ ' : '') + pick({ ja: o.drink, en: o.drink_en })))));
+      h('span', { class: 'tx' }, h('b', {}, phr(pick({ ja: o.title, en: o.title_en }))), h('span', { class: 'd' }, phr(pick({ ja: o.kind, en: o.kind_en }))), h('span', { class: 'd' }, phr(pick({ ja: o.drink, en: o.drink_en }))))));
   });
-  box.append(h('div', { class: 'tile fill' }, h('span', { class: 'tx' }, h('b', {}, t('tips.more')), h('span', { class: 'd' }, t('tips.more.d')))));
+  box.append(h('div', { class: 'tile fill' }, h('span', { class: 'tx' }, h('b', {}, phr(t('tips.more'))), h('span', { class: 'd' }, phr(t('tips.more.d'))))));
   root.append(box);
   return root;
 }

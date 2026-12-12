@@ -272,3 +272,10 @@ body.noscroll{overflow:hidden}
 .gbtn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--ink);min-height:48px;font-weight:700}
 .gbtn .gl{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#34a853 50%,#fbbc05 75%,#ea4335);color:#fff;font-weight:800;font-size:14px}
 .or{margin:12px 0 0;text-align:center;color:var(--sub);font-size:13px}
+
+/* 日本語の折り返し: 文節単位(対応ブラウザ)。行頭に句読点・小書き文字を置かない */
+body{line-break:strict;word-break:auto-phrase}
+.kp{display:inline-block}
+.hero h1,.bn b,.tile .tx b,.bn .d,.tile .d{text-wrap:balance}
+.hero p,.lead,small,.stats,.foot-wrap p{text-wrap:pretty}
+.tile .d,.bn .d{overflow-wrap:anywhere}

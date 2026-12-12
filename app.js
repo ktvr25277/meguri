@@ -1,11 +1,11 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212j';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212j';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212j';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212j';
-import { MapView } from './map.js?v=20261212j';
-import { initAuth, openAccount } from './auth.js?v=20261212j';
-import { VIEWS, h, footer, openTip } from './views.js?v=20261212j';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212k';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212k';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212k';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212k';
+import { MapView } from './map.js?v=20261212k';
+import { initAuth, openAccount } from './auth.js?v=20261212k';
+import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212k';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -76,7 +76,7 @@ function renderTop() {
   $('age').textContent = t('age');
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
-  $('h1').textContent = t('tagline'); $('hsub').textContent = t('tagline.sub');
+  $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
   $('cta-go').textContent = t('hero.go'); $('cta-near').textContent = t('hero.near');
   const sel = $('pref'); sel.innerHTML = '';
   sel.add(new Option(t('hero.pref'), '__'));
@@ -86,12 +86,12 @@ function renderTop() {
   document.documentElement.lang = state.lang;
   if (data) {
     const c = ty => data.items.filter(d => d.t === ty).length;
-    $('stats').textContent = t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length });
+    $('stats').replaceChildren(phr(t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length }), ' '));
   }
   const hc = $('herocard'); if (!hc.querySelector('img')) hc.prepend(img(PHOTOS.hero, 1200), credit(PHOTOS.hero));
   const nav = $('banners'); nav.innerHTML = '';
   TABS.forEach(tb => nav.append(h('a', { class: 'bn', href: '#sec-' + tb.id },
-    img(PHOTOS[tb.id], 800), icon(tb.icon, 20), h('span', { class: 'tx' }, h('b', {}, t('bn.' + tb.id)), h('span', { class: 'd' }, t('bn.' + tb.id + '.d'))))));
+    img(PHOTOS[tb.id], 800), icon(tb.icon, 20), h('span', { class: 'tx' }, h('b', {}, phr(t('bn.' + tb.id))), h('span', { class: 'd' }, phr(t('bn.' + tb.id + '.d')))))));
   ['popular', 'tips', 'favs'].forEach(id => { const box = $('s-' + id); if (box && !box.firstChild) box.append(img(PHOTOS[id], 1200), credit(PHOTOS[id])); });
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
