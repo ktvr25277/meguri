@@ -397,3 +397,5 @@ body{line-break:strict;word-break:auto-phrase}
 .typebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0}.tb-l{font-size:13px;font-weight:700;color:var(--sub)}
 .awchip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fff7e8;border:1px solid #f1dcae;font-size:12px;font-weight:700;color:#8a4a00;white-space:nowrap}
 .awbox{margin:10px 0;padding:12px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f1dcae}.awbox ul{margin:6px 0;padding-left:18px;font-size:13.5px}
+/* 低めのタイル(新しい醸造所・人気のビール) */
+.tile2.rec .t2-body{padding:10px 12px;gap:0}.tile2.rec .t2-name{font-size:15px}.tile2.rec .rec-ym{margin:2px 0}.tile2.rec .t2-one{font-size:12.5px}

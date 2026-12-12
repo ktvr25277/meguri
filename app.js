@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213c';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213c';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213c';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213c';
-import { MapView } from './map.js?v=20261213c';
-import { initAuth, openAccount } from './auth.js?v=20261213c';
-import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213c';
-import { initTaste } from './taste.js?v=20261213c';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213d';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213d';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213d';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213d';
+import { MapView } from './map.js?v=20261213d';
+import { initAuth, openAccount } from './auth.js?v=20261213d';
+import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213d';
+import { initTaste } from './taste.js?v=20261213d';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -24,7 +24,7 @@ const actions = {
     if (!state.sel) savedView = map.getView();
     set({ sel: k });
     goMap();
-    if (center !== false && d.la != null) requestAnimationFrame(() => map.flyTo(d.lo, d.la, 12));
+    if (center !== false && d.la != null) requestAnimationFrame(() => { if (!map.focusMaker(k)) map.flyTo(d.lo, d.la, 12); });
   },
   deselect() {
     const v = savedView; savedView = null; if (v) setTimeout(() => map.setView(v), 60);
@@ -74,9 +74,17 @@ const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 // ---- 見た目の組み立て ----
 // 地図の枠をちょうど見える位置へ(ページ内を滑らかに移動)
 function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function renderSummary() {
+  const sec = $('about-site'); if (!sec) return;
+  if (!sec.dataset.ja) sec.dataset.ja = sec.innerHTML;
+  if (state.lang === 'ja') { sec.innerHTML = sec.dataset.ja; return; }
+  const lis = [...sec.querySelectorAll('li a')].map(a => a.getAttribute('href')), b = data ? data.items.filter(d => d.t === 'b').length : 870, s = data ? data.items.filter(d => d.t === 's').length : 1746;
+  sec.replaceChildren(h('h2', { id: 'ssr-h' }, t('ssr.h')), h('p', {}, t('ssr.p1', { b: b.toLocaleString(), s: s.toLocaleString() })), h('p', {}, t('ssr.p2'), ' ', h('a', { href: 'about.html' }, t('ssr.about'))),
+    h('h3', { style: 'font-size:15px;margin:14px 0 4px' }, t('ssr.pref')), h('ul', {}, lis.map((href, i) => h('li', {}, h('a', { href }, PREFS[i] ? PREFS[i][1] : href)))));
+}
 function renderTop() {
   $('age').textContent = t('age');
-  document.title = t('doc.title');
+  document.title = t('doc.title'); renderSummary();
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));

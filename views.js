@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213c';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213c';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213c';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213c';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213c';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213c';
+import { state, toggleFav, setVote } from './store.js?v=20261213d';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213d';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213d';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213d';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213d';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213d';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -181,7 +181,6 @@ function detail(ctx, d) {
     q ? h('a', { class: 'btn', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer' }, t('gmap')) : null,
     FEATURES.share ? h('button', { class: 'btn', onclick: () => ctx.actions.share(d) }, t('share')) : null));
   root.append(h('p', { class: 'meta hintfav' }, '☆ ' + t('hint.fav')));
-  root.append(h('p', { class: 'meta drive' }, '🚃 ' + t('drive')));
   if (d.t === 's' && d.br && d.br.length) {
     root.append(h('h3', {}, t('brands')));
     root.append(h('ul', { class: 'brands' }, d.br.map(b => h('li', {}, h('b', {}, b[0]), flavTags(b[1]).map(f => h('span', { class: 'ft' }, f))))));
