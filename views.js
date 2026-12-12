@@ -2,9 +2,17 @@
 import { state, toggleFav, setVote } from './store.js';
 import { t, prefName, pick } from './i18n.js';
 import { nameOf, typeOf, km } from './data.js';
-import { FEATURES } from './config.js';
+import { FEATURES, iconSvg } from './config.js';
 
 // ---- 小さな道具 ----
+// お酒の種類の目印(絵+文字)。ビール=琥珀色のジョッキ、日本酒=青磁色のとっくり
+export function typeTag(d, withText = true) {
+  const e = h('span', { class: 'tt tt-' + d.t });
+  e.innerHTML = iconSvg(d.t, 15);
+  if (withText) e.append(document.createTextNode(t('type.' + (d.t === 'b' ? 'beer' : 'sake'))));
+  return e;
+}
+const bigIcon = d => { const e = h('span', { class: 'bi bi-' + d.t, 'aria-hidden': 'true' }); e.innerHTML = iconSvg(d.t, 22); return e; };
 export function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const k in props || {}) {
@@ -19,7 +27,7 @@ export function h(tag, props, ...kids) {
 }
 const ymText = y => { y = String(y); return state.lang === 'ja' ? y.slice(0, 4) + '年' + +y.slice(4, 6) + '月' : y.slice(0, 4) + '-' + y.slice(4, 6); };
 const flavTags = f => (f ? f.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(o => t('flav')[o[1]]) : []);
-const subText = d => [prefName(d.p), t('type.' + typeOf(d).id), d.y ? ymText(d.y) : null].filter(Boolean).join(' ・ ');
+const subText = (d, noType) => [prefName(d.p), noType ? null : t('type.' + typeOf(d).id), d.y ? ymText(d.y) : null].filter(Boolean).join(' ・ ');
 
 export function distText(d, user) {
   if (!user || d.la == null) return '';
@@ -34,17 +42,21 @@ export function makerRow(d, ctx) {
   const dist = distText(d, state.user);
   return h('li', { class: 'row' },
     h('button', { class: 'nm', onclick: () => ctx.actions.select(d.k, true) },
-      h('span', { class: 'bub ' + ty.sprite }),
+      bigIcon(d),
       h('span', { class: 'tx' },
         h('b', {}, nameOf(d)),
-        h('span', {}, subText(d) + (brandLine ? ' ・ ' + brandLine : '')))),
+        h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
     dist ? h('span', { class: 'dist' }, dist) : null,
     h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': 'favorite', onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
 }
 
+// 投票ボタン。数字は「このブラウザでの投票」(みんなの集計は、ログイン機能のあとに出ます)
 export function voteRow(id, ctx) {
-  return h('div', { class: 'vrow' }, [1, 2, 3].map(n =>
-    h('button', { class: state.votes[id] === n ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); } }, t('vote.' + n))));
+  return h('div', { class: 'vrow' }, [1, 2, 3].map(n => {
+    const mine = state.votes[id] === n ? 1 : 0;
+    return h('button', { class: mine ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); } },
+      h('span', {}, t('vote.' + n)), h('b', { class: 'vc' }, String(mine)));
+  }));
 }
 
 export function footer() {
@@ -88,7 +100,7 @@ function detail(ctx, d) {
   root.append(h('button', { class: 'back', onclick: () => ctx.actions.deselect() }, '← ' + t('back')));
   root.append(h('h2', {}, nameOf(d)));
   if (d.b) root.append(h('div', { class: 'co' }, d.c));
-  root.append(h('p', { class: 'meta' }, subText(d) + (d.y ? ' ' + t('open') : '')));
+  root.append(h('p', { class: 'meta' }, typeTag(d), ' ' + subText(d, true) + (d.y ? ' ' + t('open') : '')));
   root.append(h('div', { class: 'tags' },
     h('span', { class: 'tag' }, t('tour') + ': ' + t('tbd')),
     h('span', { class: 'tag' }, t('lang') + ': ' + t('tbd')),
@@ -119,9 +131,11 @@ function popular(ctx) {
     data.rank.top.slice(0, 20).forEach(o => {
       const d = data.byKey.get(o.k); if (!d) return;
       box.append(h('div', { class: 'card' },
-        h('div', { class: 'rk' }, h('span', { class: 'no' }, o.r), h('h3', {}, o.n)),
+        h('div', { class: 'rk' }, h('span', { class: 'no' }, o.r), h('h3', {}, o.n), typeTag(d)),
         h('p', { class: 'by' }, nameOf(d) + ' (' + prefName(d.p) + ')'),
+        o.s ? h('p', { class: 'score' }, h('span', {}, t('pop.score')), h('b', {}, o.s.toFixed(2)), h('em', {}, ' / 5'), h('i', { class: 'bar' }, h('u', { style: 'width:' + Math.round(o.s / 5 * 100) + '%' }))) : null,
         h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
+        h('p', { class: 'votehd' }, t('pop.votes')),
         voteRow('b:' + o.n + ':' + o.k, ctx),
         h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')))));
     });

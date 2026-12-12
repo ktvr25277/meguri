@@ -1,10 +1,8 @@
 // 地図: Leaflet + 国土地理院の淡色地図タイル。
 // 画面側(app.js)とのやりとりは、この部品の公開メソッドだけ。Googleマップなどに差し替えるときは、同じメソッドを持つ部品に置き換えます。
-import { TYPES, MAP } from './config.js';
+import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js';
 
 const L = window.L;
-const COL = { b: '#f29a1a', s: '#2fae93' };       // ビール=琥珀色 / 日本酒=青磁色
-const typeCode = d => d.t;
 
 export class MapView {
   // o: { onTap(d|null), onCluster(items), onMove() }
@@ -23,8 +21,8 @@ export class MapView {
     this.cluster = L.markerClusterGroup({
       showCoverageOnHover: false, spiderfyOnMaxZoom: true, maxClusterRadius: MAP.clusterPx, chunkedLoading: true, disableClusteringAtZoom: 14,
       iconCreateFunction: c => {
-        const n = c.getChildCount(), s = n < 10 ? 34 : n < 100 ? 40 : 48;
-        return L.divIcon({ html: '<span>' + n + '</span>', className: 'mk-cluster', iconSize: [s, s] });
+        const ch = c.getAllChildMarkers(), n = ch.length, nb = ch.filter(x => x._d.t === 'b').length, p = Math.round(nb / n * 100), s = n < 10 ? 38 : n < 100 ? 44 : 52;
+        return L.divIcon({ html: '<i style="background:conic-gradient(' + TYPE_COLOR.b + ' 0 ' + p + '%,' + TYPE_COLOR.s + ' ' + p + '% 100%)"></i><span>' + n + '</span>', className: 'mk-cluster', iconSize: [s, s] });
       },
     });
     this.cluster.on('clusterclick', e => { this.o.onCluster && this.o.onCluster(e.layer.getAllChildMarkers().map(m => m._d)); });
@@ -40,23 +38,23 @@ export class MapView {
   setItems(a) {
     this.items = a; this.markers.clear(); this.cluster.clearLayers();
     const ms = a.map(d => {
-      const m = L.circleMarker([d.la, d.lo], this.style(d));
+      const m = L.marker([d.la, d.lo], { icon: this.icon(d), keyboard: false });
       m._d = d; m.on('click', e => { L.DomEvent.stopPropagation(e); this.o.onTap && this.o.onTap(d); });
       this.markers.set(d.k, m); return m;
     });
     this.cluster.addLayers(ms);
     this.drawSel();
   }
-  style(d) {
+  icon(d) {
     const fav = this.favs.has(d.k);
-    return { radius: fav ? 9 : 7, color: fav ? '#ff4f93' : '#ffffff', weight: fav ? 3 : 2, fillColor: COL[typeCode(d)] || '#888', fillOpacity: 1 };
+    return L.divIcon({ html: iconSvg(d.t, 17), className: 'mk mk-' + d.t + (fav ? ' mk-fav' : ''), iconSize: [30, 30], iconAnchor: [15, 15] });
   }
-  setFavs(s) { this.favs = s; this.markers.forEach(m => m.setStyle(this.style(m._d))); this.drawSel(); }
+  setFavs(s) { this.favs = s; this.markers.forEach(m => m.setIcon(this.icon(m._d))); this.drawSel(); }
   setSelected(k) { this.sel = k; this.drawSel(); }
   drawSel() {
     this.selLayer.clearLayers();
     const m = this.sel && this.markers.get(this.sel);
-    if (m) L.circleMarker(m.getLatLng(), { radius: 15, color: '#14213a', weight: 3, fillColor: '#14213a', fillOpacity: 0.12, interactive: false }).addTo(this.selLayer);
+    if (m) L.circleMarker(m.getLatLng(), { radius: 21, color: '#14213a', weight: 3, fillColor: '#14213a', fillOpacity: 0.1, interactive: false }).addTo(this.selLayer);
     if (this.user) L.circleMarker([this.user.lat, this.user.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2f7bff', fillOpacity: 1, interactive: false }).addTo(this.selLayer);
   }
   setUser(u) { this.user = u; this.drawSel(); }

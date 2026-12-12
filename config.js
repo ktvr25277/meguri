@@ -46,3 +46,11 @@ export const PHOTOS = {
   tips:    { u: U('photo-1563982546195-cc1678a6ca8b'), by: 'Thyla Jane', page: 'https://unsplash.com/photos/q_LrF-o3XZ0', alt: '明治神宮の酒樽(飾り樽)' },
   favs:    { u: U('photo-1663060435381-7a3d91a59836'), by: 'monica di loxley', page: 'https://unsplash.com/photos/3Mcn6WhJVds', alt: 'クラフトビールのグラス' },
 };
+
+// お酒の種類を見分けるための小さな絵(地図の点・一覧・見出しで共通)。b=ビール(ジョッキ) s=日本酒(とっくり)
+const ICON_PATH = {
+  b: '<path d="M6 8h9v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 10h1.8a2 2 0 0 1 0 4.5H15"/><path d="M6 8c0-1.6 1.2-2.6 2.5-2.6.6-1 2.6-1 3.2 0C13 5 15 5.8 15 8"/>',
+  s: '<path d="M10 3.5h4v2.8l2 2.7v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-2.7z"/><path d="M8 13h8"/>',
+};
+export const iconSvg = (t, size = 16) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATH[t] || '') + '</svg>';
+export const TYPE_COLOR = { b: '#f29a1a', s: '#2fae93' };

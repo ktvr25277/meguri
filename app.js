@@ -1,5 +1,5 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS } from './config.js';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js';
 import { state, on, set, toggleFav, setLang } from './store.js';
 import { t, PREFS, prefName, LANGS } from './i18n.js';
 import { loadAll, typeOf, nameOf, km } from './data.js';
@@ -84,6 +84,12 @@ function renderTop() {
   ['popular', 'tips', 'favs'].forEach(id => { const box = $('s-' + id); if (box && !box.firstChild) box.append(img(PHOTOS[id], 1200), credit(PHOTOS[id])); });
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
+function renderLegend() {
+  const box = $('legend'); box.innerHTML = '';
+  const item = (code, text) => { const e = h('span', { class: 'lg' }, h('i', { class: 'mk mk-' + code }), text); e.firstChild.innerHTML = iconSvg(code, 15); return e; };
+  box.append(h('b', {}, t('legend.t') + ':'), item('b', t('legend.b')), item('s', t('legend.s')),
+    h('span', { class: 'lg' }, h('i', { class: 'mkc' }, '12'), t('legend.c')));
+}
 function renderChips() {
   const box = $('chips'); box.innerHTML = '';
   TYPES.forEach(ty => {
@@ -95,7 +101,7 @@ function renderChips() {
         if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
         shown = 12; set({ types: on_ });
       },
-    }, h('i', { class: 'dot ' + ty.sprite }), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, String(n)) : null));
+    }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, String(n)) : null));
   });
   if (FEATURES.geolocate) box.append(h('button', { class: 'chip', onclick: () => actions.locate() },
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
@@ -128,7 +134,7 @@ on(keys => {
   if (has('favs')) map.setFavs(state.favs);
   if (has('sel')) map.setSelected(state.sel);
   if (has('user')) map.setUser(state.user);
-  if (has('lang')) { renderTop(); renderChips(); renderSections(); }
+  if (has('lang')) { renderTop(); renderChips(); renderLegend(); renderSections(); }
   if (has('favs') || has('votes') || has('lang')) renderSections();
   schedulePanel(has('favs') || has('votes'));
 });
@@ -161,7 +167,7 @@ async function start() {
   renderTop(); renderSections();
   map.setLand(data.land);
   updateMap(); map.setFavs(state.favs);
-  renderChips();
+  renderChips(); renderLegend();
   map.fitJapan(false);
   const k = new URLSearchParams(location.search).get('k');
   if (k && data.byKey.has(k)) {
