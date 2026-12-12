@@ -373,3 +373,11 @@ body{line-break:strict;word-break:auto-phrase}
 .fb{display:grid;grid-template-columns:3.8em 1fr 2.6em;align-items:center;gap:8px;font-size:13px}
 .fb i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.fb u{display:block;height:100%;background:var(--s)}
 .fb em{font-style:normal;color:var(--sub);text-align:right}
+/* 検索・いちばん近い造り手 */
+.searchbox{position:relative;margin:0 0 12px}
+.searchbox input{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:15px}
+.qres{position:absolute;left:0;right:0;top:50px;z-index:1100;list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(20,33,58,.16);max-height:50vh;overflow:auto}
+.qres button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:10px;background:none;text-align:left}
+.qres button:hover{background:var(--soft)}.qres b{font-size:15px}.qres span{font-size:12.5px;color:var(--sub)}.qres .qn{padding:10px;font-size:13px;color:var(--sub)}
+.nearcard{display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:14px;background:var(--b-lt);color:var(--b-dk);text-align:left}
+.nearcard .nct{font-size:12px;font-weight:700}.nearcard b{font-size:17px;color:var(--ink)}.nearcard .ncd{font-size:13px;display:flex;align-items:center;gap:4px}.nearcard small{font-size:11.5px;opacity:.8}

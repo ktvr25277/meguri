@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212l';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212l';
-import { nameOf, typeOf, km } from './data.js?v=20261212l';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261212l';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212l';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212l';
+import { state, toggleFav, setVote } from './store.js?v=20261212n';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212n';
+import { nameOf, typeOf, km } from './data.js?v=20261212n';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261212n';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212n';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212n';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -124,6 +124,8 @@ function explore(ctx) {
   const root = h('div', { class: 'view' });
   if (!s.sel) {
     if (s.pref) root.append(h('button', { class: 'prefcard', onclick: () => openModal(() => prefModal(ctx, s.pref)) }, h('b', {}, t('pref.go', { p: prefName(s.pref) })), h('span', {}, '→')));
+    if (s.user) { const nd = data.items.filter(d => d.la != null && s.types[typeOf(d).id]).map(d => [km(s.user.lat, s.user.lon, d.la, d.lo), d]).sort((a, b) => a[0] - b[0])[0];
+      if (nd) root.append(h('button', { class: 'nearcard', onclick: () => ctx.actions.select(nd[1].k, true) }, h('span', { class: 'nct' }, t('near.title')), h('b', {}, nameOf(nd[1])), h('span', { class: 'ncd' }, typeTag(nd[1]), ' ' + prefName(nd[1].p) + ' ・ ' + t('dist', { km: nd[0] < 10 ? nd[0].toFixed(1) : Math.round(nd[0]) })), h('small', {}, t('near.note')))); }
     if (ctx.wide()) {
       // 日本全体が見えているときは、一覧ではなく都道府県の選択にする(番号の対応が分かるようにするため)
       root.append(h('div', { class: 'lhead' }, h('b', {}, t('pref.pick.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('pref.pick'))));

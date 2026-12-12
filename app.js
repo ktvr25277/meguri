@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212l';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212l';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212l';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212l';
-import { MapView } from './map.js?v=20261212l';
-import { initAuth, openAccount } from './auth.js?v=20261212l';
-import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212l';
-import { initTaste } from './taste.js?v=20261212l';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212n';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212n';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212n';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212n';
+import { MapView } from './map.js?v=20261212n';
+import { initAuth, openAccount } from './auth.js?v=20261212n';
+import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212n';
+import { initTaste } from './taste.js?v=20261212n';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -164,7 +164,7 @@ on(keys => {
   if (has('favs')) map.setFavs(state.favs);
   if (has('sel')) map.setSelected(state.sel);
   if (has('user')) map.setUser(state.user);
-  if (has('lang')) { renderTop(); renderChips(); renderLegend(); renderSections(); }
+  if (has('lang')) { renderTop(); renderChips(); renderLegend(); renderSections(); if ($('q')) $('q').placeholder = t('search.ph'); }
   if (has('account') || has('lang')) renderLogin();
   if (has('favs') || has('votes') || has('lang')) renderSections();
   schedulePanel(has('favs') || has('votes'));
@@ -175,6 +175,24 @@ window.addEventListener('popstate', () => {
   if (k && data.byKey.has(k)) set({ sel: k });
   else { pushed = false; if (state.sel) set({ sel: null }); }
 });
+
+// ---- 検索(名前・ひらがな・カタカナ) ----
+const norm = x => String(x || '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-＿_(（)）]/g, '');
+let sidx = null;
+function buildSearch() {
+  sidx = data.items.map(d => ({ d, s: norm(nameOf(d) + ' ' + (d.b || '') + ' ' + (d.c || '') + ' ' + (d.br || []).map(b => b[0]).join(' ')), n: norm(nameOf(d)) }));
+}
+function doSearch() {
+  const q = norm($('q').value), box = $('qres'); box.replaceChildren();
+  if (!q) { box.hidden = true; return; }
+  const hit = sidx.filter(o => o.s.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (a.s.indexOf(q) - b.s.indexOf(q))).slice(0, 8);
+  if (!hit.length) box.append(h('li', { class: 'qn' }, t('search.none')));
+  hit.forEach(o => { const d = o.d, br = (d.br || []).find(b => norm(b[0]).includes(q));
+    box.append(h('li', {}, h('button', { onclick: () => { box.hidden = true; $('q').value = ''; actions.select(d.k, true); } },
+      h('b', {}, nameOf(d)), h('span', {}, [t('type.' + (d.t === 'b' ? 'beer' : 'sake')), prefName(d.p), br ? br[0] : ''].filter(Boolean).join(' ・ ')))));
+  });
+  box.hidden = false;
+}
 
 // ---- 起動 ----
 async function start() {
@@ -195,7 +213,8 @@ async function start() {
     data = await loadAll();
   } catch (e) { $('loading').textContent = t('err'); return; }
   $('loading').remove();
-  initTaste(data.items);
+  initTaste(data.items); buildSearch();
+  $('q').placeholder = t('search.ph'); $('q').setAttribute('aria-label', t('search.ph')); $('q').oninput = doSearch;
   renderTop(); renderSections();
   map.setLand(data.land);
   $('loginbtn').onclick = openAccount; renderLogin();
@@ -210,6 +229,8 @@ async function start() {
     const d = data.byKey.get(k); if (d.la != null) map.flyTo(d.lo, d.la, 12, false);
     setTimeout(goMap, 300);
   }
+  const pq = new URLSearchParams(location.search).get('pref');
+  if (pq && PREFS.some(([j]) => j === pq)) { shown = 12; set({ pref: pq, sel: null }); }
   renderPanel(); setTimeout(() => renderPanel(), 600);
 }
 start();

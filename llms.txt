@@ -1,0 +1,63 @@
+# 造り手めぐり
+
+> 日本全国のクラフトビール醸造所(870軒)と日本酒の蔵(1746軒)を、都道府県別の一覧と地図で探せる日本語サイトです。旅先でいちばん近いお酒の造り手を見つけるためのサイトです。
+
+## 主要ページ
+- [トップ(地図)](https://meguri.bloomsfun.com/): 全国の造り手の地図
+- [サイトについて・データの出典](https://meguri.bloomsfun.com/about.html): 目的、出典、注意
+- [プライバシー](https://meguri.bloomsfun.com/privacy.html)
+
+## 都道府県別の一覧
+- [北海道](https://meguri.bloomsfun.com/pref-hokkaido.html): 醸造所42軒・日本酒の蔵21軒
+- [青森県](https://meguri.bloomsfun.com/pref-aomori.html): 醸造所8軒・日本酒の蔵23軒
+- [岩手県](https://meguri.bloomsfun.com/pref-iwate.html): 醸造所17軒・日本酒の蔵31軒
+- [宮城県](https://meguri.bloomsfun.com/pref-miyagi.html): 醸造所14軒・日本酒の蔵39軒
+- [秋田県](https://meguri.bloomsfun.com/pref-akita.html): 醸造所9軒・日本酒の蔵44軒
+- [山形県](https://meguri.bloomsfun.com/pref-yamagata.html): 醸造所8軒・日本酒の蔵75軒
+- [福島県](https://meguri.bloomsfun.com/pref-fukushima.html): 醸造所12軒・日本酒の蔵71軒
+- [茨城県](https://meguri.bloomsfun.com/pref-ibaraki.html): 醸造所17軒・日本酒の蔵46軒
+- [栃木県](https://meguri.bloomsfun.com/pref-tochigi.html): 醸造所13軒・日本酒の蔵35軒
+- [群馬県](https://meguri.bloomsfun.com/pref-gunma.html): 醸造所15軒・日本酒の蔵26軒
+- [埼玉県](https://meguri.bloomsfun.com/pref-saitama.html): 醸造所30軒・日本酒の蔵40軒
+- [千葉県](https://meguri.bloomsfun.com/pref-chiba.html): 醸造所35軒・日本酒の蔵35軒
+- [東京都](https://meguri.bloomsfun.com/pref-tokyo.html): 醸造所118軒・日本酒の蔵19軒
+- [神奈川県](https://meguri.bloomsfun.com/pref-kanagawa.html): 醸造所63軒・日本酒の蔵18軒
+- [新潟県](https://meguri.bloomsfun.com/pref-niigata.html): 醸造所20軒・日本酒の蔵113軒
+- [富山県](https://meguri.bloomsfun.com/pref-toyama.html): 醸造所8軒・日本酒の蔵25軒
+- [石川県](https://meguri.bloomsfun.com/pref-ishikawa.html): 醸造所7軒・日本酒の蔵46軒
+- [福井県](https://meguri.bloomsfun.com/pref-fukui.html): 醸造所5軒・日本酒の蔵36軒
+- [山梨県](https://meguri.bloomsfun.com/pref-yamanashi.html): 醸造所17軒・日本酒の蔵13軒
+- [長野県](https://meguri.bloomsfun.com/pref-nagano.html): 醸造所30軒・日本酒の蔵93軒
+- [岐阜県](https://meguri.bloomsfun.com/pref-gifu.html): 醸造所12軒・日本酒の蔵52軒
+- [静岡県](https://meguri.bloomsfun.com/pref-shizuoka.html): 醸造所30軒・日本酒の蔵30軒
+- [愛知県](https://meguri.bloomsfun.com/pref-aichi.html): 醸造所24軒・日本酒の蔵45軒
+- [三重県](https://meguri.bloomsfun.com/pref-mie.html): 醸造所11軒・日本酒の蔵39軒
+- [滋賀県](https://meguri.bloomsfun.com/pref-shiga.html): 醸造所15軒・日本酒の蔵47軒
+- [京都府](https://meguri.bloomsfun.com/pref-kyoto.html): 醸造所21軒・日本酒の蔵49軒
+- [大阪府](https://meguri.bloomsfun.com/pref-osaka.html): 醸造所39軒・日本酒の蔵21軒
+- [兵庫県](https://meguri.bloomsfun.com/pref-hyogo.html): 醸造所29軒・日本酒の蔵98軒
+- [奈良県](https://meguri.bloomsfun.com/pref-nara.html): 醸造所12軒・日本酒の蔵35軒
+- [和歌山県](https://meguri.bloomsfun.com/pref-wakayama.html): 醸造所9軒・日本酒の蔵17軒
+- [鳥取県](https://meguri.bloomsfun.com/pref-tottori.html): 醸造所8軒・日本酒の蔵21軒
+- [島根県](https://meguri.bloomsfun.com/pref-shimane.html): 醸造所12軒・日本酒の蔵36軒
+- [岡山県](https://meguri.bloomsfun.com/pref-okayama.html): 醸造所13軒・日本酒の蔵38軒
+- [広島県](https://meguri.bloomsfun.com/pref-hiroshima.html): 醸造所16軒・日本酒の蔵50軒
+- [山口県](https://meguri.bloomsfun.com/pref-yamaguchi.html): 醸造所10軒・日本酒の蔵33軒
+- [徳島県](https://meguri.bloomsfun.com/pref-tokushima.html): 醸造所8軒・日本酒の蔵15軒
+- [香川県](https://meguri.bloomsfun.com/pref-kagawa.html): 醸造所10軒・日本酒の蔵8軒
+- [愛媛県](https://meguri.bloomsfun.com/pref-ehime.html): 醸造所9軒・日本酒の蔵38軒
+- [高知県](https://meguri.bloomsfun.com/pref-kochi.html): 醸造所6軒・日本酒の蔵23軒
+- [福岡県](https://meguri.bloomsfun.com/pref-fukuoka.html): 醸造所19軒・日本酒の蔵57軒
+- [佐賀県](https://meguri.bloomsfun.com/pref-saga.html): 醸造所4軒・日本酒の蔵28軒
+- [長崎県](https://meguri.bloomsfun.com/pref-nagasaki.html): 醸造所3軒・日本酒の蔵14軒
+- [熊本県](https://meguri.bloomsfun.com/pref-kumamoto.html): 醸造所9軒・日本酒の蔵15軒
+- [大分県](https://meguri.bloomsfun.com/pref-oita.html): 醸造所6軒・日本酒の蔵24軒
+- [宮崎県](https://meguri.bloomsfun.com/pref-miyazaki.html): 醸造所11軒・日本酒の蔵8軒
+- [鹿児島県](https://meguri.bloomsfun.com/pref-kagoshima.html): 醸造所15軒・日本酒の蔵12軒
+- [沖縄県](https://meguri.bloomsfun.com/pref-okinawa.html): 醸造所21軒・日本酒の蔵11軒
+
+## データの出典と注意
+- ビール醸造所の名前・住所・開業年月: きた産業株式会社「クラフトビール全国醸造所リスト」(取得できた分。2022年開業の醸造所は未収録)
+- 日本酒の蔵・銘柄・味の傾向: さけのわ(https://sakenowa.com)のデータ。味の数字は利用者の感想の集計で、このサイトの評価ではありません
+- 日本酒の蔵の地図上の位置は目安です。閉店・移転などは最新と違う場合があるため、訪問前に公式の案内を確認してください
+- お酒は20歳になってから

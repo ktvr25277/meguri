@@ -1,8 +1,8 @@
 // ログイン(Supabase)。メールに届くリンクを押すだけのログイン方式です。パスワードは使いません。
 // 画面側とのやりとり: initAuth() / openAccount() / state.account。キーは公開前提の「publishable key」です(行ごとの権限設定で守っています)。
-import { state, hooks, applyRemote, on } from './store.js?v=20261212l';
-import { t } from './i18n.js?v=20261212l';
-import { h, openModal } from './views.js?v=20261212l';
+import { state, hooks, applyRemote, on } from './store.js?v=20261212n';
+import { t } from './i18n.js?v=20261212n';
+import { h, openModal } from './views.js?v=20261212n';
 
 const URL = 'https://surnaxsfkafqrdzduvgy.supabase.co', KEY = 'sb_publishable_J8hM6iSwJongExZ26vMPMg_KSRRPjZf';
 let sess = null, toast = () => {};
