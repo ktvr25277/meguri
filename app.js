@@ -1,10 +1,10 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212g';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212g';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212g';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212g';
-import { MapView } from './map.js?v=20261212g';
-import { VIEWS, h, footer, openTip } from './views.js?v=20261212g';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212h';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212h';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212h';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212h';
+import { MapView } from './map.js?v=20261212h';
+import { VIEWS, h, footer, openTip } from './views.js?v=20261212h';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;

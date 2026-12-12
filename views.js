@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212g';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212g';
-import { nameOf, typeOf, km } from './data.js?v=20261212g';
-import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212g';
+import { state, toggleFav, setVote } from './store.js?v=20261212h';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212h';
+import { nameOf, typeOf, km } from './data.js?v=20261212h';
+import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212h';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -156,6 +156,7 @@ function detail(ctx, d) {
     d.u && !/facebook\.com|instagram\.com/.test(d.u) ? h('a', { class: 'btn', href: d.u, target: '_blank', rel: 'noopener noreferrer' }, t('site')) : null,
     q ? h('a', { class: 'btn', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer' }, t('gmap')) : null,
     FEATURES.share ? h('button', { class: 'btn', onclick: () => ctx.actions.share(d) }, t('share')) : null));
+  root.append(h('p', { class: 'meta hintfav' }, '☆ ' + t('hint.fav')));
   root.append(h('p', { class: 'meta drive' }, '🚃 ' + t('drive')));
   if (d.t === 's' && d.br && d.br.length) {
     root.append(h('h3', {}, t('brands')));
@@ -237,6 +238,7 @@ function whereBox(ctx, o) {
 function tipModal(ctx, o) {
   const d = o.k && ctx.data.byKey.get(o.k);
   return h('div', { class: 'mbody' },
+    o.art ? h('img', { class: 'martc', src: o.art, alt: '' }) : null,
     h('p', { class: 'mrank' }, pick({ ja: o.kind, en: o.kind_en })), h('h3', {}, pick({ ja: o.title, en: o.title_en })),
     h('p', { class: 'meta' }, t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
     whereBox(ctx, o),
@@ -253,7 +255,7 @@ function tips(ctx) {
   data.works.forEach(o => {
     const d = o.k && data.byKey.get(o.k);
     box.append(h('button', { class: 'tile ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
-      h('img', { src: PHOTOS.tips.u + '600', alt: '', loading: 'lazy' }),
+      h('img', { src: o.art || (PHOTOS.tips.u + '600'), alt: '', loading: 'lazy' }),
       h('span', { class: 'tx' }, h('b', {}, pick({ ja: o.title, en: o.title_en })), h('span', { class: 'd' }, pick({ ja: o.kind, en: o.kind_en })), h('span', { class: 'd' }, (d ? prefName(d.p) + ' ・ ' : '') + pick({ ja: o.drink, en: o.drink_en })))));
   });
   box.append(h('div', { class: 'tile fill' }, h('span', { class: 'tx' }, h('b', {}, t('tips.more')), h('span', { class: 'd' }, t('tips.more.d')))));
@@ -266,6 +268,7 @@ function favs(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   const arr = data.items.filter(d => state.favs.has(d.k));
   root.append(h('h2', { class: 'vt' }, t('favs.title')), h('p', { class: 'lead' }, t('favs.lead')));
+  root.append(h('ol', { class: 'guide' }, [1, 2, 3].map(i => h('li', {}, h('b', {}, t('guide.' + i)), h('span', {}, t('guide.' + i + '.d'))))));
   const ul = h('ul', { class: 'rows' });
   if (!arr.length) ul.append(h('li', { class: 'empty' }, t('favs.none'))); else arr.forEach(d => ul.append(makerRow(d, ctx)));
   root.append(ul, similar(ctx, arr));

@@ -11,7 +11,8 @@
   "text_en": "A story about a young woman who sets out to revive a lost sake rice. It is said to be inspired by the real story of Kusumi Shuzo in Niigata, which revived the rice Kamenoo and created the sake Kame no Okina.",
   "src": "SAKETIME「亀の翁」のページ",
   "url": "https://www.saketime.jp/brands/806/",
-  "date": "2026-12-12"
+  "date": "2026-12-12",
+  "art": "art-s312.svg"
  },
  {
   "k": "s669",
@@ -25,7 +26,8 @@
   "text_en": "A morning drama modeled on Masataka Taketsuru, founder of Nikka Whisky. His birthplace, Taketsuru Shuzo in Takehara, Hiroshima, served as the location for the hero's family brewery in the drama.",
   "src": "旅めぐり「竹鶴酒造・小笹屋酒の資料館」",
   "url": "https://tabi-mag.jp/hm0042/",
-  "date": "2026-12-12"
+  "date": "2026-12-12",
+  "art": "art-s669.svg"
  },
  {
   "k": "s480",
@@ -39,6 +41,7 @@
   "text_en": "Rumiko, who runs a brewery in Mie, became friends with the manga artist Akira Oze after reading Natsuko no Sake. In 1992 her sake Rumiko no Sake appeared, with a portrait of her drawn by Oze on the label.",
   "src": "国土交通省 多言語解説文データベース(森喜酒造場)",
   "url": "https://www.mlit.go.jp/tagengo-db/common/001554610.pdf",
-  "date": "2026-12-12"
+  "date": "2026-12-12",
+  "art": "art-s480.svg"
  }
 ]
