@@ -1,10 +1,10 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212c';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212c';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212c';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212c';
-import { MapView } from './map.js?v=20261212c';
-import { VIEWS, h, footer } from './views.js?v=20261212c';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212e';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212e';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212e';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212e';
+import { MapView } from './map.js?v=20261212e';
+import { VIEWS, h, footer } from './views.js?v=20261212e';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -19,16 +19,19 @@ const actions = {
   select(k, center) {
     const d = data.byKey.get(k); if (!d) return;
     if (history.state && history.state.k) history.replaceState({ k }, '', '?k=' + encodeURIComponent(k)); else { history.pushState({ k }, '', '?k=' + encodeURIComponent(k)); pushed = true; }
+    if (!state.sel) savedView = map.getView();
     set({ sel: k });
     goMap();
     if (center !== false && d.la != null) requestAnimationFrame(() => map.flyTo(d.lo, d.la, 12));
   },
   deselect() {
+    const v = savedView; savedView = null; if (v) setTimeout(() => map.setView(v), 60);
     if (pushed) history.back();                       // 戻るボタンと同じ動き
     else { history.replaceState({}, '', location.pathname); set({ sel: null }); }
   },
   more() { shown += 20; renderPanel(true); },
   popMore() { popN += 10; renderSections(); },
+  goTip(k) { const e = document.getElementById('tip-' + k); if (!e) return; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); },
   pickPref(j) { shown = 12; set({ pref: j, sel: null }); },
   toast(msg) {
     const e = $('toast'); e.textContent = msg; e.hidden = false;
@@ -96,7 +99,8 @@ function renderLegend() {
   const item = (code, text) => { const e = h('span', { class: 'lg' }, h('i', { class: 'mk mk-' + code }), text); e.firstChild.innerHTML = iconSvg(code, 15); return e; };
   box.append(h('b', {}, t('legend.t') + ':'), item('b', t('legend.b')), item('s', t('legend.s')),
     h('span', { class: 'lg' }, h('i', { class: 'mkc' }, '12'), t('legend.c')),
-    h('span', { class: 'lg' }, h('i', { class: 'mk mk-b nbw' }, h('b', { class: 'nb' }, '1')), t('legend.n')));
+    h('span', { class: 'lg' }, h('i', { class: 'sample' }, h('i', { class: 'mk mk-s' }), h('b', { class: 'nb' }, '1')), t('legend.n')));
+  box.querySelector('.sample .mk').innerHTML = iconSvg('s', 15);
 }
 function renderChips() {
   const box = $('chips'); box.innerHTML = '';
@@ -115,10 +119,11 @@ function renderChips() {
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
 }
 let panelQ = 0;
+let savedView = null;
 function renderPanel(keep) {
   if (!data) return;
   const body = $('pbody');
-  if (!ctx.wide() && !state.sel) map.numberVisible(ctx.inView().slice(0, shown)); else if (map.nums.size) map.numberVisible([]);
+  if (!state.sel) { if (!ctx.wide()) map.numberVisible(ctx.inView().slice(0, Math.min(shown, 30))); else if (map.nums.size) map.numberVisible([]); }
   body.replaceChildren(VIEWS.explore(ctx));
   if (!keep) $('panel').scrollTop = 0;
 }
@@ -175,7 +180,7 @@ async function start() {
   $('loading').remove();
   renderTop(); renderSections();
   map.setLand(data.land);
-  updateMap(); map.setFavs(state.favs);
+  map.setTips(new Set((data.works || []).map(o => o.k))); updateMap(); map.setFavs(state.favs);
   renderChips(); renderLegend();
   map.fitJapan(false);
   const k = new URLSearchParams(location.search).get('k');

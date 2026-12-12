@@ -1,6 +1,6 @@
 // 地図: Leaflet + 国土地理院の淡色地図タイル。
 // 画面側(app.js)とのやりとりは、この部品の公開メソッドだけ。Googleマップなどに差し替えるときは、同じメソッドを持つ部品に置き換えます。
-import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261212c';
+import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261212e';
 
 const L = window.L;
 
@@ -27,7 +27,9 @@ export class MapView {
     });
     this.cluster.on('clusterclick', e => { this.o.onCluster && this.o.onCluster(e.layer.getAllChildMarkers().map(m => m._d)); });
     this.map.addLayer(this.cluster);
+    this.numLayer = L.layerGroup().addTo(this.map);
     this.selLayer = L.layerGroup().addTo(this.map);
+    this.tips = new Set();
     this.map.on('moveend', () => this.o.onMove && this.o.onMove());
     this.map.on('click', () => this.o.onTap && this.o.onTap(null));
     this.fitJapan(false);
@@ -36,7 +38,7 @@ export class MapView {
   invalidate() { this.map.invalidateSize(); }
   setLand() {}                                     // 陸地の図は、地図タイルが担当するので不要
   setItems(a) {
-    this.items = a; this.markers.clear(); this.cluster.clearLayers();
+    this.items = a; this.markers.clear(); this.cluster.clearLayers(); this.numLayer.clearLayers(); this.nums = new Map();
     const ms = a.map(d => {
       const m = L.marker([d.la, d.lo], { icon: this.icon(d), keyboard: false });
       m._d = d; m.on('click', e => { L.DomEvent.stopPropagation(e); this.o.onTap && this.o.onTap(d); });
@@ -48,22 +50,30 @@ export class MapView {
   icon(d) {
     const fav = this.favs.has(d.k);
     const n = this.nums.get(d.k);
-    return L.divIcon({ html: iconSvg(d.t, 17) + (n ? '<b class="nb">' + n + '</b>' : ''), className: 'mk mk-' + d.t + (fav ? ' mk-fav' : ''), iconSize: [30, 30], iconAnchor: [15, 15] });
+    return L.divIcon({ html: iconSvg(d.t, 17) + (n ? '<b class="nb">' + n + '</b>' : '') + (this.tips.has(d.k) ? '<u class="bk">📖</u>' : ''), className: 'mk mk-' + d.t + (fav ? ' mk-fav' : ''), iconSize: [34, 34], iconAnchor: [17, 17] });
   }
   setFavs(s) { this.favs = s; this.markers.forEach(m => m.setIcon(this.icon(m._d))); this.drawSel(); }
   // 一覧の番号と同じ番号を、地図の点に付ける。地図の丸の中にまとまっている造り手には付かない(丸を押すと拡大します)。
   // list: 一覧の並び順の造り手。戻り値: 番号が付いた造り手の(キー→番号)
-  numberVisible(list, max = 60) {
+  numberVisible(list, max = 30) {
+    // 一覧の上位の造り手は、丸にまとめず、必ず単独の点(番号つき)として出す
     const next = new Map(); let n = 0;
-    for (const d of list) {
-      const mk = this.markers.get(d.k); if (!mk) continue;
-      if (this.cluster.getVisibleParent(mk) === mk) { next.set(d.k, ++n); if (n >= max) break; }
-    }
-    const ch = new Set([...this.nums.keys(), ...next.keys()].filter(k => this.nums.get(k) !== next.get(k)));
+    for (const d of list) { if (!this.markers.has(d.k)) continue; next.set(d.k, ++n); if (n >= max) break; }
+    const old = this.nums;
+    const gone = [...old.keys()].filter(k => !next.has(k));
+    const fresh = [...next.keys()].filter(k => !old.has(k));
+    const renum = [...next.keys()].filter(k => old.has(k) && old.get(k) !== next.get(k));
     this.nums = next;
-    ch.forEach(k => { const mk = this.markers.get(k); if (mk) mk.setIcon(this.icon(mk._d)); });
+    gone.forEach(k => { const mk = this.markers.get(k); if (!mk) return; this.numLayer.removeLayer(mk); mk.setIcon(this.icon(mk._d)); this.cluster.addLayer(mk); });
+    fresh.forEach(k => { const mk = this.markers.get(k); if (!mk) return; this.cluster.removeLayer(mk); mk.setIcon(this.icon(mk._d)); this.numLayer.addLayer(mk); });
+    renum.forEach(k => { const mk = this.markers.get(k); if (mk) mk.setIcon(this.icon(mk._d)); });
     return next;
   }
+  setTips(s) { this.tips = s; }
+  // 一覧の行を押したとき、その点をはねさせて場所を知らせる
+  bounce(k) { const mk = this.markers.get(k); const el = mk && mk.getElement && mk.getElement(); if (!el) return; el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); }
+  getView() { return { c: this.map.getCenter(), z: this.map.getZoom() }; }
+  setView(v) { if (v) this.map.setView(v.c, v.z, { animate: false }); }
   setSelected(k) { this.sel = k; this.drawSel(); }
   drawSel() {
     this.selLayer.clearLayers();

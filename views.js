@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212c';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212c';
-import { nameOf, typeOf, km } from './data.js?v=20261212c';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261212c';
+import { state, toggleFav, setVote } from './store.js?v=20261212e';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212e';
+import { nameOf, typeOf, km } from './data.js?v=20261212e';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261212e';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -36,6 +36,10 @@ export function distText(d, user) {
   return t('dist', { km: v < 10 ? v.toFixed(1) : Math.round(v) });
 }
 
+// この造り手が出てくる作品(豆知識)
+const tipsOf = (ctx, d) => (ctx.data.works || []).filter(o => o.k === d.k);
+const tipChip = (ctx, d) => tipsOf(ctx, d).length ? h('button', { class: 'tipchip', onclick: e => { e.stopPropagation(); ctx.actions.goTip(d.k); } }, '📖 ' + t('tip.has')) : null;
+
 // 1件分の行(一覧・お気に入りで使う)
 export function makerRow(d, ctx, n) {
   const ty = typeOf(d);
@@ -47,6 +51,7 @@ export function makerRow(d, ctx, n) {
       h('span', { class: 'tx' },
         h('b', {}, nameOf(d)),
         h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
+    tipChip(ctx, d),
     dist ? h('span', { class: 'dist' }, dist) : null,
     h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': t('fav.aria', { n: nameOf(d) }), 'aria-pressed': String(state.favs.has(d.k)), onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
 }
@@ -110,6 +115,7 @@ function detail(ctx, d) {
   root.append(h('h2', {}, nameOf(d)));
   if (d.b) root.append(h('div', { class: 'co' }, d.c));
   root.append(h('p', { class: 'meta' }, typeTag(d), ' ' + subText(d, true) + (d.y ? ' ' + t('open') : '')));
+  if (tipsOf(ctx, d).length) root.append(h('p', { class: 'meta' }, tipChip(ctx, d)));
   if (d.t === 's' && d.la != null) root.append(h('div', { class: 'tags' }, h('span', { class: 'tag' }, t('loc.est'))));
   root.append(h('p', { class: 'meta' }, t('check')));
   if (d.a) root.append(h('p', { class: 'meta' }, d.a));
@@ -124,6 +130,11 @@ function detail(ctx, d) {
     root.append(h('h3', {}, t('brands')));
     root.append(h('ul', { class: 'brands' }, d.br.map(b => h('li', {}, h('b', {}, b[0]), flavTags(b[1]).map(f => h('span', { class: 'ft' }, f))))));
   }
+  tipsOf(ctx, d).forEach(o => root.append(h('div', { class: 'tiplink' },
+    h('b', {}, '📖 ' + t('tip.in')),
+    h('p', {}, '「' + pick({ ja: o.title, en: o.title_en }) + '」(' + pick({ ja: o.kind, en: o.kind_en }) + ')'),
+    h('p', { class: 'sm' }, pick({ ja: o.text, en: o.text_en }).slice(0, 70) + '…'),
+    h('button', { class: 'btn amber', onclick: () => ctx.actions.goTip(d.k) }, t('tip.see')))));
   root.append(h('div', { class: 'vote' }, h('b', {}, t('vote.q')), voteRow('m:' + d.k, ctx), h('p', { class: 'meta' }, t('vote.note'))));
   return root;
 }
@@ -146,7 +157,7 @@ function popular(ctx) {
         h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
         h('p', { class: 'votehd' }, t('pop.votes')),
         voteRow('b:' + o.n + ':' + o.k, ctx),
-        h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')))));
+        h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')), tipChip(ctx, d))));
     });
     root.append(box);
     if (data.rank.top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
@@ -180,7 +191,7 @@ function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   root.append(h('h2', { class: 'vt' }, t('tips.title')), h('p', { class: 'lead' }, t('tips.lead')));
   if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
-  data.works.forEach(o => root.append(h('article', { class: 'wk' },
+  data.works.forEach(o => root.append(h('article', { class: 'wk', id: 'tip-' + o.k },
     h('h3', {}, pick({ ja: o.title, en: o.title_en })),
     h('p', { class: 'sm' }, pick({ ja: o.kind, en: o.kind_en }) + ' ・ ' + t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
     whereBox(ctx, o),
