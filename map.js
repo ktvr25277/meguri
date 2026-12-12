@@ -1,6 +1,6 @@
 // 地図: Leaflet + 国土地理院の淡色地図タイル。
 // 画面側(app.js)とのやりとりは、この部品の公開メソッドだけ。Googleマップなどに差し替えるときは、同じメソッドを持つ部品に置き換えます。
-import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261213d';
+import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261213f';
 
 const L = window.L;
 
@@ -90,7 +90,8 @@ export class MapView {
   fitItems(a) {
     if (!a.length) return;
     const med = k => { const v = a.map(d => d[k]).sort((x, y) => x - y); return v[v.length >> 1]; }, ma = med('la'), mo = med('lo');
-    const near = a.filter(d => Math.abs(d.la - ma) < 5 && Math.abs(d.lo - mo) < 5);
+    const within = r => a.filter(d => Math.abs(d.la - ma) < r && Math.abs(d.lo - mo) < r), n5 = within(5);
+    const n1 = within(1.5), near = n1.length >= a.length * 0.92 ? n1 : n5;
     this.map.fitBounds(L.latLngBounds((near.length ? near : a).map(d => [d.la, d.lo])), { padding: [40, 40], maxZoom: 13, animate: true });
   }
   flyTo(lo, la, z = 12, animate = true) { this.map.setView([la, lo], Math.max(this.map.getZoom(), z), { animate }); }

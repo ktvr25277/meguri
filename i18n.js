@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261213d';
+import { state } from './store.js?v=20261213f';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -11,7 +11,7 @@ const D = {
     'tagline': '旅先で、｜いちばん近い｜造り手へ。',
     'tagline.sub': 'クラフトビールと日本酒。｜造っている場所で味わう、｜日本のお酒の地図です。',
     'tab.explore': '探す', 'tab.popular': '人気', 'tab.tips': '豆知識', 'tab.favs': 'お気に入り',
-    'hero.pref': '都道府県から探す', 'hero.go': '地図で探す', 'hero.near': '現在地の近くを探す', 'hero.stats': 'ビールの醸造所 {b}か所｜日本酒の蔵 {s}か所｜(うち地図に出せる蔵 {m})',
+    'hero.pref': '都道府県から探す', 'hero.go': '地図で探す', 'hero.near': '現在地の近くを探す', 'hero.stats': 'ビールの醸造所 {b}軒｜日本酒の蔵 {s}か所｜(うち地図に出せる蔵 {m})',
     'bn.explore': '近くの造り手', 'bn.explore.d': '旅先で、｜いちばん近い｜醸造所・酒蔵が｜分かる', 'bn.popular': '人気のお酒', 'bn.popular.d': 'いま人気の｜日本酒',
     'bn.tips': '作品の豆知識', 'bn.tips.d': 'アニメ・映画に｜出てきた｜お酒の話', 'bn.favs': 'お気に入り', 'bn.favs.d': '☆で集めて、｜味の近い｜お酒も見つかる', 'map.title': '造り手マップ', 'totop': 'ページの上へ',
     'pref.all': '全国', 'locate': '現在地', 'locate.fail': '現在地を取得できませんでした。端末の位置情報の許可を確認してください。',
@@ -49,15 +49,16 @@ const D = {
     'bn.taste': '味で選ぶ', 'bn.taste.d': '今日の気分から｜探す', 'bn.pref': '県で選ぶ', 'bn.pref.d': 'その県で｜飲むなら',
     'key.radar': '広がった方向が、そのお酒の味です。6つの味は 華やか・芳醇・重厚・穏やか・ドライ・軽快。',
     'taste.today': '今日の一本', 'taste.today.d': '日替わりで、味データのある日本酒から選びます。', 'taste.pick': '気分を選ぶと、合う日本酒を出します。', 'taste.note': '味のデータがあるのは日本酒だけです。ビールの味の紹介は準備中です。', 'taste.src': '味のデータ: さけのわ',
-    'pref.title': '{p}で飲むなら', 'pref.go': '{p}で飲むなら', 'pref.counts': 'ビールの醸造所 {b}か所 ・ 日本酒の蔵 {s}軒', 'pref.tend': '全国の日本酒と比べて、{x}です。', 'pref.hi': '{a}寄り', 'pref.lo': '{a}は控えめ', 'pref.brands': '味データのある銘柄(日替わり)', 'pref.old': '歴史の古い醸造所', 'pref.open': '{y}年開業', 'pref.none': 'この県の味の傾向を出すには、味データが足りません。',
+    'pref.title': '{p}で飲むなら', 'pref.go': '{p}で飲むなら', 'pref.counts': 'ビールの醸造所 {b}軒 ・ 日本酒の蔵 {s}軒', 'pref.tend': '全国の日本酒と比べて、{x}です。', 'pref.hi': '{a}寄り', 'pref.lo': '{a}は控えめ', 'pref.brands': '味データのある銘柄(日替わり)', 'pref.old': '歴史の古い醸造所', 'pref.open': '{y}年開業', 'pref.none': 'この県の味の傾向を出すには、味データが足りません。',
     'fav.profile': 'あなたの味の好み', 'fav.profile.d': 'お気に入りと「好き」の日本酒の平均です。', 'fav.near': '好みに近い日本酒', 'fav.diff': 'あえて違う1本', 'fav.diff.up': '好みより「{a}」がぐっと強い銘柄です。', 'fav.diff.down': '好みより「{a}」がぐっと控えめな銘柄です。', 'fav.diff.lead': '好みの外側も試してみませんか。',
     'menu.favs': 'お気に入り', 'tile.vote': 'この銘柄に投票', 'tile.kura': '蔵',
     'search.ph': '蔵・銘柄・醸造所の名前で探す', 'search.none': '見つかりませんでした。ひらがな・カタカナでも探せます。', 'near.title': 'いちばん近い造り手', 'near.note': '日本酒は、地図に出ている蔵だけが対象です。',
     'guide.how': 'お気に入りの使いかた',
     'bn.recent': '新しい醸造所', 'sub.recent': '開業が新しい、クラフトビールの醸造所', 'recent.ym': '開業 {y}年{m}月', 'recent.note': '開業年月は出典リストのとおりです。リストの時点は2026年初めごろです。', 'news.all': '更新履歴',
-    'bn.beerrank': '人気のビール', 'sub.beerrank': 'みんなの投票で決まる、醸造所ランキング', 'brank.votes': 'みんなの「好き」の多い順', 'brank.rank': '位', 'brank.like': '好き {n}票(全{a}票)', 'brank.empty': 'まだ投票がありません。醸造所の詳細で、好き・まあまあ・合わない を押すと、ここに並びます。', 'brank.seed': 'はじめの目安: 受賞歴のある醸造所', 'brank.aw': '受賞 {n}回', 'brank.src': '{e}', 'brank.seed.note': '投票が集まるまでの目安です。みんなの投票ではありません。受賞は公開された大会結果をもとにしています。',
+    'bn.beerrank': '人気のビール', 'sub.beerrank': 'みんなの投票で決まる、醸造所ランキング', 'brank.votes': 'みんなの「好き」の多い順', 'brank.rank': '位', 'brank.like': '好き {n}票(全{a}票)', 'brank.empty': '投票が3票以上集まった醸造所から、ここに並びます。醸造所の詳細で「好き・まあまあ・合わない」を押してください。', 'brank.seed': 'はじめの目安: 受賞歴のある醸造所', 'brank.aw': '受賞 {n}回', 'brank.src': '{e}', 'brank.seed.note': '投票が集まるまでの目安です。みんなの投票ではありません。受賞は公開された大会結果をもとにしています。',
     'doc.title': '造り手めぐり Brewery Trail | 日本のクラフトビール・日本酒の造り手マップ', 'typebar.l': '表示するお酒', 'aw.title': '国際大会の受賞 {n}回', 'aw.src': '出典(公式の受賞結果):',
     'ssr.h': '日本のクラフトビール醸造所と日本酒の蔵を探せるサイト', 'ssr.p1': '造り手めぐりは、旅先で「いちばん近い、お酒の造り手」を見つけるためのサイトです。現在、クラフトビールの醸造所{b}軒と、日本酒の蔵{s}軒を載せています。地図で探せるほか、都道府県ごとに、醸造所の住所・開業年・公式サイトと、日本酒の蔵の代表銘柄、日本酒の味の傾向をまとめた一覧ページがあります。', 'ssr.p2': 'データは、きた産業株式会社の「クラフトビール全国醸造所リスト」とさけのわのデータをもとにしています。', 'ssr.about': 'サイトについて・データの出典', 'ssr.pref': '都道府県から探す',
+    'scope.now': '表示中: {p}の内容', 'scope.all': '全国に戻す', 'scope.none': '{p}では、まだ表示できるものがありません。', 'pop.pref.note': '数字は、全国での順位です。', 'pop.pref.none': '{p}には、今月の全国30位以内の銘柄がありません。代わりに、{p}の日本酒を紹介します。',
     'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
     'dist': '{km} km', 'near': '現在地から',
   },
@@ -97,7 +98,7 @@ const D = {
     'foot.5': 'Favorites and votes are saved only in this browser.',
     'tx.hi': ['Floral aroma', 'Rich body', 'Full-bodied', 'Gentle and soft', 'Crisp and dry', 'Light and easy'], 
     'tx.lo': ['little aroma', 'light body', 'not heavy', 'bold character', 'a touch of sweetness', 'hearty'],
-    'tx.plain': 'Balanced, easy-going taste', 'tx.join': ', ', 'tx.then': '. ',
+    'tx.plain': 'Balanced, easy-going taste', 'tx.join': ' and ', 'tx.then': '. ',
     'mood.fruity': 'Fruity and light', 'mood.fruity.d': 'Floral and airy', 'mood.rich': 'Rich and hearty', 'mood.rich.d': 'Full, deep flavor',
     'mood.dry': 'Crisp and dry', 'mood.dry.d': 'Clean, sharp finish', 'mood.gentle': 'Soft and gentle', 'mood.gentle.d': 'Round and easy to drink',
     'sub.explore': 'Breweries and sake breweries on a map', 'sub.taste': 'Find a drink by mood', 'sub.popular': 'Sakenowa ranking, {ym}', 'sub.tips': 'Only stories with a verified source', 'sub.favs': 'Your favorites, and drinks with a similar taste',
@@ -110,9 +111,10 @@ const D = {
     'search.ph': 'Search by maker or brand name', 'search.none': 'No match found.', 'near.title': 'Closest maker', 'near.note': 'For sake, only breweries shown on the map are counted.',
     'guide.how': 'How to use favorites',
     'bn.recent': 'New breweries', 'sub.recent': 'Recently opened craft breweries', 'recent.ym': 'Opened {y}-{m}', 'recent.note': 'Opening dates follow the source list, which is from early 2026.', 'news.all': 'Updates',
-    'bn.beerrank': 'Popular beer', 'sub.beerrank': 'Brewery ranking by everyone\'s votes', 'brank.votes': 'Most liked by visitors', 'brank.rank': '', 'brank.like': '{n} likes ({a} votes)', 'brank.empty': 'No votes yet. Vote on a brewery page and it will appear here.', 'brank.seed': 'To start: award-winning breweries', 'brank.aw': '{n} awards', 'brank.src': '{e}', 'brank.seed.note': 'A guide until votes come in. These are not visitor votes. Awards come from published competition results.',
+    'bn.beerrank': 'Popular beer', 'sub.beerrank': 'Brewery ranking by everyone\'s votes', 'brank.votes': 'Most liked by visitors', 'brank.rank': '', 'brank.like': '{n} of {a} voted Like', 'brank.empty': 'Breweries with 3 or more votes will appear here. Vote on a brewery page.', 'brank.seed': 'To start: award-winning breweries', 'brank.aw': '{n} awards', 'brank.src': '{e}', 'brank.seed.note': 'A guide until votes come in. These are not visitor votes. Awards come from published competition results.',
     'doc.title': 'Brewery Trail (造り手めぐり) | Japan craft beer & sake maker map', 'typebar.l': 'Show', 'aw.title': 'International competition awards: {n}', 'aw.src': 'Sources (official results):',
     'ssr.h': 'Find craft breweries and sake breweries across Japan', 'ssr.p1': 'Brewery Trail helps you find the closest maker of Japanese drinks while you travel. It currently lists {b} craft breweries and {s} sake breweries. Besides the map, each prefecture has a list page with brewery addresses, opening years and official sites, plus sake brands and flavor tendencies.', 'ssr.p2': 'Data comes from the Kita Sangyo craft brewery list and the Sakenowa open data.', 'ssr.about': 'About this site and data sources', 'ssr.pref': 'Browse by prefecture',
+    'scope.now': 'Showing: {p}', 'scope.all': 'Show all Japan', 'scope.none': 'Nothing to show for {p} yet.', 'pop.pref.note': 'Numbers are national ranks.', 'pop.pref.none': 'No {p} brand is in this month\'s national top 30. Here are some sake from {p} instead.',
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
   },

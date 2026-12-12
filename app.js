@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213d';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213d';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213d';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213d';
-import { MapView } from './map.js?v=20261213d';
-import { initAuth, openAccount } from './auth.js?v=20261213d';
-import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213d';
-import { initTaste } from './taste.js?v=20261213d';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213f';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213f';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213f';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213f';
+import { MapView } from './map.js?v=20261213f';
+import { initAuth, openAccount } from './auth.js?v=20261213f';
+import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213f';
+import { initTaste } from './taste.js?v=20261213f';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -95,7 +95,7 @@ function renderTop() {
   sel.value = state.pref || '__';
   ['explore', 'recent', 'taste', 'popular', 'beerrank', 'tips', 'favs'].forEach(id => {
     $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
-    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
+    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon(id === 'beerrank' ? TABS.find(x => x.id === 'popular').icon : '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
     const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '') : '';
     $('u-' + id).textContent = t('sub.' + id, { ym });
   });
@@ -127,8 +127,12 @@ function renderLegend() {
     h('span', { class: 'lg' }, h('i', { class: 'sample' }, h('i', { class: 'mk mk-s' }), h('b', { class: 'nb' }, '1')), t('legend.n')));
   box.querySelector('.sample .mk').innerHTML = iconSvg('s', 15);
 }
+const scoped = id => ['recent', 'taste', 'popular', 'beerrank', 'tips'].includes(id);
+function scopeTitle(id) { const base = t('bn.' + id), p = state.pref; if (!p || !scoped(id)) return base; return state.lang === 'ja' ? prefName(p) + 'の' + base : base + ' in ' + prefName(p); }
 function renderTypeBar() {
-  const box = $('typebar'); if (!box) return; box.replaceChildren(h('span', { class: 'tb-l' }, t('typebar.l')));
+  const box = $('typebar'); if (!box) return;
+  ['recent', 'taste', 'popular', 'beerrank', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
+  box.replaceChildren(...(state.pref ? [h('span', { class: 'scope' }, t('scope.now', { p: prefName(state.pref) })), h('button', { class: 'chip', onclick: () => actions.pickPref(null) }, t('scope.all'))] : []), h('span', { class: 'tb-l' }, t('typebar.l')));
   TYPES.forEach(ty => box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
     const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
     if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
@@ -178,6 +182,7 @@ on(keys => {
   if (!data) return;
   const has = k => keys.includes(k);
   if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); }
+  if (has('pref')) { renderSections(); renderTypeBar(); }
   if (has('types') || has('pref')) {
     updateMap();
     if (has('pref')) {
@@ -204,13 +209,28 @@ window.addEventListener('popstate', () => {
 // ---- 検索(名前・ひらがな・カタカナ) ----
 const norm = x => String(x || '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-＿_(（)）]/g, '');
 let sidx = null;
+const ROMA = { a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',sa:'さ',shi:'し',si:'し',su:'す',se:'せ',so:'そ',ta:'た',chi:'ち',ti:'ち',tsu:'つ',tu:'つ',te:'て',to:'と',na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',fu:'ふ',hu:'ふ',he:'へ',ho:'ほ',ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',za:'ざ',ji:'じ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',da:'だ',de:'で',do:'ど',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',kya:'きゃ',kyu:'きゅ',kyo:'きょ',sha:'しゃ',shu:'しゅ',sho:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',mya:'みゃ',myu:'みゅ',myo:'みょ',rya:'りゃ',ryu:'りゅ',ryo:'りょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',ja:'じゃ',ju:'じゅ',jo:'じょ',bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',n:'ん' };
+function romaToKana(s) {
+  s = String(s).toLowerCase().replace(/[^a-z]/g, ''); if (!s) return '';
+  let out = '', i = 0;
+  while (i < s.length) {
+    if (s[i] === s[i + 1] && !'aiueon'.includes(s[i])) { out += 'っ'; i++; continue; }
+    if (s[i] === 'n' && s[i + 1] === 'n') { out += 'ん'; i += 2; continue; }
+    let hit = null;
+    for (const L of [3, 2, 1]) { const w = s.substr(i, L); if (ROMA[w] && !(w === 'n' && i + 1 < s.length && 'aiueoy'.includes(s[i + 1]))) { hit = w; break; } }
+    if (!hit) return '';
+    out += ROMA[hit]; i += hit.length;
+  }
+  return out;
+}
 function buildSearch() {
-  sidx = data.items.map(d => ({ d, s: norm(nameOf(d) + ' ' + (d.b || '') + ' ' + (d.c || '') + ' ' + (d.br || []).map(b => b[0]).join(' ')), n: norm(nameOf(d)) }));
+  sidx = data.items.map(d => ({ d, s: norm(nameOf(d) + ' ' + (d.b || '') + ' ' + (d.c || '') + ' ' + (d.br || []).map(b => b[0]).join(' ') + ' ' + d.p + ' ' + d.p + '県 ' + (PREFS.find(p => p[0] === d.p) || [0, ''])[1]), n: norm(nameOf(d)) }));
 }
 function doSearch() {
   const q = norm($('q').value), box = $('qres'); box.replaceChildren();
   if (!q) { box.hidden = true; return; }
-  const hit = sidx.filter(o => o.s.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (a.s.indexOf(q) - b.s.indexOf(q))).slice(0, 8);
+  const kq = romaToKana($('q').value), qs = kq && kq.length >= 2 ? [q, norm(kq)] : [q];
+  const hit = sidx.filter(o => qs.some(x => o.s.includes(x))).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (a.s.indexOf(q) - b.s.indexOf(q))).slice(0, 8);
   if (!hit.length) box.append(h('li', { class: 'qn' }, t('search.none')));
   hit.forEach(o => { const d = o.d, br = (d.br || []).find(b => norm(b[0]).includes(q));
     box.append(h('li', {}, h('button', { onclick: () => { box.hidden = true; $('q').value = ''; actions.select(d.k, true); } },
