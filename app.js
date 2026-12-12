@@ -1,10 +1,10 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212e';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212e';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212e';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212e';
-import { MapView } from './map.js?v=20261212e';
-import { VIEWS, h, footer } from './views.js?v=20261212e';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212g';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212g';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212g';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212g';
+import { MapView } from './map.js?v=20261212g';
+import { VIEWS, h, footer, openTip } from './views.js?v=20261212g';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -31,7 +31,7 @@ const actions = {
   },
   more() { shown += 20; renderPanel(true); },
   popMore() { popN += 10; renderSections(); },
-  goTip(k) { const e = document.getElementById('tip-' + k); if (!e) return; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); },
+  goTip(k) { document.getElementById('sec-tips').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => openTip(ctx, k), 350); },
   pickPref(j) { shown = 12; set({ pref: j, sel: null }); },
   toast(msg) {
     const e = $('toast'); e.textContent = msg; e.hidden = false;

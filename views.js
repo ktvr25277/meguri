@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212e';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212e';
-import { nameOf, typeOf, km } from './data.js?v=20261212e';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261212e';
+import { state, toggleFav, setVote } from './store.js?v=20261212g';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212g';
+import { nameOf, typeOf, km } from './data.js?v=20261212g';
+import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212g';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -57,10 +57,41 @@ export function makerRow(d, ctx, n) {
 }
 
 // 投票ボタン。数字は「このブラウザでの投票」(みんなの集計は、ログイン機能のあとに出ます)
+// ---- 詳細ウィンドウ(タイルを押すと開く) ----
+let modal = null;
+function closeModal() { if (!modal) return; modal.el.remove(); document.body.classList.remove('noscroll'); document.removeEventListener('keydown', modal.key); const f = modal.from; modal = null; if (f && f.focus) f.focus(); }
+export function openModal(build) {
+  closeModal();
+  const el = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('detail') });
+  const key = e => {
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'Tab') {
+      const f = [...el.querySelectorAll('button,a[href]')].filter(x => x.offsetParent !== null); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !el.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  };
+  modal = { el, build, key, from: document.activeElement };
+  el.addEventListener('click', e => { if (e.target === el) closeModal(); });
+  document.addEventListener('keydown', key); document.body.classList.add('noscroll');
+  document.body.append(el); renderModal();
+}
+function renderModal() {
+  if (!modal) return;
+  const keep = modal.el.querySelector('.sheetbox'); const top = keep ? keep.scrollTop : 0;
+  const box = h('div', { class: 'sheetbox', role: 'document' }, h('button', { class: 'mclose', 'aria-label': t('close'), onclick: closeModal }, '✕'), modal.build());
+  const act = document.activeElement; let idx = -1;
+  if (keep && act && keep.contains(act)) idx = [...keep.querySelectorAll('button,a[href]')].indexOf(act);
+  modal.el.replaceChildren(box); box.scrollTop = top;
+  const fs = [...box.querySelectorAll('button,a[href]')];
+  if (idx >= 0 && fs[idx]) fs[idx].focus(); else if (!keep) { const c = box.querySelector('.mclose'); if (c) c.focus(); }
+}
+
 export function voteRow(id, ctx) {
   return h('div', { class: 'vrow' }, [1, 2, 3].map(n => {
     const mine = state.votes[id] === n ? 1 : 0;
-    return h('button', { class: mine ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); } },
+    return h('button', { class: mine ? 'on' : '', onclick: () => { setVote(id, n); ctx.actions.toast(t('voted')); renderModal(); } },
       h('span', {}, t('vote.' + n)), h('b', { class: 'vc' }, String(mine)));
   }));
 }
@@ -140,24 +171,40 @@ function detail(ctx, d) {
 }
 
 // ---- 画面: 人気 ----
+const SAKE_PH = ['popular', 'tips'], BEER_PH = ['hero', 'explore', 'favs'];
+const tilePhoto = (d, i) => { const a = d && d.t === 'b' ? BEER_PH : SAKE_PH; return PHOTOS[a[i % a.length]]; };
+function mapBtn(ctx, d) {
+  return d.la != null
+    ? h('button', { class: 'btn amber', onclick: () => { closeModal(); ctx.actions.select(d.k, true); } }, t('pop.seemap'))
+    : h('button', { class: 'btn amber', onclick: () => { closeModal(); ctx.actions.pickPref(d.p); document.getElementById('sec-explore').scrollIntoView({ behavior: 'smooth' }); } }, t('pref.map', { p: prefName(d.p) }));
+}
+function popularModal(ctx, o, d) {
+  const root = h('div', { class: 'mbody' });
+  root.append(h('p', { class: 'mrank' }, t('pop.rank', { n: o.r })), h('h3', {}, o.n), h('p', { class: 'meta' }, typeTag(d), ' ' + nameOf(d) + ' (' + prefName(d.p) + ')'));
+  if (o.s) root.append(h('p', { class: 'score' }, h('span', {}, t('pop.score')), h('b', {}, o.s.toFixed(2)), h('em', {}, ' / 5'), h('i', { class: 'bar' }, h('u', { style: 'width:' + Math.round(o.s / 5 * 100) + '%' }))));
+  root.append(h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
+    h('p', { class: 'votehd' }, t('pop.votes')), voteRow('b:' + o.n + ':' + o.k, ctx),
+    h('div', { class: 'acts2' }, mapBtn(ctx, d), tipChip(ctx, d)),
+    d.la == null ? h('p', { class: 'meta' }, t('nomap')) : null,
+    h('p', { class: 'meta' }, t('pop.src')));
+  return root;
+}
 function popular(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   root.append(h('h2', { class: 'vt' }, t('pop.title')));
   if (data.rank) {
     const ym = data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '');
-    root.append(h('p', { class: 'lead' }, t('pop.lead', { ym })));
-    const box = h('div', { class: 'cards' });
-    root.append(h('p', { class: 'lead' }, t('pop.beer.note')));
+    root.append(h('p', { class: 'lead' }, t('pop.lead', { ym })), h('p', { class: 'lead' }, t('pop.beer.note')));
+    const box = h('div', { class: 'tiles' });
     data.rank.top.slice(0, ctx.popN()).forEach(o => {
       const d = data.byKey.get(o.k); if (!d) return;
-      box.append(h('div', { class: 'card' },
-        h('div', { class: 'rk' }, h('span', { class: 'no' }, o.r), h('h3', {}, o.n), typeTag(d)),
-        h('p', { class: 'by' }, nameOf(d) + ' (' + prefName(d.p) + ')'),
-        o.s ? h('p', { class: 'score' }, h('span', {}, t('pop.score')), h('b', {}, o.s.toFixed(2)), h('em', {}, ' / 5'), h('i', { class: 'bar' }, h('u', { style: 'width:' + Math.round(o.s / 5 * 100) + '%' }))) : null,
-        h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
-        h('p', { class: 'votehd' }, t('pop.votes')),
-        voteRow('b:' + o.n + ':' + o.k, ctx),
-        h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')), tipChip(ctx, d))));
+      const voted = state.votes['b:' + o.n + ':' + o.k];
+      box.append(h('button', { class: 'tile ' + (d.t === 'b' ? 'tb' : 'ts'), onclick: () => openModal(() => popularModal(ctx, o, d)) },
+        h('img', { src: tilePhoto(d, o.r).u + '600', alt: '', loading: 'lazy' }),
+        h('span', { class: 'no' }, o.r),
+        voted ? h('span', { class: 'vd' }, '✓ ' + t('voted.mark')) : null,
+        o.s ? h('span', { class: 'sc' }, '★ ' + o.s.toFixed(2)) : null,
+        h('span', { class: 'tx' }, h('b', {}, o.n), h('span', { class: 'd' }, nameOf(d) + ' ・ ' + prefName(d.p)))));
     });
     root.append(box);
     if (data.rank.top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
@@ -187,17 +234,30 @@ function whereBox(ctx, o) {
 }
 
 // ---- 画面: 豆知識 ----
+function tipModal(ctx, o) {
+  const d = o.k && ctx.data.byKey.get(o.k);
+  return h('div', { class: 'mbody' },
+    h('p', { class: 'mrank' }, pick({ ja: o.kind, en: o.kind_en })), h('h3', {}, pick({ ja: o.title, en: o.title_en })),
+    h('p', { class: 'meta' }, t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
+    whereBox(ctx, o),
+    h('p', {}, pick({ ja: o.text, en: o.text_en })),
+    h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
+    d ? h('div', { class: 'acts2' }, mapBtn(ctx, d)) : null, d && d.la == null ? h('p', { class: 'meta' }, t('nomap')) : null);
+}
+export function openTip(ctx, k) { const o = ctx.data.works.find(x => x.k === k); if (o) openModal(() => tipModal(ctx, o)); }
 function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   root.append(h('h2', { class: 'vt' }, t('tips.title')), h('p', { class: 'lead' }, t('tips.lead')));
   if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
-  data.works.forEach(o => root.append(h('article', { class: 'wk', id: 'tip-' + o.k },
-    h('h3', {}, pick({ ja: o.title, en: o.title_en })),
-    h('p', { class: 'sm' }, pick({ ja: o.kind, en: o.kind_en }) + ' ・ ' + t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
-    whereBox(ctx, o),
-    h('p', {}, pick({ ja: o.text, en: o.text_en })),
-    h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
-    o.k && data.byKey.get(o.k) ? h('button', { class: 'btn', onclick: () => ctx.actions.select(o.k, true) }, t('pop.seemap')) : null)));
+  const box = h('div', { class: 'tiles', id: 'tiles-tips' });
+  data.works.forEach(o => {
+    const d = o.k && data.byKey.get(o.k);
+    box.append(h('button', { class: 'tile ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
+      h('img', { src: PHOTOS.tips.u + '600', alt: '', loading: 'lazy' }),
+      h('span', { class: 'tx' }, h('b', {}, pick({ ja: o.title, en: o.title_en })), h('span', { class: 'd' }, pick({ ja: o.kind, en: o.kind_en })), h('span', { class: 'd' }, (d ? prefName(d.p) + ' ・ ' : '') + pick({ ja: o.drink, en: o.drink_en })))));
+  });
+  box.append(h('div', { class: 'tile fill' }, h('span', { class: 'tx' }, h('b', {}, t('tips.more')), h('span', { class: 'd' }, t('tips.more.d')))));
+  root.append(box);
   return root;
 }
 

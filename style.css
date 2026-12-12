@@ -94,7 +94,7 @@ a{color:inherit}
   .stage{height:640px}
   .panel{height:640px;overflow-y:auto}
 }
-.vwrap{max-width:760px}
+.vwrap{max-width:1120px}.vwrap .lead,.vwrap .vt{max-width:760px}
 .foot-wrap{padding:30px 0 60px}
 .totop{display:inline-flex;margin-top:14px;color:var(--sub);font-size:13px}
 /* パネルの中身 */
@@ -218,3 +218,34 @@ a{color:inherit}
 .mk.bounce svg{animation:bn2 .7s ease-out}
 @keyframes bn2{0%{transform:scale(1)}30%{transform:scale(1.7) translateY(-4px)}60%{transform:scale(.9)}100%{transform:scale(1)}}
 .mk{overflow:visible}
+
+/* タイル(人気・豆知識) 2列→PCは4列。トップのバナーと同じ作り */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr);gap:14px}}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:14px;border-radius:20px;color:#fff;text-align:left;overflow:hidden;border:0;background:#dfe5ee;isolation:isolate;cursor:pointer}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,16,36,.05) 20%,rgba(8,16,36,.86) 100%)}
+.tile.tb::after,.tile.ts::after{content:"";position:absolute;left:0;right:0;top:0;height:5px}
+.tile.tb::after{background:#f29a1a}.tile.ts::after{background:#2fae93}
+.tile:hover img{transform:scale(1.05)}
+.tile .no{position:absolute;top:12px;left:12px;min-width:34px;height:34px;padding:0 6px;border-radius:17px;display:grid;place-items:center;background:#ffd23f;color:#14213a;font:800 15px/1 var(--body);box-sizing:border-box}
+.tile .sc,.tile .kd{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#14213a;font-size:12px;font-weight:700;max-width:58%;text-align:right}
+.tile .tx{display:flex;flex-direction:column;gap:3px}
+.tile .tx b{font:700 17px/1.35 var(--body)}
+.tile .d{font-size:12px;line-height:1.5;color:#e8eef9}
+@media (min-width:760px){.tile{min-height:250px;padding:16px}}
+.modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,36,.55)}
+@media (min-width:760px){.modal{align-items:center}}
+.sheetbox{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+@media (min-width:760px){.sheetbox{border-radius:22px}}
+.mclose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;z-index:2}
+.mbody h3{margin:2px 0 6px;font:700 22px/1.35 var(--body)}
+.mrank{margin:0;color:#8a4a00;font-weight:700;font-size:13px}
+body.noscroll{overflow:hidden}
+.mbody .where{margin:12px 0}
+
+.tile.tb::after,.tile.ts::after{height:8px}
+.tile .vd{position:absolute;top:52px;left:12px;padding:3px 9px;border-radius:999px;background:#2fae93;color:#fff;font-size:12px;font-weight:700}
+.tile .d{font-size:13.5px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tile.fill{background:linear-gradient(135deg,#2a3a5c,#14213a);cursor:default}.tile.fill::before{display:none}
+.sample{width:34px}.sample .mk{left:0;top:2px}.sample .nb{top:-6px;right:-6px}
