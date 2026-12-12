@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212o';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212o';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212o';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212o';
-import { MapView } from './map.js?v=20261212o';
-import { initAuth, openAccount } from './auth.js?v=20261212o';
-import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212o';
-import { initTaste } from './taste.js?v=20261212o';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213a';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213a';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213a';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213a';
+import { MapView } from './map.js?v=20261213a';
+import { initAuth, openAccount } from './auth.js?v=20261213a';
+import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213a';
+import { initTaste } from './taste.js?v=20261213a';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -84,9 +84,9 @@ function renderTop() {
   sel.add(new Option(t('hero.pref'), '__'));
   PREFS.forEach(([j]) => sel.add(new Option(prefName(j), j)));
   sel.value = state.pref || '__';
-  ['explore', 'taste', 'popular', 'tips', 'favs'].forEach(id => {
+  ['explore', 'recent', 'taste', 'popular', 'tips', 'favs'].forEach(id => {
     $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
-    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24));
+    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
     const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '') : '';
     $('u-' + id).textContent = t('sub.' + id, { ym });
   });
@@ -145,7 +145,8 @@ function renderPanel(keep) {
 }
 function renderSections() {
   if (!data) return;
-  ['taste', 'popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
+  ['recent', 'taste', 'popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
+  renderNews(ctx);
 }
 const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => renderPanel(keep), 100); };   // 地図の丸の組み直しが済んでから描く
 

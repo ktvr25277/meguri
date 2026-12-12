@@ -1,5 +1,5 @@
 // データの読み込みと、造り手の共通の扱い。
-import { TYPES } from './config.js?v=20261212o';
+import { TYPES } from './config.js?v=20261213a';
 
 export const mer = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI;
 export const nameOf = d => d.b || d.c;
@@ -10,7 +10,7 @@ export function km(la1, lo1, la2, lo2) {
   return 12742 * Math.asin(Math.sqrt(a));
 }
 
-export const VER = '20261212o';
+export const VER = '20261213a';
 const getJSON = u => fetch(u + '?v=' + VER).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
 export async function loadAll() {
@@ -19,10 +19,15 @@ export async function loadAll() {
     ...TYPES.map(ty => getJSON(ty.data).catch(() => [])),
     getJSON('rank.json').catch(() => null),
     getJSON('works.json').catch(() => []),
+    fetch('news.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
-  const works = rest.pop(), rank = rest.pop();
+  const news = rest.pop(), works = rest.pop(), rank = rest.pop();
   const items = [];
   TYPES.forEach((ty, i) => rest[i].forEach(d => { d.t = ty.t; if (d.la) { d.X = d.lo; d.Y = -mer(d.la); } items.push(d); }));
   const byKey = new Map(items.map(d => [d.k, d]));
-  return { land, items, byKey, rank, works };
+  return { land, items, byKey, rank, works, news: Array.isArray(news) ? news : [] };
 }
+
+// 「NEW」は、サイトに追加した日から14日だけ
+export const NEW_DAYS = 14;
+export const isFresh = e => e && e.date && (Date.now() - new Date(e.date + 'T00:00:00+09:00').getTime()) < NEW_DAYS * 864e5 && Date.now() >= new Date(e.date + 'T00:00:00+09:00').getTime();

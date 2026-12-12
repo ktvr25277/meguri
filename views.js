@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212o';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212o';
-import { nameOf, typeOf, km } from './data.js?v=20261212o';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261212o';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212o';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212o';
+import { state, toggleFav, setVote } from './store.js?v=20261213a';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213a';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213a';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213a';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213a';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213a';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -54,13 +54,14 @@ const tipChip = (ctx, d) => tipsOf(ctx, d).length ? h('button', { class: 'tipchi
 // 1件分の行(一覧・お気に入りで使う)
 export function makerRow(d, ctx, n) {
   const ty = typeOf(d);
+  const fresh = ctx.data.news && ctx.data.news.some(e => e.key === d.k && isFresh(e));
   const brandLine = d.br && d.br.length ? d.br.slice(0, 2).map(b => b[0]).join('、') : '';
   const dist = distText(d, state.user);
   return h('li', { class: 'row' },
     h('button', { class: 'nm', onclick: () => ctx.actions.select(d.k, true) },
       bigIcon(d, n),
       h('span', { class: 'tx' },
-        h('b', {}, nameOf(d)),
+        h('b', {}, nameOf(d), fresh ? h('span', { class: 'newb s' }, 'NEW') : null),
         h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
     tipChip(ctx, d),
     dist ? h('span', { class: 'dist' }, dist) : null,
@@ -351,4 +352,28 @@ function similar(ctx, arr) {
   return box;
 }
 
-export const VIEWS = { explore, taste, popular, tips, favs };
+// ---- 画面: 新しい醸造所(ビール) ----
+const openYm = y => y && y.length >= 6 ? t('recent.ym', { y: y.slice(0, 4), m: String(+y.slice(4, 6)) }) : '';
+function recent(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  const arr = data.items.filter(d => d.t === 'b' && d.y && /^\d{6}$/.test(d.y) && d.y <= new Date().toISOString().slice(0, 7).replace('-', '')).sort((a, b) => b.y.localeCompare(a.y)).slice(0, 8);
+  const box = h('div', { class: 'tiles2' });
+  arr.forEach(d => box.append(h('button', { class: 'tile2 rec', onclick: () => ctx.actions.select(d.k, true) },
+    h('span', { class: 't2-body' },
+      h('span', { class: 't2-name' }, phr(nameOf(d))),
+      h('span', { class: 't2-kura' }, typeTag(d), ' ' + prefName(d.p)),
+      h('span', { class: 'rec-ym' }, openYm(d.y)),
+      null))));
+  root.append(box, h('p', { class: 'lead' }, t('recent.note')));
+  return root;
+}
+
+// ---- トップの新着帯(追加から14日だけ出る) ----
+export function renderNews(ctx) {
+  const el = document.getElementById('newsbar'); if (!el) return;
+  const list = (ctx.data.news || []).filter(isFresh).slice(0, 4);
+  if (!list.length) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  el.replaceChildren(h('b', { class: 'newb' }, 'NEW'), h('ul', {}, list.map(e => h('li', {}, h('span', { class: 'nd' }, e.date.slice(5).replace('-', '/')), ' ' + (state.lang === 'en' && e.title_en ? e.title_en : e.title)))), h('a', { href: 'updates.html' }, t('news.all') + ' ›'));
+}
+export const VIEWS = { explore, taste, recent, popular, tips, favs };

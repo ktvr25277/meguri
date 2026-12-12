@@ -386,3 +386,11 @@ body{line-break:strict;word-break:auto-phrase}
 .cnt{color:#a85a00}
 .guidebox{margin:8px 0}.guidebox summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--sub)}
 .t2-face .rdr svg{min-width:0}
+/* 新着・新しい醸造所 */
+.newsbar{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f1dcae;font-size:13.5px;flex-wrap:wrap}
+.newsbar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.newsbar .nd{font-weight:700;color:#8a4a00}.newsbar a{font-weight:700;color:#8a4a00;min-height:44px;display:inline-flex;align-items:center}
+.newb{display:inline-block;padding:1px 7px;border-radius:999px;background:#d9480f;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.newb.s{margin-left:6px;vertical-align:middle;font-size:10px;padding:0 6px}
+.tile2.rec{text-align:left;cursor:pointer}.rec-ym{font-size:12.5px;font-weight:700;color:#8a4a00;display:block;margin:4px 0}
+.rec .t2-body{display:flex;flex-direction:column;gap:2px;padding:14px}

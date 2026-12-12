@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261212o';
+import { state } from './store.js?v=20261213a';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -54,6 +54,7 @@ const D = {
     'menu.favs': 'お気に入り', 'tile.vote': 'この銘柄に投票', 'tile.kura': '蔵',
     'search.ph': '蔵・銘柄・醸造所の名前で探す', 'search.none': '見つかりませんでした。ひらがな・カタカナでも探せます。', 'near.title': 'いちばん近い造り手', 'near.note': '日本酒は、地図に出ている蔵だけが対象です。',
     'guide.how': 'お気に入りの使いかた',
+    'bn.recent': '新しい醸造所', 'sub.recent': '開業が新しい、クラフトビールの醸造所', 'recent.ym': '開業 {y}年{m}月', 'recent.note': '開業年月は出典リストのとおりです。リストの時点は2026年初めごろです。', 'news.all': '更新履歴',
     'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
     'dist': '{km} km', 'near': '現在地から',
   },
@@ -105,6 +106,7 @@ const D = {
     'menu.favs': 'Favorites', 'tile.vote': 'Vote for this brand', 'tile.kura': 'Brewery',
     'search.ph': 'Search by maker or brand name', 'search.none': 'No match found.', 'near.title': 'Closest maker', 'near.note': 'For sake, only breweries shown on the map are counted.',
     'guide.how': 'How to use favorites',
+    'bn.recent': 'New breweries', 'sub.recent': 'Recently opened craft breweries', 'recent.ym': 'Opened {y}-{m}', 'recent.note': 'Opening dates follow the source list, which is from early 2026.', 'news.all': 'Updates',
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
   },
