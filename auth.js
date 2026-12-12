@@ -1,8 +1,8 @@
 // ログイン(Supabase)。メールに届くリンクを押すだけのログイン方式です。パスワードは使いません。
 // 画面側とのやりとり: initAuth() / openAccount() / state.account。キーは公開前提の「publishable key」です(行ごとの権限設定で守っています)。
-import { state, hooks, applyRemote, on } from './store.js?v=20261212i';
-import { t } from './i18n.js?v=20261212i';
-import { h, openModal } from './views.js?v=20261212i';
+import { state, hooks, applyRemote, on } from './store.js?v=20261212j';
+import { t } from './i18n.js?v=20261212j';
+import { h, openModal } from './views.js?v=20261212j';
 
 const URL = 'https://surnaxsfkafqrdzduvgy.supabase.co', KEY = 'sb_publishable_J8hM6iSwJongExZ26vMPMg_KSRRPjZf';
 let sess = null, toast = () => {};
@@ -97,7 +97,9 @@ export function openAccount() {
       btn.disabled = true; msg.textContent = t('login.sending');
       const ok = await sendLink(v); msg.textContent = ok ? t('login.sent', { e: v }) : t('login.fail'); btn.disabled = false;
     } }, t('login.send'));
-    box.append(h('h3', {}, t('login.title')), h('p', {}, t('login.why')), inp, btn, msg, h('p', { class: 'meta' }, t('login.note')));
+    const g = h('button', { class: 'btn gbtn', onclick: () => { location.href = URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(location.origin + '/'); } },
+      h('span', { class: 'gl' }, 'G'), t('login.google'));
+    box.append(h('h3', {}, t('login.title')), h('p', {}, t('login.why')), g, h('p', { class: 'or' }, t('login.or')), inp, btn, msg, h('p', { class: 'meta' }, t('login.note')));
     return box;
   });
 }

@@ -1,8 +1,8 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212i';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212i';
-import { nameOf, typeOf, km } from './data.js?v=20261212i';
-import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212i';
+import { state, toggleFav, setVote } from './store.js?v=20261212j';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212j';
+import { nameOf, typeOf, km } from './data.js?v=20261212j';
+import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212j';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
