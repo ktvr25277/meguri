@@ -1,11 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212k';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261212k';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212k';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212k';
-import { MapView } from './map.js?v=20261212k';
-import { initAuth, openAccount } from './auth.js?v=20261212k';
-import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212k';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261212l';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261212l';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261212l';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261212l';
+import { MapView } from './map.js?v=20261212l';
+import { initAuth, openAccount } from './auth.js?v=20261212l';
+import { VIEWS, h, footer, openTip, phr } from './views.js?v=20261212l';
+import { initTaste } from './taste.js?v=20261212l';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -13,7 +14,7 @@ const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement(
 
 const img = (p, w) => h('img', { src: p.u + w, srcset: [480, 800, 1200, 1800].map(x => p.u + x + ' ' + x + 'w').join(','), sizes: '(min-width:1120px) 1120px, 100vw', alt: p.alt, loading: 'lazy', decoding: 'async' });
 const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'イメージ写真 Photo: ' + p.by + ' / Unsplash');
-let mv = 0, data = null, map = null, shown = 12, popN = 10, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
+let mv = 0, data = null, map = null, shown = 12, popN = 6, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
 // ---- 画面から呼ぶ操作 ----
 const actions = {
@@ -32,6 +33,7 @@ const actions = {
   },
   more() { shown += 20; renderPanel(true); },
   popMore() { popN += 10; renderSections(); },
+  refresh() { renderSections(); },
   goTip(k) { document.getElementById('sec-tips').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => openTip(ctx, k), 350); },
   pickPref(j) { shown = 12; set({ pref: j, sel: null }); },
   toast(msg) {
@@ -82,7 +84,12 @@ function renderTop() {
   sel.add(new Option(t('hero.pref'), '__'));
   PREFS.forEach(([j]) => sel.add(new Option(prefName(j), j)));
   sel.value = state.pref || '__';
-  ['explore', 'popular', 'tips', 'favs'].forEach(id => ($('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id)));
+  ['explore', 'taste', 'popular', 'tips', 'favs'].forEach(id => {
+    $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
+    const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24));
+    const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '') : '';
+    $('u-' + id).textContent = t('sub.' + id, { ym });
+  });
   document.documentElement.lang = state.lang;
   if (data) {
     const c = ty => data.items.filter(d => d.t === ty).length;
@@ -90,12 +97,19 @@ function renderTop() {
   }
   const hc = $('herocard'); if (!hc.querySelector('img')) hc.prepend(img(PHOTOS.hero, 1200), credit(PHOTOS.hero));
   const nav = $('banners'); nav.innerHTML = '';
-  TABS.forEach(tb => nav.append(h('a', { class: 'bn', href: '#sec-' + tb.id },
-    img(PHOTOS[tb.id], 800), icon(tb.icon, 20), h('span', { class: 'tx' }, h('b', {}, phr(t('bn.' + tb.id))), h('span', { class: 'd' }, phr(t('bn.' + tb.id + '.d')))))));
-  ['popular', 'tips', 'favs'].forEach(id => { const box = $('s-' + id); if (box && !box.firstChild) box.append(img(PHOTOS[id], 1200), credit(PHOTOS[id])); });
+  TABS.forEach(tb => nav.append(h('a', { class: 'bn2 bn-' + tb.id, href: tb.id === 'pref' ? '#sec-explore' : '#sec-' + tb.id },
+    icon(tb.icon, 22), h('span', { class: 'tx' }, h('b', {}, phr(t('bn.' + tb.id))), h('span', { class: 'd' }, phr(t('bn.' + tb.id + '.d')))))));
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
-function renderLogin() { const b = $('loginbtn'); b.textContent = state.account ? '👤 ' + t('login.me') : t('login.btn'); b.classList.toggle('on', !!state.account); }
+const AV = ['#17624f', '#8a4a00', '#14213a', '#3b4a9c', '#9c3b5f'];
+function renderLogin() {
+  const b = $('loginbtn'), a = state.account;
+  if (!a) { b.className = 'tbtn'; b.removeAttribute('style'); b.textContent = t('login.btn'); b.setAttribute('aria-label', t('login.btn')); b.removeAttribute('aria-haspopup'); return; }
+  const col = AV[[...a.email].reduce((x, c) => x + c.charCodeAt(0), 0) % AV.length];
+  b.className = 'avatar'; b.style.setProperty('--av', col);
+  b.replaceChildren(h('span', {}, (a.email[0] || '?').toUpperCase()));
+  b.setAttribute('aria-label', t('login.me')); b.setAttribute('aria-haspopup', 'menu');
+}
 function renderLegend() {
   const box = $('legend'); box.innerHTML = '';
   const item = (code, text) => { const e = h('span', { class: 'lg' }, h('i', { class: 'mk mk-' + code }), text); e.firstChild.innerHTML = iconSvg(code, 15); return e; };
@@ -131,7 +145,7 @@ function renderPanel(keep) {
 }
 function renderSections() {
   if (!data) return;
-  ['popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
+  ['taste', 'popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
 }
 const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => renderPanel(keep), 100); };   // 地図の丸の組み直しが済んでから描く
 
@@ -181,6 +195,7 @@ async function start() {
     data = await loadAll();
   } catch (e) { $('loading').textContent = t('err'); return; }
   $('loading').remove();
+  initTaste(data.items);
   renderTop(); renderSections();
   map.setLand(data.land);
   $('loginbtn').onclick = openAccount; renderLogin();

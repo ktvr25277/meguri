@@ -1,8 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261212k';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261212k';
-import { nameOf, typeOf, km } from './data.js?v=20261212k';
-import { FEATURES, iconSvg, MAP, PHOTOS } from './config.js?v=20261212k';
+import { state, toggleFav, setVote } from './store.js?v=20261212l';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261212l';
+import { nameOf, typeOf, km } from './data.js?v=20261212l';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261212l';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261212l';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261212l';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -121,6 +123,7 @@ function explore(ctx) {
   const list = ctx.inView();
   const root = h('div', { class: 'view' });
   if (!s.sel) {
+    if (s.pref) root.append(h('button', { class: 'prefcard', onclick: () => openModal(() => prefModal(ctx, s.pref)) }, h('b', {}, t('pref.go', { p: prefName(s.pref) })), h('span', {}, '→')));
     if (ctx.wide()) {
       // 日本全体が見えているときは、一覧ではなく都道府県の選択にする(番号の対応が分かるようにするため)
       root.append(h('div', { class: 'lhead' }, h('b', {}, t('pref.pick.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('pref.pick'))));
@@ -181,44 +184,89 @@ function detail(ctx, d) {
 }
 
 // ---- 画面: 人気 ----
-const SAKE_PH = ['popular', 'tips'], BEER_PH = ['hero', 'explore', 'favs'];
-const tilePhoto = (d, i) => { const a = d && d.t === 'b' ? BEER_PH : SAKE_PH; return PHOTOS[a[i % a.length]]; };
 function mapBtn(ctx, d) {
   return d.la != null
     ? h('button', { class: 'btn amber', onclick: () => { closeModal(); ctx.actions.select(d.k, true); } }, t('pop.seemap'))
     : h('button', { class: 'btn amber', onclick: () => { closeModal(); ctx.actions.pickPref(d.p); document.getElementById('sec-explore').scrollIntoView({ behavior: 'smooth' }); } }, t('pref.map', { p: prefName(d.p) }));
 }
-function popularModal(ctx, o, d) {
-  const root = h('div', { class: 'mbody' });
-  root.append(h('p', { class: 'mrank' }, t('pop.rank', { n: o.r })), h('h3', {}, o.n), h('p', { class: 'meta' }, typeTag(d), ' ' + nameOf(d) + ' (' + prefName(d.p) + ')'));
-  if (o.s) root.append(h('p', { class: 'score' }, h('span', {}, t('pop.score')), h('b', {}, o.s.toFixed(2)), h('em', {}, ' / 5'), h('i', { class: 'bar' }, h('u', { style: 'width:' + Math.round(o.s / 5 * 100) + '%' }))));
-  root.append(h('div', { class: 'tags' }, flavTags(o.f).map(f => h('span', { class: 'tag' }, f))),
-    h('p', { class: 'votehd' }, t('pop.votes')), voteRow('b:' + o.n + ':' + o.k, ctx),
+const centerOf = (ctx, d) => (d.la != null ? [d.la, d.lo] : prefCenter(ctx.data.items, d.p) || [36, 138]);
+const keyline = () => h('div', { class: 'keyline' }, svgEl(radar([0.5, 0.4, 0.2, 0.3, 0.2, 0.55], 44)), h('span', {}, t('key.radar')));
+
+// 銘柄のタイル(人気・気分・おすすめで共通)。o = { n:銘柄名, d:蔵, f:6つの味, s:点数, r:順位 }
+export function brandTile(ctx, o) {
+  const d = o.d, f = o.f && o.f.length === 6 ? o.f : null, c = centerOf(ctx, d);
+  const voted = state.votes['b:' + o.n + ':' + d.k];
+  const face = h('span', { class: 't2-face' },
+    o.r ? h('span', { class: 't2-rank' }, String(o.r), h('small', {}, state.lang === 'ja' ? '位' : '')) : h('span', { class: 't2-ico' }, svgEl(iconSvg(d.t, 34))),
+    f ? svgEl(radar(f, 76)) : null);
+  const body = h('span', { class: 't2-body' },
+    h('span', { class: 't2-name' }, o.n), h('span', { class: 't2-kura' }, nameOf(d)),
+    h('span', { class: 't2-meta' }, svgEl(jpPin(ctx.data.land, c[0], c[1], 34)), h('span', {}, prefName(d.p)), o.s ? h('span', { class: 't2-sc' }, '★ ' + o.s.toFixed(2)) : null),
+    f ? h('span', { class: 't2-tags' }, flavTags(f).map(x => h('i', {}, x))) : null,
+    f ? h('span', { class: 't2-one' }, oneLiner(f)) : null);
+  return h('button', { class: 'tile2 ' + (d.t === 'b' ? 'tb' : 'ts'), onclick: () => openModal(() => brandModal(ctx, o)) }, face, body,
+    voted ? h('span', { class: 'vd' }, '✓ ' + t('voted.mark')) : null);
+}
+function brandModal(ctx, o) {
+  const d = o.d, FL = t('flav'), f = o.f && o.f.length === 6 ? o.f : null;
+  const head = h('div', { class: 'm2-face' + (d.t === 'b' ? ' tb' : '') }, o.r ? h('span', { class: 'm2-rank' }, t('pop.rank', { n: o.r })) : null, f ? svgEl(radar(f, 230, FL)) : svgEl(iconSvg(d.t, 60)));
+  const bars = f ? h('div', { class: 'fbars' }, FL.map((L, i) => h('div', { class: 'fb' }, h('span', {}, L), h('i', {}, h('u', { style: 'width:' + Math.round(Math.min(1, f[i] / 0.7) * 100) + '%' })), h('em', {}, f[i].toFixed(2))))) : null;
+  return h('div', { class: 'mbody' }, head,
+    h('h3', {}, o.n),
+    h('p', { class: 'meta' }, typeTag(d), ' ' + nameOf(d) + ' (' + prefName(d.p) + ')'),
+    f ? h('p', { class: 'oneline' }, oneLiner(f)) : null,
+    o.s ? h('p', { class: 'score' }, h('span', {}, t('pop.score')), h('b', {}, o.s.toFixed(2)), h('em', {}, ' / 5'), h('i', { class: 'bar' }, h('u', { style: 'width:' + Math.round(o.s / 5 * 100) + '%' }))) : null,
+    bars,
+    h('p', { class: 'votehd' }, t('pop.votes')), voteRow('b:' + o.n + ':' + d.k, ctx),
     h('div', { class: 'acts2' }, mapBtn(ctx, d), tipChip(ctx, d)),
     d.la == null ? h('p', { class: 'meta' }, t('nomap')) : null,
     h('p', { class: 'meta' }, t('pop.src')));
-  return root;
 }
 function popular(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
-  root.append(h('h2', { class: 'vt' }, t('pop.title')));
   if (data.rank) {
-    const ym = data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '');
-    root.append(h('p', { class: 'lead' }, t('pop.lead', { ym })), h('p', { class: 'lead' }, t('pop.beer.note')));
-    const box = h('div', { class: 'tiles' });
-    data.rank.top.slice(0, ctx.popN()).forEach(o => {
-      const d = data.byKey.get(o.k); if (!d) return;
-      const voted = state.votes['b:' + o.n + ':' + o.k];
-      box.append(h('button', { class: 'tile ' + (d.t === 'b' ? 'tb' : 'ts'), onclick: () => openModal(() => popularModal(ctx, o, d)) },
-        h('img', { src: tilePhoto(d, o.r).u + '600', alt: '', loading: 'lazy' }),
-        h('span', { class: 'no' }, o.r),
-        voted ? h('span', { class: 'vd' }, '✓ ' + t('voted.mark')) : null,
-        o.s ? h('span', { class: 'sc' }, '★ ' + o.s.toFixed(2)) : null,
-        h('span', { class: 'tx' }, h('b', {}, o.n), h('span', { class: 'd' }, phr(nameOf(d))), h('span', { class: 'd' }, phr(prefName(d.p))))));
-    });
+    root.append(keyline());
+    const box = h('div', { class: 'tiles2' });
+    data.rank.top.slice(0, ctx.popN()).forEach(o => { const d = data.byKey.get(o.k); if (d) box.append(brandTile(ctx, { n: o.n, d, f: o.f, s: o.s, r: o.r })); });
     root.append(box);
     if (data.rank.top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
+    root.append(h('p', { class: 'lead' }, t('pop.beer.note')));
   }
+  return root;
+}
+
+// ---- 画面: 味で選ぶ ----
+let moodSel = 'fruity';
+function taste(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  if (!tasteReady()) return root;
+  const tp = todayPick();
+  if (tp) root.append(h('div', { class: 'today' }, h('div', { class: 'tdt' }, h('b', {}, t('taste.today')), h('span', {}, t('taste.today.d'))), h('div', { class: 'tiles2 one' }, brandTile(ctx, tp))));
+  root.append(h('p', { class: 'lead' }, t('taste.pick')),
+    h('div', { class: 'moods', role: 'group' }, MOODS.map(m => h('button', { class: 'mood' + (m.id === moodSel ? ' on' : ''), 'aria-pressed': String(m.id === moodSel), onclick: () => { moodSel = m.id; ctx.actions.refresh(); } },
+      h('b', {}, t('mood.' + m.id)), h('span', {}, t('mood.' + m.id + '.d'))))));
+  root.append(h('div', { class: 'tiles2' }, moodPicks(moodSel, 8).map(b => brandTile(ctx, b))));
+  root.append(h('p', { class: 'lead' }, t('taste.note') + ' ' + t('taste.src')));
+  return root;
+}
+
+// ---- 県ごとの特集(「この県で飲むなら」) ----
+export function prefModal(ctx, p) {
+  const { data } = ctx, FL = t('flav');
+  const nb = data.items.filter(d => d.t === 'b' && d.p === p).length, ns = data.items.filter(d => d.t === 's' && d.p === p).length;
+  const root = h('div', { class: 'mbody' }, h('p', { class: 'mrank' }, t('pref.counts', { b: nb, s: ns })), h('h3', {}, t('pref.title', { p: prefName(p) })));
+  const pt = prefTaste(p);
+  if (pt) {
+    const x = [pt.hi >= 0 ? t('pref.hi', { a: FL[pt.hi] }) : '', pt.lo >= 0 ? t('pref.lo', { a: FL[pt.lo] }) : ''].filter(Boolean).join(state.lang === 'ja' ? '、' : ', ');
+    root.append(h('div', { class: 'ptaste' }, svgEl(radar(pt.f, 170, FL)), x ? h('p', {}, t('pref.tend', { x })) : h('p', {}, t('tx.plain'))));
+    const bs = prefBrands(p, 4);
+    if (bs.length) root.append(h('h4', { class: 'sh4' }, t('pref.brands')), h('div', { class: 'tiles2' }, bs.map(b => brandTile(ctx, b))));
+  } else if (ns) root.append(h('p', { class: 'meta' }, t('pref.none')));
+  const old = data.items.filter(d => d.t === 'b' && d.p === p && d.y).sort((a, b) => String(a.y).localeCompare(String(b.y))).slice(0, 3);
+  if (old.length) root.append(h('h4', { class: 'sh4' }, t('pref.old')), h('ul', { class: 'oldb' }, old.map(d =>
+    h('li', {}, h('button', { onclick: () => { closeModal(); ctx.actions.select(d.k, true); } }, h('b', {}, nameOf(d)), h('span', {}, t('pref.open', { y: String(d.y).slice(0, 4) })))))));
+  root.append(h('div', { class: 'acts2' }, h('button', { class: 'btn amber', onclick: () => { closeModal(); ctx.actions.pickPref(p); document.getElementById('sec-explore').scrollIntoView({ behavior: 'smooth' }); } }, t('pref.map', { p: prefName(p) }))));
+  root.append(h('p', { class: 'meta' }, t('taste.src')));
   return root;
 }
 
@@ -258,16 +306,16 @@ function tipModal(ctx, o) {
 export function openTip(ctx, k) { const o = ctx.data.works.find(x => x.k === k); if (o) openModal(() => tipModal(ctx, o)); }
 function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
-  root.append(h('h2', { class: 'vt' }, t('tips.title')), h('p', { class: 'lead' }, t('tips.lead')));
   if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
-  const box = h('div', { class: 'tiles', id: 'tiles-tips' });
+  const box = h('div', { class: 'tiles2', id: 'tiles-tips' });
   data.works.forEach(o => {
     const d = o.k && data.byKey.get(o.k);
-    box.append(h('button', { class: 'tile ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
-      h('img', { src: o.art || (PHOTOS.tips.u + '600'), alt: '', loading: 'lazy' }),
-      h('span', { class: 'tx' }, h('b', {}, phr(pick({ ja: o.title, en: o.title_en }))), h('span', { class: 'd' }, phr(pick({ ja: o.kind, en: o.kind_en }))), h('span', { class: 'd' }, phr(pick({ ja: o.drink, en: o.drink_en }))))));
+    box.append(h('button', { class: 'tile2 tip ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
+      h('span', { class: 't2-face art' }, o.art ? h('img', { src: o.art, alt: '', loading: 'lazy' }) : h('span', { class: 't2-ico' }, svgEl(iconSvg(d ? d.t : 's', 40)))),
+      h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(pick({ ja: o.title, en: o.title_en }))), h('span', { class: 't2-kura' }, phr(pick({ ja: o.kind, en: o.kind_en }))),
+        h('span', { class: 't2-meta' }, d ? h('span', {}, prefName(d.p)) : null), h('span', { class: 't2-one' }, phr(pick({ ja: o.drink, en: o.drink_en }))))));
   });
-  box.append(h('div', { class: 'tile fill' }, h('span', { class: 'tx' }, h('b', {}, phr(t('tips.more'))), h('span', { class: 'd' }, phr(t('tips.more.d'))))));
+  box.append(h('div', { class: 'tile2 fill' }, h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(t('tips.more'))), h('span', { class: 't2-kura' }, phr(t('tips.more.d'))))));
   root.append(box);
   return root;
 }
@@ -276,7 +324,6 @@ function tips(ctx) {
 function favs(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   const arr = data.items.filter(d => state.favs.has(d.k));
-  root.append(h('h2', { class: 'vt' }, t('favs.title')), h('p', { class: 'lead' }, t('favs.lead')));
   root.append(h('ol', { class: 'guide' }, [1, 2, 3].map(i => h('li', {}, h('b', {}, t('guide.' + i)), h('span', {}, t('guide.' + i + '.d'))))));
   const ul = h('ul', { class: 'rows' });
   if (!arr.length) ul.append(h('li', { class: 'empty' }, t('favs.none'))); else arr.forEach(d => ul.append(makerRow(d, ctx)));
@@ -284,17 +331,21 @@ function favs(ctx) {
   return root;
 }
 function similar(ctx, arr) {
-  const box = h('div', { class: 'sim-box' });
-  const vs = [];
-  arr.filter(d => d.t === 's').forEach(d => (d.br || []).forEach(b => { if (b[1]) vs.push(b[1]); }));
-  if (!vs.length) { box.append(h('p', {}, t('sim.lead')), h('p', {}, t('sim.none'))); return box; }
-  const m = [0, 0, 0, 0, 0, 0]; vs.forEach(v => v.forEach((x, i) => (m[i] += x / vs.length)));
-  const mine = new Set(arr.map(d => d.k)), c = [];
-  ctx.data.items.forEach(d => { if (d.t !== 's' || mine.has(d.k)) return; (d.br || []).forEach(b => { if (b[1]) c.push({ d, n: b[0], e: Math.hypot(...b[1].map((x, i) => x - m[i])) }); }); });
-  c.sort((a, b) => a.e - b.e);
-  box.append(h('h3', {}, t('sim.title')), h('ul', { class: 'sim' }, c.slice(0, 8).map(o =>
-    h('li', {}, h('button', { onclick: () => ctx.actions.select(o.d.k, true) }, o.n + ' ・ ' + nameOf(o.d) + ' (' + prefName(o.d.p) + ')')))));
+  const box = h('div', { class: 'sim-box' }), FL = t('flav');
+  const ents = [];
+  arr.filter(d => d.t === 's').forEach(d => { const v = (d.br || []).filter(b => b[1]); v.forEach(b => ents.push({ f: b[1], w: 1 / v.length })); });
+  Object.entries(state.votes).forEach(([id, v]) => {
+    if (!id.startsWith('b:')) return; const r = id.slice(2), i = r.lastIndexOf(':'); const d = ctx.data.byKey.get(r.slice(i + 1)), b = d && (d.br || []).find(x => x[0] === r.slice(0, i));
+    if (b && b[1]) ents.push({ f: b[1], w: v === 1 ? 2 : v === 2 ? 0.5 : -2 });
+  });
+  const P = tasteReady() ? profile(ents) : null;
+  if (!P) { box.append(h('p', {}, t('sim.lead')), h('p', {}, t('sim.none'))); return box; }
+  const ex = new Set(arr.map(d => d.k)), mine = fromZ(P.m);
+  box.append(h('h3', { class: 'sh3' }, t('fav.profile')), h('div', { class: 'ptaste' }, svgEl(radar(mine, 170, FL)), h('p', {}, oneLiner(mine) + '。', h('br'), h('small', {}, t('fav.profile.d')))));
+  box.append(h('h3', { class: 'sh3' }, t('fav.near')), h('div', { class: 'tiles2' }, similarPicks(P, ex, 6).map(b => brandTile(ctx, b))));
+  const c = contrastPick(P, ex);
+  if (c) box.append(h('h3', { class: 'sh3' }, t('fav.diff')), h('p', { class: 'lead' }, t('fav.diff.lead') + ' ' + t(c.up ? 'fav.diff.up' : 'fav.diff.down', { a: FL[c.axis] })), h('div', { class: 'tiles2 one' }, brandTile(ctx, c)));
   return box;
 }
 
-export const VIEWS = { explore, popular, tips, favs };
+export const VIEWS = { explore, taste, popular, tips, favs };

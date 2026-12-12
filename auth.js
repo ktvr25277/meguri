@@ -1,8 +1,8 @@
 // ログイン(Supabase)。メールに届くリンクを押すだけのログイン方式です。パスワードは使いません。
 // 画面側とのやりとり: initAuth() / openAccount() / state.account。キーは公開前提の「publishable key」です(行ごとの権限設定で守っています)。
-import { state, hooks, applyRemote, on } from './store.js?v=20261212k';
-import { t } from './i18n.js?v=20261212k';
-import { h, openModal } from './views.js?v=20261212k';
+import { state, hooks, applyRemote, on } from './store.js?v=20261212l';
+import { t } from './i18n.js?v=20261212l';
+import { h, openModal } from './views.js?v=20261212l';
 
 const URL = 'https://surnaxsfkafqrdzduvgy.supabase.co', KEY = 'sb_publishable_J8hM6iSwJongExZ26vMPMg_KSRRPjZf';
 let sess = null, toast = () => {};
@@ -82,7 +82,17 @@ async function logout() {
   try { await api('/auth/v1/logout', { method: 'POST' }); } catch (e) {}
   sess = null; save(); applyRemote({ account: null }); toast(t('login.out'));
 }
+function accountMenu() {
+  const old = document.querySelector('.amenu'); if (old) { old.remove(); return; }
+  const m = h('div', { class: 'amenu', role: 'menu' },
+    h('p', { class: 'am-mail' }, state.account.email),
+    h('a', { href: '#sec-favs', role: 'menuitem', onclick: () => m.remove() }, '☆ ' + t('menu.favs') + ' ' + state.favs.size),
+    h('button', { role: 'menuitem', onclick: async () => { m.remove(); await logout(); } }, t('login.logout')));
+  document.querySelector('.top').append(m);
+  setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target) && e.target.id !== 'loginbtn' && !e.target.closest('#loginbtn')) { m.remove(); document.removeEventListener('click', f); } }), 0);
+}
 export function openAccount() {
+  if (state.account) { accountMenu(); return; }
   openModal(() => {
     const box = h('div', { class: 'mbody' });
     if (state.account) {

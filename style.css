@@ -279,3 +279,97 @@ body{line-break:strict;word-break:auto-phrase}
 .hero h1,.bn b,.tile .tx b,.bn .d,.tile .d{text-wrap:balance}
 .hero p,.lead,small,.stats,.foot-wrap p{text-wrap:pretty}
 .tile .d,.bn .d{overflow-wrap:anywhere}
+
+/* ===== 2026-12 デザイン見直し: 色=用途、写真はヒーローだけ、お酒は味のカードで見せる ===== */
+:root{--b:#f29a1a;--b-dk:#8a4a00;--b-lt:#fff1da;--s:#2fae93;--s-dk:#17624f;--s-lt:#dcf5ee}
+.svgw{display:inline-flex;line-height:0}
+.strip{display:none}
+.tbtn{border-width:1px}
+/* アカウント */
+.avatar{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--av,#14213a);color:#fff;font:700 18px/1 var(--body);display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--av,#14213a)}
+.amenu{position:absolute;right:12px;top:calc(var(--topH) - 4px);z-index:1300;min-width:230px;max-width:calc(100vw - 24px);padding:8px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(20,33,58,.18)}
+.amenu .am-mail{margin:2px 8px 6px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
+.amenu a,.amenu button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;text-align:left;text-decoration:none;font-size:14px}
+.amenu a:hover,.amenu button:hover{background:var(--soft)}
+/* ヒーローを少し低く */
+.herocard{min-height:min(62vh,480px)}
+/* 機能バナー(写真なし) */
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+@media (min-width:760px){.banners{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.banners{grid-template-columns:repeat(6,1fr)}}
+.bn2{--bg:#fff1da;--fg:#8a4a00;display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 12px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none}
+.bn-pref{--bg:#e6e9f4;--fg:#14213a}.bn-taste{--bg:#ffe8dc;--fg:#8a3a14}.bn-popular{--bg:#dcf5ee;--fg:#17624f}.bn-tips{--bg:#ece6f7;--fg:#3b2a6b}.bn-favs{--bg:#ffe3ee;--fg:#9c3b5f}
+.bn2 .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff}
+.bn2 .tx{display:flex;flex-direction:column;min-width:0}
+.bn2 b{font-size:15px;line-height:1.3}.bn2 .d{font-size:12px;line-height:1.4;opacity:.85}
+/* セクション見出し */
+.sechead{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.sh-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--s-lt);color:var(--s-dk)}
+.sh-sub{margin:0;font-size:13px;color:var(--sub)}
+.sechead .st{margin:0;font:400 clamp(22px,5vw,28px)/1.25 var(--disp)}
+.sec{padding-top:40px}
+.keyline{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 12px;border-radius:14px;background:var(--soft);font-size:13px;color:var(--sub)}
+.keyline .radar{--c:var(--s);--dk:var(--s-dk);flex:none}
+.sh3{margin:22px 0 8px;font:700 17px/1.4 var(--body)}.sh4{margin:18px 0 8px;font:700 14.5px/1.4 var(--body);color:var(--sub)}
+/* お酒のタイル(味のカード) */
+.tiles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.tiles2{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:1000px){.tiles2{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tiles2.one{grid-template-columns:minmax(0,300px)}
+.tile2{--c:var(--s);--dk:var(--s-dk);--lt:var(--s-lt);position:relative;display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s;font:inherit}
+.tile2.tb{--c:var(--b);--dk:var(--b-dk);--lt:var(--b-lt)}
+.tile2:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,33,58,.12)}
+.t2-face{position:relative;display:flex;align-items:center;justify-content:space-between;height:92px;padding:8px 8px 8px 12px;background-color:var(--lt)}
+.t2-face::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.7}
+.t2-face::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.t2-face>*{position:relative}
+.t2-rank{font:400 38px/1 var(--disp);color:var(--dk);letter-spacing:-.02em}
+.t2-rank small{font:700 12px/1 var(--body);margin-left:1px}
+.t2-ico{color:var(--dk);opacity:.85}
+.t2-face .radar,.m2-face .radar,.ptaste .radar,.keyline .radar{--c:var(--s);--dk:var(--s-dk)}
+.tile2.tb .radar,.m2-face.tb .radar{--c:var(--b);--dk:var(--b-dk)}
+.radar .rg{fill:none;stroke:var(--dk);stroke-opacity:.28;stroke-width:.7}
+.radar .rv{fill:var(--c);fill-opacity:.55;stroke:var(--dk);stroke-width:1.4;stroke-linejoin:round}
+.radar .rl{font:700 9.5px var(--body);fill:var(--dk)}
+.t2-body{display:flex;flex-direction:column;gap:2px;padding:9px 12px 12px;min-width:0}
+.t2-name{font:700 17px/1.3 var(--body);overflow-wrap:anywhere}
+.t2-kura{font-size:12.5px;color:var(--sub);line-height:1.4}
+.t2-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
+.t2-meta .jp{flex:none}.jp path{fill:#b8c2d3}.jp circle{fill:var(--c,var(--s));stroke:#fff;stroke-width:1.2}
+.t2-sc{margin-left:auto;font-weight:700;color:var(--dk);white-space:nowrap}
+.t2-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.t2-tags i{font-style:normal;padding:0 8px;border-radius:999px;background:var(--lt);color:var(--dk);font-size:12px;font-weight:700;line-height:20px}
+.t2-one{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.tile2 .vd{position:absolute;top:12px;right:10px;padding:2px 8px;border-radius:999px;background:var(--dk);color:#fff;font-size:11.5px;font-weight:700;z-index:2}
+.tile2{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg fill='none' stroke='%2317624f' stroke-opacity='.16'%3E%3Ccircle cx='14' cy='14' r='13'/%3E%3Ccircle cx='14' cy='14' r='9'/%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='28' cy='0' r='13'/%3E%3Ccircle cx='28' cy='0' r='9'/%3E%3Ccircle cx='28' cy='0' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+.tile2.tb,.m2-face.tb{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23f29a1a' fill-opacity='.22'%3E%3Ccircle cx='8' cy='10' r='4'/%3E%3Ccircle cx='30' cy='6' r='2.5'/%3E%3Ccircle cx='40' cy='24' r='5'/%3E%3Ccircle cx='18' cy='32' r='3'/%3E%3Ccircle cx='6' cy='42' r='2'/%3E%3Ccircle cx='32' cy='44' r='3.5'/%3E%3C/g%3E%3C/svg%3E")}
+.t2-face.art{height:110px;padding:0}.t2-face.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.t2-face.art::before{display:none}
+.t2-face.art .t2-ico{margin:auto}
+.tile2.fill{border-style:dashed;background:var(--soft);justify-content:center;min-height:150px}
+.tile2.tip .t2-one{color:var(--sub)}
+/* 味で選ぶ */
+.today{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:0 0 16px}
+.tdt{display:flex;flex-direction:column;gap:2px;min-width:140px;max-width:260px}.tdt b{font:700 17px/1.4 var(--body)}.tdt span{font-size:13px;color:var(--sub)}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+@media (min-width:760px){.moods{grid-template-columns:repeat(4,1fr)}}
+.mood{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:64px}
+.mood b{font-size:15px}.mood span{font-size:12px;color:var(--sub)}
+.mood.on{border-color:var(--s-dk);background:var(--s-lt)}
+/* 県の特集・お気に入りの味 */
+.ptaste{display:flex;align-items:center;gap:14px;margin:8px 0}.ptaste p{margin:0;font-size:14px}
+.oldb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.oldb button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.oldb span{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.prefcard{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin:0 0 10px;padding:0 14px;border:0;border-radius:14px;background:var(--s-lt);color:var(--s-dk);font-weight:700;font-size:14.5px}
+/* 詳細モーダル */
+.sheetbox .mclose{position:sticky;top:8px;float:none;display:block;margin:0 0 -44px auto;z-index:5}
+.mbody>.mrank,.mbody>h3{padding-right:50px}
+.m2-face{position:relative;display:grid;place-items:center;padding:14px 0 6px;margin:-22px -20px 12px;background:var(--s-lt);--c:var(--s);--dk:var(--s-dk);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg fill='none' stroke='%2317624f' stroke-opacity='.16'%3E%3Ccircle cx='14' cy='14' r='13'/%3E%3Ccircle cx='14' cy='14' r='9'/%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='28' cy='0' r='13'/%3E%3Ccircle cx='28' cy='0' r='9'/%3E%3Ccircle cx='28' cy='0' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+.m2-face.tb{background:var(--b-lt)}
+.m2-face::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.7}
+.m2-face>*{position:relative}.m2-rank{position:absolute!important;left:16px;top:14px;font-weight:700;color:var(--dk)}
+.oneline{margin:4px 0 8px;font-weight:700;color:var(--s-dk)}
+.fbars{display:grid;gap:6px;margin:10px 0}
+.fb{display:grid;grid-template-columns:3.8em 1fr 2.6em;align-items:center;gap:8px;font-size:13px}
+.fb i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.fb u{display:block;height:100%;background:var(--s)}
+.fb em{font-style:normal;color:var(--sub);text-align:right}

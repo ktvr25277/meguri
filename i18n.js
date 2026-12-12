@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261212k';
+import { state } from './store.js?v=20261212l';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -40,6 +40,18 @@ const D = {
     'foot.3': '日本酒の蔵・銘柄・味の傾向・人気順: さけのわのデータを使っています。蔵の位置は、名前から割り出した目安です。',
     'foot.4': '閉店や移転が反映されていない場合があります。お出かけの前に、公式の案内をご確認ください。',
     'foot.5': 'お気に入りと投票は、お使いのブラウザにだけ保存されます。',
+    'tx.hi': ['華やかな香り', '芳醇なコク', 'どっしり重厚', '穏やかでやさしい', 'ドライな切れ', '軽快で飲みやすい'],
+    'tx.lo': ['香りは控えめ', 'コクは控えめ', '重さは控えめ', '個性はしっかり', '甘みもあり', '飲みごたえあり'],
+    'tx.plain': 'くせのない、バランスのよい味', 'tx.join': '、', 'tx.then': '。',
+    'mood.fruity': 'フルーティで軽い', 'mood.fruity.d': '華やかな香りと軽やかさ', 'mood.rich': 'どっしり旨い', 'mood.rich.d': 'コクと重みのある味',
+    'mood.dry': 'すっきりドライ', 'mood.dry.d': '切れのよい辛口', 'mood.gentle': 'やさしく穏やか', 'mood.gentle.d': 'まるく飲みやすい味',
+    'sub.explore': 'ビールの醸造所と日本酒の蔵を、地図で', 'sub.taste': '今日の気分から、味で探す', 'sub.popular': 'さけのわ {ym}のランキング', 'sub.tips': '出典を確認できた作品だけ', 'sub.favs': '☆を付けた造り手と、味の近いお酒',
+    'bn.taste': '味で選ぶ', 'bn.taste.d': '今日の気分から｜探す', 'bn.pref': '県で選ぶ', 'bn.pref.d': 'その県で｜飲むなら',
+    'key.radar': '広がった方向が、そのお酒の味です。6つの味は 華やか・芳醇・重厚・穏やか・ドライ・軽快。',
+    'taste.today': '今日の一本', 'taste.today.d': '日替わりで、味データのある日本酒から選びます。', 'taste.pick': '気分を選ぶと、合う日本酒を出します。', 'taste.note': '味のデータがあるのは日本酒だけです。ビールの味の紹介は準備中です。', 'taste.src': '味のデータ: さけのわ',
+    'pref.title': '{p}で飲むなら', 'pref.go': '{p}で飲むなら', 'pref.counts': 'ビールの醸造所 {b}か所 ・ 日本酒の蔵 {s}軒', 'pref.tend': '全国の日本酒と比べて、{x}です。', 'pref.hi': '{a}寄り', 'pref.lo': '{a}は控えめ', 'pref.brands': '味データのある銘柄(日替わり)', 'pref.old': '歴史の古い醸造所', 'pref.open': '{y}年開業', 'pref.none': 'この県の味の傾向を出すには、味データが足りません。',
+    'fav.profile': 'あなたの味の好み', 'fav.profile.d': 'お気に入りと「好き」の日本酒の平均です。', 'fav.near': '好みに近い日本酒', 'fav.diff': 'あえて違う1本', 'fav.diff.up': '好みより「{a}」がぐっと強い銘柄です。', 'fav.diff.down': '好みより「{a}」がぐっと控えめな銘柄です。', 'fav.diff.lead': '好みの外側も試してみませんか。',
+    'menu.favs': 'お気に入り', 'tile.vote': 'この銘柄に投票', 'tile.kura': '蔵',
     'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
     'dist': '{km} km', 'near': '現在地から',
   },
@@ -77,6 +89,18 @@ const D = {
     'foot.3': 'Sake breweries, brands, flavor and popularity: data from Sakenowa. Sake positions are estimated from names.',
     'foot.4': 'Closures and moves may not be reflected. Check the official info before you go.',
     'foot.5': 'Favorites and votes are saved only in this browser.',
+    'tx.hi': ['Floral aroma', 'Rich body', 'Full-bodied', 'Gentle and soft', 'Crisp and dry', 'Light and easy'], 
+    'tx.lo': ['little aroma', 'light body', 'not heavy', 'bold character', 'a touch of sweetness', 'hearty'],
+    'tx.plain': 'Balanced, easy-going taste', 'tx.join': ', ', 'tx.then': '. ',
+    'mood.fruity': 'Fruity and light', 'mood.fruity.d': 'Floral and airy', 'mood.rich': 'Rich and hearty', 'mood.rich.d': 'Full, deep flavor',
+    'mood.dry': 'Crisp and dry', 'mood.dry.d': 'Clean, sharp finish', 'mood.gentle': 'Soft and gentle', 'mood.gentle.d': 'Round and easy to drink',
+    'sub.explore': 'Breweries and sake breweries on a map', 'sub.taste': 'Find a drink by mood', 'sub.popular': 'Sakenowa ranking, {ym}', 'sub.tips': 'Only stories with a verified source', 'sub.favs': 'Your favorites, and drinks with a similar taste',
+    'bn.taste': 'By taste', 'bn.taste.d': 'Pick a mood', 'bn.pref': 'By prefecture', 'bn.pref.d': 'What to drink here',
+    'key.radar': 'The shape shows the taste. The six axes: Floral, Rich, Full-bodied, Gentle, Dry, Light.',
+    'taste.today': 'Today\'s pick', 'taste.today.d': 'Changes daily, from sake with taste data.', 'taste.pick': 'Pick a mood and we will show matching sake.', 'taste.note': 'Taste data exists for sake only. Beer taste notes are coming.', 'taste.src': 'Taste data: Sakenowa',
+    'pref.title': 'What to drink in {p}', 'pref.go': 'What to drink in {p}', 'pref.counts': '{b} breweries ・ {s} sake breweries', 'pref.tend': 'Compared with all Japan, sake here is {x}.', 'pref.hi': 'more {a}', 'pref.lo': 'less {a}', 'pref.brands': 'Brands with taste data (daily)', 'pref.old': 'Oldest breweries', 'pref.open': 'Opened {y}', 'pref.none': 'Not enough taste data to describe this prefecture.',
+    'fav.profile': 'Your taste', 'fav.profile.d': 'The average of your favorite and loved sake.', 'fav.near': 'Close to your taste', 'fav.diff': 'Something different', 'fav.diff.up': 'Much stronger in "{a}" than your taste.', 'fav.diff.down': 'Much milder in "{a}" than your taste.', 'fav.diff.lead': 'Why not try the other side of your taste?',
+    'menu.favs': 'Favorites', 'tile.vote': 'Vote for this brand', 'tile.kura': 'Brewery',
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
   },

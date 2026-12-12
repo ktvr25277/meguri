@@ -1,5 +1,5 @@
 // データの読み込みと、造り手の共通の扱い。
-import { TYPES } from './config.js?v=20261212k';
+import { TYPES } from './config.js?v=20261212l';
 
 export const mer = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI;
 export const nameOf = d => d.b || d.c;
@@ -10,7 +10,7 @@ export function km(la1, lo1, la2, lo2) {
   return 12742 * Math.asin(Math.sqrt(a));
 }
 
-export const VER = '20261212k';
+export const VER = '20261212l';
 const getJSON = u => fetch(u + '?v=' + VER).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
 export async function loadAll() {
