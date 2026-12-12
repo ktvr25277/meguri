@@ -40,10 +40,10 @@ a{color:inherit}
 .tbtn.on{background:#4fb477;border-color:#4fb477;color:#fff}
 </style>
 <header class="top">
-  <span class="logo" id="logo">造り手めぐり</span><span class="badge" id="badge">試作版</span>
+  <span class="logo" id="logo">造り手めぐり</span><span class="badge" id="badge">β版</span>
   <span class="sp"></span>
   <button class="tbtn" id="lang">EN</button>
-  <button class="tbtn solid" id="loginbtn">ログイン</button>
+  <button class="tbtn" id="loginbtn">ログイン(準備中)</button>
 </header>
 
 <style>
@@ -65,6 +65,8 @@ a{color:inherit}
 .chip i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,#ffa21f 60%,#c46a00);display:inline-block}
 .chip i.sake{background:radial-gradient(circle at 35% 30%,#fff,#bfeee0 60%,#6fb9a4)}
 .chip[disabled]{opacity:.55;cursor:default}
+.chip[aria-pressed="false"]{opacity:.5}
+.chip[aria-pressed="false"] i{filter:grayscale(1)}
 .chip select{appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;font-weight:500;max-width:9em;color:#fff}
 .chip select option{color:#14213a}
 .zoom{position:absolute;z-index:2;right:12px;bottom:14px;display:flex;flex-direction:column;gap:6px}
@@ -75,6 +77,7 @@ a{color:inherit}
 <section class="hero" id="hero" aria-label="map">
   <svg id="mapsvg" role="img" aria-label="醸造所の地図">
     <defs>
+      <radialGradient id="gs"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#c9f4e8"/><stop offset=".45" stop-color="#7fd6bd" stop-opacity=".82"/><stop offset="1" stop-color="#5cc8ac" stop-opacity="0"/></radialGradient>
       <radialGradient id="gb"><stop offset="0" stop-color="#fff6d8"/><stop offset=".2" stop-color="#ffc062"/><stop offset=".45" stop-color="#ffa21f" stop-opacity=".82"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient>
     </defs>
     <g id="gland"></g><g id="gdots"></g><g id="grings"></g>
@@ -85,9 +88,9 @@ a{color:inherit}
     <p id="sub">クラフトビールと日本酒。造っている場所で味わう、日本のお酒の地図です。</p>
     <div class="chips">
       <label class="chip"><select id="pref" aria-label="都道府県"></select></label>
-      <button class="chip" id="near"><span id="nearl">現在地の近く</span><span class="dummy" id="nearD">ダミー</span></button>
+      <button class="chip" id="near"><span id="nearl">現在地の近く</span></button>
       <button class="chip" id="cbeer" aria-pressed="true"><i></i><span id="cbeerl">ビール</span></button>
-      <button class="chip" id="csake" disabled><i class="sake"></i><span id="csakel">日本酒 準備中</span></button>
+      <button class="chip" id="csake" aria-pressed="true"><i class="sake"></i><span id="csakel">日本酒</span></button>
     </div>
   </div>
   <div class="zoom"><button id="zin" aria-label="拡大">+</button><button id="zout" aria-label="縮小">−</button></div>
@@ -123,6 +126,7 @@ section.blk{padding:44px 0 6px}
 .rows li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .rows .nm{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:13px 0;border:0;background:none;text-align:left}
 .rows .bub{flex:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,#ffa21f 55%,#c46a00);box-shadow:0 0 12px rgba(255,160,30,.55)}
+.rows .bub.s{background:radial-gradient(circle at 35% 30%,#fff,#bfeee0 55%,#4f9d88);box-shadow:0 0 12px rgba(150,235,210,.5)}
 .rows .tx{min-width:0}
 .rows .tx b{display:block;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rows .tx span{font-size:12.5px;color:var(--sub)}
@@ -145,6 +149,26 @@ section.blk{padding:44px 0 6px}
 .work dl{display:grid;grid-template-columns:6.5em 1fr;gap:4px 10px;margin:12px 0 0;font-size:14px}
 .work dt{color:var(--sub)}.work dd{margin:0}
 @media (min-width:760px){.work{grid-template-columns:5fr 7fr}}
+.brands{list-style:none;margin:6px 0 4px;padding:0;max-height:132px;overflow:auto;border-top:1px solid var(--line)}
+.brands li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.brands li b{font-weight:700}
+.ft{padding:0 8px;border-radius:999px;background:var(--chip);color:var(--sub);font-size:11.5px;line-height:19px}
+.rk{display:flex;align-items:center;gap:8px}
+.rk .no{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hero);color:#fff;font:400 14px/1 var(--disp)}
+.card .acts2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.card .acts2 .btn{min-height:34px;padding:0 13px;font-size:12.5px}
+.sim{margin:8px 0 0;padding:0;list-style:none}
+.sim li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.unloc{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
+.unloc summary{cursor:pointer;color:var(--sub)}
+.unloc ul{list-style:none;margin:8px 0 0;padding:0}
+.unloc li{border:0;padding:0}
+.unloc button{border:0;background:none;text-align:left;padding:7px 0;width:100%}
+.wk{padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.wk h3{margin:0 0 2px;font:700 17px/1.4 var(--body)}
+.wk .sm{margin:0 0 8px;color:var(--sub);font-size:13px}
+.wk p{margin:6px 0}
+.wk a{color:var(--accent)}
 .mine-box{padding:18px;border-radius:18px;background:var(--surface);border:1px dashed var(--line);color:var(--sub);margin-top:16px}
 footer{max-width:1080px;margin:0 auto;padding:26px 18px 60px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
 footer p{margin:4px 0}
@@ -163,16 +187,18 @@ footer p{margin:4px 0}
     <p class="lead" id="hereL">地図を動かすと、ここも変わります。中心に近い順に並びます。</p>
     <ul class="rows" id="list"></ul>
     <button class="btn more" id="more" hidden>もっと見る</button>
+    <details class="unloc" id="unloc" hidden></details>
   </section>
 
   <section class="blk" id="popular">
-    <h2><span id="popT">人気のお酒</span><span class="dummy" id="popD">サンプル</span></h2>
+    <h2 id="popT">人気のお酒</h2>
     <p class="lead" id="popL">みんなの投票が多い順に、ここに並びます。いまは、見た目を確かめるためのサンプルです。</p>
     <div class="cards" id="pops"></div>
+    <p class="lead" id="popBeer" style="margin-top:14px"></p>
   </section>
 
   <section class="blk" id="works">
-    <h2><span id="wrkT">作品に出てきたお酒</span><span class="dummy" id="wrkD">サンプル</span></h2>
+    <h2 id="wrkT">作品に出てきたお酒</h2>
     <p class="lead" id="wrkL">アニメ・映画・ドラマに登場したお酒と、その造り手を紹介します。出典のない話は載せません。</p>
     <div class="work" id="work"></div>
   </section>
@@ -186,56 +212,40 @@ footer p{margin:4px 0}
 </main>
 <footer id="foot"></footer>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mttl">
-  <div class="mbox">
-    <h2 id="mttl">ログイン</h2>
-    <p id="mtxt"></p>
-    <button class="btn fill" id="mgoogle"></button>
-    <button class="btn" id="mmail"></button>
-    <button class="btn" id="mclose" style="border-color:var(--line);color:var(--sub)"></button>
-    <p id="mdummy" style="margin:6px 0 0;font-size:12.5px"></p>
-  </div>
-</div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 const PREFS=[["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
 const PEN=Object.fromEntries(PREFS);
 const T={
-ja:{logo:"造り手めぐり",badge:"試作版",login:"ログイン",logged:"ログイン中",
+ja:{logo:"造り手めぐり",badge:"β版",login:"ログイン(準備中)",
  h1:"旅先で、|いちばん近い造り手へ。",sub:"クラフトビールと日本酒。造っている場所で味わう、日本のお酒の地図です。",
- allpref:"全国",near:"現在地の近く",dummy:"ダミー",nearMsg:"「現在地の近く」は、本番のサイトで動きます(いまはダミーです)。",beer:"ビール",sake:"日本酒 準備中",hint:"地図は、動かして拡大できます",
+ allpref:"全国",near:"現在地の近く",nearMsg:"「現在地の近く」は、準備中です。都道府県を選ぶか、地図を動かして探してください。",beer:"ビール",sake:"日本酒",hint:"地図は、動かして拡大できます",
  hereT:"この範囲の造り手",hereUnit:"件",hereL:"地図を動かすと、ここも変わります。中心に近い順に並びます。",more:"もっと見る",none:"この範囲には、まだ造り手がありません。地図を動かしてみてください。",
- popT:"人気のお酒",sample:"サンプル",popL:"みんなの投票が多い順に、ここに並びます。いまは、見た目を確かめるためのサンプルです。",
- sName:["お酒の名前(サンプル)","お酒の名前(サンプル)","お酒の名前(サンプル)"],sBy:"造り手の名前",sType:["ビール","日本酒","ビール"],
- v1:"好き",v2:"まあまあ",v3:"合わない",votes:"投票",voteQ:"このお酒はどうでしたか?",voteSample:"代表のお酒(準備中)",
- needLogin:"投票にはログインが必要です。",voted:"ありがとうございます。ダミーなので、保存はされません。",
- wrkT:"作品に出てきたお酒",wrkL:"アニメ・映画・ドラマに登場したお酒と、その造り手を紹介します。出典のない話は載せません。",
- wKind:"アニメ・映画・ドラマ",wTitle:"作品名",wSake:"登場したお酒",wScene:"場面",wSrc:"出典",wDate:"確認日",
- wSakeV:"お酒の名前と、造り手の名前が入ります。",wSceneV:"どんな場面で登場したかを、短く書きます。",wSrcV:"公式サイトなど、確認できる出典のリンク。",wDateV:"出典を確認した日付。",wNote:"ここに、作品とお酒の背景を、読み物として書きます。",
+ popT:"人気の日本酒",popL:"日本酒のレビューサイト「さけのわ」で、%YM%に人気だった銘柄です。",popBeer:"ビールの人気順は、投票が集まってから出します。",rankOf:"人気",mapSee:"造り手を地図で見る",
+ v1:"好き",v2:"まあまあ",v3:"合わない",voteQ:"ここのお酒はどうでしたか?",voteQ2:"この銘柄はどうでしたか?",voteNote:"投票は、このブラウザに保存されます。みんなの集計は、ログイン機能のあとに出ます。",
+ loginMsg:"ログインは準備中です。お気に入りと投票は、いまはこのブラウザに保存されます。",voted:"投票しました。",
+ wrkT:"作品に出てきたお酒",wrkL:"アニメ・映画・ドラマに登場したお酒と、その造り手を紹介します。出典を確認できたものだけ載せます。",wSake:"登場したお酒",wScene:"場面",wSrc:"出典",wDate:"確認日",wNone:"出典を確認できた話から、順に載せていきます。",
  mineT:"あなたのお気に入り",mineL:"地図や一覧の ☆ を押すと、ここに集まります。",mineNone:"まだお気に入りはありません。",
- similar:"好みが近い人が好きなお酒: 投票が集まると、ここに出ます。それまでは、味の系統が近いお酒を出す予定です。",
+ similar:"好みが近い人が好きなお酒は、投票が集まると出せるようになります。それまでは、お気に入りの蔵の味に近い日本酒を出します。",simT:"味が近い日本酒",simNone:"日本酒の蔵をお気に入りに入れると、味の系統が近い銘柄が出ます。",flav:["華やか","芳醇","重厚","穏やか","ドライ","軽快"],typeB:"ビール",typeS:"日本酒",brands:"代表的な銘柄",locEst:"位置は、名前から割り出した目安です",unlocT:"地図にまだ出せていない蔵",unlocL:"都道府県を選ぶと、ここに出ます。",
  open:"開業",addr:"住所",tel:"電話",pref:"都道府県",fadd:"☆ お気に入り",fon:"★ お気に入り済み",site:"ホームページ",gmap:"Googleマップ",
  tour:"見学",lang:"対応言語",tbd:"調査中",
  mttl:"ログイン",mtxt:"ログインすると、お気に入りを他の端末でも使えて、お酒に投票できます。",mg:"Googleでログイン",mm:"メールのリンクでログイン",mc:"閉じる",md:"ダミーです。押すと、ログインした状態の見た目になるだけで、何も送信されません。",loggedMsg:"ログインしました(ダミー)。",
- foot:["お酒は20歳になってから。飲酒運転は法律で禁止されています。","データの出典: きた産業「クラフトビール全国醸造所リスト」(取得できた分)。位置は国土地理院の住所検索で割り出しました。","2022年に開業した醸造所は、まだ含まれていません。閉店や移転が反映されていない場合があります。","お気に入りは、お使いのブラウザにだけ保存されます。","このページは試作版です。ボタンの多くはダミーで、何も保存されません。"],err:"データを読み込めませんでした。"},
-en:{logo:"Brewery Trail",badge:"Prototype",login:"Log in",logged:"Logged in",
+ foot:["お酒は20歳になってから。飲酒運転は法律で禁止されています。","ビールの醸造所: きた産業「クラフトビール全国醸造所リスト」(取得できた分)。位置は国土地理院の住所検索で割り出しました。2022年に開業した所は、まだ含まれていません。","日本酒の蔵・銘柄・味の傾向・人気順: <a href=\"https://sakenowa.com\" target=\"_blank\" rel=\"noopener\">さけのわ</a>のデータを使っています。蔵の位置は、名前から割り出した目安です。","閉店や移転が反映されていない場合があります。お出かけの前に、公式の案内をご確認ください。","お気に入りと投票は、お使いのブラウザにだけ保存されます。"],err:"データを読み込めませんでした。"},
+en:{logo:"Brewery Trail",badge:"Beta",login:"Log in (soon)",
  h1:"Find the nearest maker,| wherever you travel.",sub:"Craft beer and sake. A map of Japan's drinks, to enjoy right where they are made.",
- allpref:"All Japan",near:"Near me",dummy:"Dummy",nearMsg:"“Near me” will work on the real site (this button is a dummy).",beer:"Beer",sake:"Sake · coming soon",hint:"Drag and zoom the map",
+ allpref:"All Japan",near:"Near me",nearMsg:"“Near me” is coming soon. Pick a prefecture or move the map.",beer:"Beer",sake:"Sake",hint:"Drag and zoom the map",
  hereT:"Makers in view",hereUnit:"",hereL:"Move the map and this list follows. Sorted by distance from the center.",more:"Show more",none:"No makers in this area yet. Try moving the map.",
- popT:"Popular drinks",sample:"Sample",popL:"Drinks with the most votes will appear here. These are samples to show the look.",
- sName:["Drink name (sample)","Drink name (sample)","Drink name (sample)"],sBy:"Maker name",sType:["Beer","Sake","Beer"],
- v1:"Love it",v2:"It's OK",v3:"Not for me",votes:"votes",voteQ:"How was this drink?",voteSample:"Signature drink (coming soon)",
- needLogin:"Log in to vote.",voted:"Thank you. This is a dummy, so nothing is saved.",
- wrkT:"Drinks seen in films and shows",wrkL:"Anime, films and dramas that feature a drink, and who makes it. No tip goes live without a source.",
- wKind:"Anime · Film · Drama",wTitle:"Title",wSake:"Drink",wScene:"Scene",wSrc:"Source",wDate:"Checked on",
- wSakeV:"The drink's name and its maker.",wSceneV:"A short note on the scene where it appears.",wSrcV:"A link to a source we can verify, such as an official site.",wDateV:"The date we checked the source.",wNote:"A short story about the work and the drink goes here.",
+ popT:"Popular sake",popL:"Brands that were popular on the sake review site Sakenowa in %YM%.",popBeer:"Beer rankings will appear once enough votes come in.",rankOf:"Rank",mapSee:"See the maker on the map",
+ v1:"Love it",v2:"It's OK",v3:"Not for me",voteQ:"How were the drinks here?",voteQ2:"How was this brand?",voteNote:"Votes are saved in this browser. Everyone's totals will appear after login is added.",
+ loginMsg:"Login is coming soon. For now, favorites and votes are saved in this browser.",voted:"Vote saved.",
+ wrkT:"Drinks seen in films and shows",wrkL:"Anime, films and dramas that feature a drink, and who makes it. Only tips with a verified source are listed.",wSake:"Drink",wScene:"Scene",wSrc:"Source",wDate:"Checked on",wNone:"We will add tips one by one, as we verify their sources.",
  mineT:"Your favorites",mineL:"Tap ☆ on the map or in a list and it collects here.",mineNone:"No favorites yet.",
- similar:"Drinks loved by people with similar taste will show here once enough votes are in. Until then, we will show drinks with a similar flavor style.",
+ similar:"Drinks loved by people with similar taste will show once enough votes are in. Until then, we show sake with a flavor close to your favorite breweries.",simT:"Sake with a similar flavor",simNone:"Save a sake brewery as a favorite and similar-tasting brands will appear.",flav:["Floral","Rich","Full-bodied","Gentle","Dry","Light"],typeB:"Beer",typeS:"Sake",brands:"Brands",locEst:"Position is estimated from the name",unlocT:"Makers not on the map yet",unlocL:"Choose a prefecture to list them here.",
  open:"Opened",addr:"Address (JP)",tel:"Phone",pref:"Prefecture",fadd:"☆ Favorite",fon:"★ Saved",site:"Website",gmap:"Google Maps",
  tour:"Tour",lang:"Languages",tbd:"To be checked",
  mttl:"Log in",mtxt:"Log in to sync favorites across devices and vote on drinks.",mg:"Continue with Google",mm:"Email me a login link",mc:"Close",md:"This is a dummy. It only changes how the page looks, and sends nothing.",loggedMsg:"Logged in (dummy).",
- foot:["Drink responsibly. You must be 20 or older in Japan, and drunk driving is illegal.","Data: Kita Sangyo craft brewery list (the parts available). Positions via the Geospatial Information Authority of Japan address search.","Breweries opened in 2022 are not included yet. Closures and moves may not be reflected.","Favorites are saved only in this browser.","This is a prototype. Most buttons are dummies and nothing is saved."],err:"Could not load the data."}};
+ foot:["Drink responsibly. You must be 20 or older in Japan, and drunk driving is illegal.","Breweries: Kita Sangyo craft brewery list (the parts available). Positions via the Geospatial Information Authority of Japan address search. Breweries opened in 2022 are not included yet.","Sake breweries, brands, flavor and popularity: data from <a href=\"https://sakenowa.com\" target=\"_blank\" rel=\"noopener\">Sakenowa</a>. Sake positions are estimated from names.","Closures and moves may not be reflected. Check the official info before you go.","Favorites and votes are saved only in this browser."],err:"Could not load the data."}};
 let LANG="ja";try{const s=localStorage.getItem("bm_lang");if(s)LANG=s;else if(!/^ja/.test(navigator.language||"ja"))LANG="en"}catch(e){}
 const t=k=>T[LANG][k];const $=id=>document.getElementById(id);
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("bm_fav")||"[]"))}catch(e){}
@@ -244,7 +254,6 @@ const mer=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*180/Math.PI;
 const NS="http://www.w3.org/2000/svg";
 const BASEW=21;
 let DATA=[],byKey=new Map(),selKey=null,loggedIn=false,shown=12,filtered=[],view={cx:137.8,cy:-mer(37.8),w:BASEW},lastKey="";
-const myVote={};const voteN={};
 const svg=$("mapsvg"),pick=$("pick"),ht=$("ht");
 const isDesk=()=>matchMedia("(min-width:900px)").matches;
 const nameOf=d=>d.b||d.c;
@@ -300,31 +309,59 @@ $("zout").onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1.66,r.left+r.
 window.addEventListener("resize",()=>{lastKey="";vb()});
 
 /* ---- 絞り込み・一覧 ---- */
-function prefFilter(d){const p=$("pref").value;return !p||d.p===p}
+let showB=true,showS=true,RANK=null,WORKS=[];
+const typeOK=d=>d.t==="s"?showS:showB;
+function prefFilter(d){const p=$("pref").value;return typeOK(d)&&(!p||d.p===p)}
+const tName=d=>d.t==="s"?t("typeS"):t("typeB");
+function subText(d){return (LANG==="ja"?d.p:PEN[d.p])+" ・ "+tName(d)+(d.y?" ・ "+ymText(d.y):"")}
 function renderHere(){
   const g=geom();const cx=(g.xmin+g.xmax)/2,cy=(g.ymin+g.ymax)/2;
   const inView=DATA.filter(d=>d.la&&prefFilter(d)).map(d=>({d,x:d.lo,y:-mer(d.la)})).filter(o=>o.x>=g.xmin&&o.x<=g.xmax&&o.y>=g.ymin&&o.y<=g.ymax);
   inView.sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy));
   $("hereN").textContent=inView.length+(t("hereUnit")?" "+t("hereUnit"):"");
   const ul=$("list");ul.innerHTML="";
-  if(!inView.length){ul.innerHTML='<li class="empty">'+t("none")+"</li>";$("more").hidden=true;return}
-  inView.slice(0,shown).forEach(o=>ul.appendChild(rowFor(o.d)));
-  $("more").hidden=inView.length<=shown;
+  if(!inView.length){ul.innerHTML='<li class="empty">'+t("none")+"</li>";$("more").hidden=true}
+  else{inView.slice(0,shown).forEach(o=>ul.appendChild(rowFor(o.d)));$("more").hidden=inView.length<=shown}
+  renderUnloc();
+}
+function renderUnloc(){
+  const box=$("unloc"),p=$("pref").value;
+  const arr=DATA.filter(d=>d.t==="s"&&!d.la&&showS&&(!p||d.p===p));
+  if(!arr.length){box.hidden=true;return}
+  box.hidden=false;box.innerHTML="";
+  const sm=document.createElement("summary");sm.textContent=t("unlocT")+" "+arr.length+(t("hereUnit")?" "+t("hereUnit"):"");box.appendChild(sm);
+  if(!p){const q=document.createElement("p");q.style.margin="8px 0 0";q.textContent=t("unlocL");box.appendChild(q);return}
+  const ul=document.createElement("ul");
+  arr.forEach(d=>{const li=document.createElement("li");const b=document.createElement("button");b.textContent=nameOf(d);b.onclick=()=>{select(d.k,false);$("hero").scrollIntoView({behavior:"smooth",block:"start"})};li.appendChild(b);ul.appendChild(li)});
+  box.appendChild(ul);
 }
 function rowFor(d){
   const li=document.createElement("li");
   const nm=document.createElement("button");nm.className="nm";
-  nm.innerHTML='<span class="bub"></span><span class="tx"><b></b><span></span></span>';
+  nm.innerHTML='<span class="bub'+(d.t==="s"?" s":"")+'"></span><span class="tx"><b></b><span></span></span>';
   nm.querySelector("b").textContent=nameOf(d);
-  nm.querySelector(".tx span").textContent=(LANG==="ja"?d.p:PEN[d.p])+" ・ "+ymText(d.y);
+  nm.querySelector(".tx span").textContent=subText(d);
   nm.onclick=()=>{select(d.k,true);$("hero").scrollIntoView({behavior:"smooth",block:"start"})};
   const st=document.createElement("button");st.className="st"+(favs.has(d.k)?" on":"");st.textContent=favs.has(d.k)?"★":"☆";st.setAttribute("aria-label","favorite");st.onclick=()=>toggleFav(d.k);
   li.append(nm,st);return li;
 }
 function renderFavs(){
   const ul=$("favlist");ul.innerHTML="";const arr=DATA.filter(d=>favs.has(d.k));
-  if(!arr.length){ul.innerHTML='<li class="empty">'+t("mineNone")+"</li>";return}
-  arr.forEach(d=>ul.appendChild(rowFor(d)));
+  if(!arr.length)ul.innerHTML='<li class="empty">'+t("mineNone")+"</li>";else arr.forEach(d=>ul.appendChild(rowFor(d)));
+  renderSimilar(arr);
+}
+function renderSimilar(favArr){
+  const box=$("similar");const vs=[];
+  favArr.filter(d=>d.t==="s").forEach(d=>(d.br||[]).forEach(b=>{if(b[1])vs.push(b[1])}));
+  if(!vs.length){box.textContent=t("similar");const p=document.createElement("p");p.style.margin="8px 0 0";p.textContent=t("simNone");box.appendChild(p);return}
+  const m=[0,0,0,0,0,0];vs.forEach(v=>v.forEach((x,i)=>m[i]+=x/vs.length));
+  const mine=new Set(favArr.map(d=>d.k));const c=[];
+  DATA.forEach(d=>{if(d.t!=="s"||mine.has(d.k))return;(d.br||[]).forEach(b=>{if(b[1]){c.push({d,n:b[0],e:Math.hypot(...b[1].map((x,i)=>x-m[i]))})}})});
+  c.sort((a,b)=>a.e-b.e);
+  box.innerHTML="";const h=document.createElement("b");h.textContent=t("simT");box.appendChild(h);
+  const ul=document.createElement("ul");ul.className="sim";
+  c.slice(0,6).forEach(o=>{const li=document.createElement("li");const bt=document.createElement("button");bt.style.cssText="border:0;background:none;text-align:left;padding:0;width:100%";bt.textContent=o.n+" ・ "+nameOf(o.d)+" ("+(LANG==="ja"?o.d.p:PEN[o.d.p])+")";bt.onclick=()=>{select(o.d.k,true);$("hero").scrollIntoView({behavior:"smooth",block:"start"})};li.appendChild(bt);ul.appendChild(li)});
+  box.appendChild(ul);
 }
 function toggleFav(k){favs.has(k)?favs.delete(k):favs.add(k);saveFavs();refresh()}
 function refresh(){drawRings();renderPick();renderHere();renderFavs();vb()}
@@ -335,15 +372,16 @@ function drawRings(){
 }
 function applyTypeFilter(){svg.querySelectorAll(".dot").forEach(c=>{const d=byKey.get(c.dataset.k);c.classList.toggle("off",!prefFilter(d))})}
 
-/* ---- 選んだ造り手のカード ---- */
+/* ---- 投票(このブラウザに保存) ---- */
+let myVote={};try{myVote=JSON.parse(localStorage.getItem("bm_vote")||"{}")}catch(e){}
+const saveVotes=()=>{try{localStorage.setItem("bm_vote",JSON.stringify(myVote))}catch(e){}};
 function voteRow(id){
   const w=document.createElement("div");w.className="vrow";
   [["v1",1],["v2",2],["v3",3]].forEach(([k,n])=>{const b=document.createElement("button");b.textContent=t(k);b.className=myVote[id]===n?"on":"";
-    b.onclick=()=>{if(!loggedIn){toast(t("needLogin"));openModal();return}
-      if(myVote[id]!==n){if(myVote[id])voteN[id+myVote[id]]=(voteN[id+myVote[id]]||1)-1;myVote[id]=n;voteN[id+n]=(voteN[id+n]||0)+1}
-      toast(t("voted"));refreshVotes()};w.appendChild(b)});
+    b.onclick=()=>{if(myVote[id]===n)delete myVote[id];else myVote[id]=n;saveVotes();toast(t("voted"));refreshVotes()};w.appendChild(b)});
   return w;
 }
+const flavTags=f=>{if(!f)return[];return f.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(o=>t("flav")[o[1]])};
 function renderPick(){
   const d=selKey&&byKey.get(selKey);
   if(!d){pick.hidden=true;pick.innerHTML="";return}
@@ -352,16 +390,25 @@ function renderPick(){
   const x=el("button","x","×");x.setAttribute("aria-label","close");x.onclick=()=>{selKey=null;refresh()};pick.appendChild(x);
   pick.appendChild(el("h2",null,nameOf(d)));
   if(d.b)pick.appendChild(el("div","co",d.c));
-  pick.appendChild(el("p","meta",(LANG==="ja"?d.p:PEN[d.p])+" ・ "+ymText(d.y)+" "+t("open")));
+  pick.appendChild(el("p","meta",subText(d)+(d.y?" "+t("open"):"")));
   const tags=el("div","tags");
-  tags.append(el("span","tag",t("tour")+": "+t("tbd")),el("span","tag",t("lang")+": "+t("tbd")));pick.appendChild(tags);
+  tags.append(el("span","tag",t("tour")+": "+t("tbd")),el("span","tag",t("lang")+": "+t("tbd")));
+  if(d.t==="s"&&d.la)tags.append(el("span","tag",t("locEst")));
+  pick.appendChild(tags);
   if(d.a)pick.appendChild(el("p","meta",d.a));
+  if(d.t==="s"&&d.br&&d.br.length){
+    pick.appendChild(el("p","meta",t("brands")));
+    const ul=el("ul","brands");
+    d.br.forEach(b=>{const li=el("li");li.appendChild(el("b",null,b[0]));flavTags(b[1]).forEach(f=>li.appendChild(el("span","ft",f)));ul.appendChild(li)});
+    pick.appendChild(ul);
+  }
   const acts=el("div","acts");
   const fb=el("button","btn "+(favs.has(d.k)?"amber":""),favs.has(d.k)?t("fon"):t("fadd"));fb.onclick=()=>toggleFav(d.k);acts.appendChild(fb);
   if(d.u&&!/facebook\.com|instagram\.com/.test(d.u)){const a=el("a","btn",t("site"));a.href=d.u;a.target="_blank";a.rel="noopener noreferrer";acts.appendChild(a)}
-  if(d.la){const a=el("a","btn",t("gmap"));a.href="https://www.google.com/maps/search/?api=1&query="+d.la+","+d.lo;a.target="_blank";a.rel="noopener noreferrer";acts.appendChild(a)}
+  const q=d.t==="s"?encodeURIComponent(d.c+" "+d.p):(d.la?d.la+","+d.lo:"");
+  if(q){const a=el("a","btn",t("gmap"));a.href="https://www.google.com/maps/search/?api=1&query="+q;a.target="_blank";a.rel="noopener noreferrer";acts.appendChild(a)}
   pick.appendChild(acts);
-  const v=el("div","vote");const vb2=el("b",null,t("voteQ")+" · "+t("voteSample"));vb2.appendChild(el("span","dummy",t("dummy")));v.appendChild(vb2);v.appendChild(voteRow("pick:"+d.k));pick.appendChild(v);
+  const v=el("div","vote");v.appendChild(el("b",null,t("voteQ")));v.appendChild(voteRow("m:"+d.k));v.appendChild(el("p","meta",t("voteNote")));pick.appendChild(v);
 }
 function select(k,center){
   selKey=k;const d=byKey.get(k);
@@ -369,50 +416,63 @@ function select(k,center){
   refresh();
 }
 
-/* ---- ページ下のブロック(いずれもサンプル表示) ---- */
+/* ---- ページ下のブロック ---- */
 function renderPops(){
   const box=$("pops");box.innerHTML="";
-  for(let i=0;i<3;i++){const id="pop"+i;
-    const c=document.createElement("div");c.className="card";
-    c.innerHTML='<div class="top2"><span class="tag"></span><span class="dummy"></span></div><h3></h3><p class="by"></p>';
-    c.querySelector(".tag").textContent=t("sType")[i];c.querySelector(".dummy").textContent=t("sample");
-    c.querySelector("h3").textContent=t("sName")[i];c.querySelector(".by").textContent=t("sBy");
-    c.appendChild(voteRow(id));
-    const n=[1,2,3].reduce((s,k)=>s+(voteN[id+k]||0),0);const p=document.createElement("p");p.className="vcount";p.textContent=n+" "+t("votes");c.appendChild(p);
-    box.appendChild(c)}
+  if(RANK){$("popL").textContent=t("popL").replace("%YM%",RANK.ym.slice(0,4)+(LANG==="ja"?"年":"-")+RANK.ym.slice(4,6)+(LANG==="ja"?"月":""));
+    RANK.top.slice(0,12).forEach(o=>{const d=byKey.get(o.k);if(!d)return;
+      const c=document.createElement("div");c.className="card";
+      c.innerHTML='<div class="rk"><span class="no"></span><h3></h3></div><p class="by"></p><div class="tags"></div>';
+      c.querySelector(".no").textContent=o.r;c.querySelector("h3").textContent=o.n;
+      c.querySelector(".by").textContent=nameOf(d)+" ("+(LANG==="ja"?d.p:PEN[d.p])+")";
+      const tg=c.querySelector(".tags");flavTags(o.f).forEach(f=>{const sp=document.createElement("span");sp.className="tag";sp.textContent=f;tg.appendChild(sp)});
+      c.appendChild(voteRow("b:"+o.n+":"+o.k));
+      const a2=document.createElement("div");a2.className="acts2";const mb=document.createElement("button");mb.className="btn";mb.textContent=t("mapSee");mb.onclick=()=>{select(d.k,true);$("hero").scrollIntoView({behavior:"smooth",block:"start"})};a2.appendChild(mb);c.appendChild(a2);
+      box.appendChild(c)})}
+  $("popBeer").textContent=t("popBeer");
 }
 function refreshVotes(){renderPops();renderPick()}
 function renderWork(){
-  $("work").innerHTML='<div class="l"><small>'+t("wKind")+'</small><strong>'+t("wTitle")+'</strong><small>'+t("wNote")+'</small></div><div class="r"><dl><dt>'+t("wSake")+'</dt><dd>'+t("wSakeV")+'</dd><dt>'+t("wScene")+'</dt><dd>'+t("wSceneV")+'</dd><dt>'+t("wSrc")+'</dt><dd>'+t("wSrcV")+'</dd><dt>'+t("wDate")+'</dt><dd>'+t("wDateV")+'</dd></dl></div>';
+  const w=$("work");w.className="";w.innerHTML="";
+  if(!WORKS.length){w.innerHTML='<p class="lead">'+t("wNone")+"</p>";return}
+  WORKS.forEach(o=>{const e=document.createElement("article");e.className="wk";
+    const L=LANG==="ja"?"":"_en";const g=(k)=>o[k+L]||o[k];
+    e.innerHTML='<h3></h3><p class="sm"></p><p class="body"></p><p class="src"></p>';
+    e.querySelector("h3").textContent=g("title");e.querySelector(".sm").textContent=g("kind")+" ・ "+t("wSake")+": "+g("drink");
+    e.querySelector(".body").textContent=g("text");
+    const sp=e.querySelector(".src");sp.append(t("wSrc")+": ");const a=document.createElement("a");a.href=o.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=o.src;sp.appendChild(a);sp.append(" ("+t("wDate")+" "+o.date+")");
+    if(o.k&&byKey.get(o.k)){const b=document.createElement("button");b.className="btn";b.style.marginTop="6px";b.textContent=t("mapSee");b.onclick=()=>{select(o.k,true);$("hero").scrollIntoView({behavior:"smooth",block:"start"})};e.appendChild(b)}
+    w.appendChild(e)});
 }
 
-/* ---- 言語・ログイン ---- */
+/* ---- 言語 ---- */
 function applyLang(){
   document.documentElement.lang=LANG;
   $("logo").textContent=t("logo");$("badge").textContent=t("badge");$("lang").textContent=LANG==="ja"?"EN":"日本語";
-  $("loginbtn").textContent=loggedIn?"● "+t("logged"):t("login");$("loginbtn").classList.toggle("on",loggedIn);$("loginbtn").classList.toggle("solid",!loggedIn);
+  $("loginbtn").textContent=t("login");
   $("h1").innerHTML=t("h1").split("|").map(x=>'<span style="display:inline-block">'+x+"</span>").join(" ");$("sub").textContent=t("sub");$("hint").textContent=t("hint");
-  $("nearl").textContent=t("near");$("nearD").textContent=t("dummy");$("cbeerl").textContent=t("beer")+(DATA.length?" "+DATA.length:"");$("csakel").textContent=t("sake");
+  const nB=DATA.filter(d=>d.t==="b"&&d.la).length,nS=DATA.filter(d=>d.t==="s"&&d.la).length;
+  $("nearl").textContent=t("near");$("cbeerl").textContent=t("beer")+(nB?" "+nB:"");$("csakel").textContent=t("sake")+(nS?" "+nS:"");
   const sel=$("pref"),cur=sel.value;sel.innerHTML="";sel.add(new Option(t("allpref"),""));PREFS.forEach(([j,e])=>sel.add(new Option(LANG==="ja"?j:e,j)));sel.value=cur;
   $("hereT").textContent=t("hereT");$("hereL").textContent=t("hereL");$("more").textContent=t("more");
-  $("popT").textContent=t("popT");$("popD").textContent=t("sample");$("popL").textContent=t("popL");
-  $("wrkT").textContent=t("wrkT");$("wrkD").textContent=t("sample");$("wrkL").textContent=t("wrkL");
-  $("mineT").textContent=t("mineT");$("mineL").textContent=t("mineL");$("similar").textContent=t("similar");
-  $("mttl").textContent=t("mttl");$("mtxt").textContent=t("mtxt");$("mgoogle").textContent=t("mg");$("mmail").textContent=t("mm");$("mclose").textContent=t("mc");$("mdummy").textContent=t("md");
+  $("popT").textContent=t("popT");
+  $("wrkT").textContent=t("wrkT");$("wrkL").textContent=t("wrkL");
+  $("mineT").textContent=t("mineT");$("mineL").textContent=t("mineL");
   $("foot").innerHTML=t("foot").map(s=>"<p>"+s+"</p>").join("")+'<p><a href="about.html">'+(LANG==="ja"?"サイトについて・データの出典":"About · Data sources")+'</a> / <a href="privacy.html">'+(LANG==="ja"?"プライバシーポリシー":"Privacy policy")+"</a></p>";
   renderPops();renderWork();refresh();
 }
-function openModal(){$("modal").hidden=false;$("mgoogle").focus()}
-function doLogin(){loggedIn=true;$("modal").hidden=true;applyLang();toast(t("loggedMsg"))}
-$("loginbtn").onclick=()=>{if(loggedIn){loggedIn=false;applyLang()}else openModal()};
-$("mgoogle").onclick=doLogin;$("mmail").onclick=doLogin;$("mclose").onclick=()=>$("modal").hidden=true;
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").hidden=true});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").hidden=true});
+$("loginbtn").onclick=()=>toast(t("loginMsg"));
 $("near").onclick=()=>toast(t("nearMsg"));
 $("lang").onclick=()=>{LANG=LANG==="ja"?"en":"ja";try{localStorage.setItem("bm_lang",LANG)}catch(e){}applyLang()};
 $("more").onclick=()=>{shown+=20;renderHere()};
+function chipToggle(which){
+  if(which==="b"){showB=!showB;if(!showB&&!showS)showS=true}else{showS=!showS;if(!showB&&!showS)showB=true}
+  $("cbeer").setAttribute("aria-pressed",showB);$("csake").setAttribute("aria-pressed",showS);
+  shown=12;applyTypeFilter();lastKey="";vb();
+}
+$("cbeer").onclick=()=>chipToggle("b");$("csake").onclick=()=>chipToggle("s");
 $("pref").onchange=()=>{shown=12;const p=$("pref").value;applyTypeFilter();
-  if(p){const l=DATA.filter(d=>d.p===p&&d.la);if(l.length){
+  if(p){const l=DATA.filter(d=>d.p===p&&d.la&&typeOK(d));if(l.length){
     const cut=a=>{const s=[...a].sort((x,y)=>x-y);const k=Math.floor(s.length*.06);return[s[k],s[s.length-1-k]]};
     const[la0,la1]=cut(l.map(d=>d.la)),[lo0,lo1]=cut(l.map(d=>d.lo));
     view={cx:(lo0+lo1)/2,cy:-mer((la0+la1)/2),w:Math.max(0.9,(lo1-lo0)*1.7,(la1-la0)*1.9)}}}
@@ -420,12 +480,13 @@ $("pref").onchange=()=>{shown=12;const p=$("pref").value;applyTypeFilter();
   lastKey="";vb()};
 
 /* ---- 読み込み ---- */
-Promise.all([fetch("japan.json").then(r=>r.json()),fetch("data.json").then(r=>r.json())]).then(([land,data])=>{
+const jget=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([jget("japan.json"),jget("data.json"),jget("sake.json").catch(()=>[]),jget("rank.json").catch(()=>null),jget("works.json").catch(()=>[])]).then(([land,beer,sake,rank,works])=>{
   const g=$("gland");
   land.forEach(ring=>{const p=document.createElementNS(NS,"path");p.setAttribute("d","M"+ring.map(([lo,la])=>lo.toFixed(3)+" "+(-mer(la)).toFixed(3)).join("L")+"Z");p.setAttribute("class","land");g.appendChild(p)});
-  DATA=data;DATA.forEach(d=>byKey.set(d.k,d));
+  beer.forEach(d=>d.t="b");DATA=beer.concat(sake);DATA.forEach(d=>byKey.set(d.k,d));RANK=rank;WORKS=works;
   const gd=$("gdots");
-  DATA.filter(d=>d.la).forEach(d=>{const c=document.createElementNS(NS,"circle");c.setAttribute("class","dot");c.setAttribute("cx",d.lo);c.setAttribute("cy",-mer(d.la));c.setAttribute("fill","url(#gb)");c.dataset.k=d.k;gd.appendChild(c)});
+  DATA.filter(d=>d.la).forEach(d=>{const c=document.createElementNS(NS,"circle");c.setAttribute("class","dot");c.setAttribute("cx",d.lo);c.setAttribute("cy",-mer(d.la));c.setAttribute("fill",d.t==="s"?"url(#gs)":"url(#gb)");c.dataset.k=d.k;gd.appendChild(c)});
   $("loading").remove();lastKey="";applyLang();
 }).catch(()=>{$("loading").textContent=t("err")});
 applyLang();

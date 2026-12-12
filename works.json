@@ -1,0 +1,44 @@
+[
+ {
+  "k": "s312",
+  "title": "夏子の酒",
+  "kind": "漫画・テレビドラマ",
+  "drink": "亀の翁(久須美酒造・新潟)",
+  "text": "酒蔵を継ごうとする女性が、幻の酒米を復活させる物語。この話は、新潟の久須美酒造が酒米「亀の尾」を復活させ、「亀の翁」を生み出した実話から着想を得たとされています。",
+  "title_en": "Natsuko no Sake",
+  "kind_en": "Manga · TV drama",
+  "drink_en": "Kame no Okina (Kusumi Shuzo, Niigata)",
+  "text_en": "A story about a young woman who sets out to revive a lost sake rice. It is said to be inspired by the real story of Kusumi Shuzo in Niigata, which revived the rice Kamenoo and created the sake Kame no Okina.",
+  "src": "SAKETIME「亀の翁」のページ",
+  "url": "https://www.saketime.jp/brands/806/",
+  "date": "2026-12-12"
+ },
+ {
+  "k": "s669",
+  "title": "マッサン",
+  "kind": "NHK連続テレビ小説(2014年)",
+  "drink": "竹鶴(竹鶴酒造・広島)",
+  "text": "ニッカウヰスキーを興した竹鶴政孝がモデルの朝ドラ。竹鶴政孝の生家である広島県竹原市の竹鶴酒造が、主人公の実家「亀山酒造」のロケ地になりました。",
+  "title_en": "Massan",
+  "kind_en": "NHK morning drama (2014)",
+  "drink_en": "Taketsuru (Taketsuru Shuzo, Hiroshima)",
+  "text_en": "A morning drama modeled on Masataka Taketsuru, founder of Nikka Whisky. His birthplace, Taketsuru Shuzo in Takehara, Hiroshima, served as the location for the hero's family brewery in the drama.",
+  "src": "旅めぐり「竹鶴酒造・小笹屋酒の資料館」",
+  "url": "https://tabi-mag.jp/hm0042/",
+  "date": "2026-12-12"
+ },
+ {
+  "k": "s480",
+  "title": "夏子の酒(ラベルの話)",
+  "kind": "漫画",
+  "drink": "るみ子の酒(森喜酒造場・三重)",
+  "text": "三重の蔵元・るみ子さんは、漫画『夏子の酒』を読んだことがきっかけで作者の尾瀬あきらさんと友達になりました。1992年、尾瀬さんが描いたるみ子さんの似顔絵をラベルにしたお酒「るみ子の酒」が生まれました。",
+  "title_en": "Natsuko no Sake (a label story)",
+  "kind_en": "Manga",
+  "drink_en": "Rumiko no Sake (Moriki Brewery, Mie)",
+  "text_en": "Rumiko, who runs a brewery in Mie, became friends with the manga artist Akira Oze after reading Natsuko no Sake. In 1992 her sake Rumiko no Sake appeared, with a portrait of her drawn by Oze on the label.",
+  "src": "国土交通省 多言語解説文データベース(森喜酒造場)",
+  "url": "https://www.mlit.go.jp/tagengo-db/common/001554610.pdf",
+  "date": "2026-12-12"
+ }
+]
