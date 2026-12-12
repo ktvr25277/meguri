@@ -47,7 +47,7 @@ export function makerRow(d, ctx) {
         h('b', {}, nameOf(d)),
         h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
     dist ? h('span', { class: 'dist' }, dist) : null,
-    h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': 'favorite', onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
+    h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': t('fav.aria', { n: nameOf(d) }), 'aria-pressed': String(state.favs.has(d.k)), onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
 }
 
 // 投票ボタン。数字は「このブラウザでの投票」(みんなの集計は、ログイン機能のあとに出ます)
@@ -75,7 +75,7 @@ function explore(ctx) {
   const list = ctx.inView();
   const root = h('div', { class: 'view' });
   if (!s.sel) {
-    root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('here.lead'))));
+    root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, ctx.wide() ? t('zoomhint') : t('here.lead'))));
     const ul = h('ul', { class: 'rows' });
     if (!list.length) ul.append(h('li', { class: 'empty' }, t('here.empty')));
     list.slice(0, ctx.shown).forEach(d => ul.append(makerRow(d, ctx)));
@@ -101,10 +101,8 @@ function detail(ctx, d) {
   root.append(h('h2', {}, nameOf(d)));
   if (d.b) root.append(h('div', { class: 'co' }, d.c));
   root.append(h('p', { class: 'meta' }, typeTag(d), ' ' + subText(d, true) + (d.y ? ' ' + t('open') : '')));
-  root.append(h('div', { class: 'tags' },
-    h('span', { class: 'tag' }, t('tour') + ': ' + t('tbd')),
-    h('span', { class: 'tag' }, t('lang') + ': ' + t('tbd')),
-    d.t === 's' && d.la != null ? h('span', { class: 'tag' }, t('loc.est')) : null));
+  if (d.t === 's' && d.la != null) root.append(h('div', { class: 'tags' }, h('span', { class: 'tag' }, t('loc.est'))));
+  root.append(h('p', { class: 'meta' }, t('check')));
   if (d.a) root.append(h('p', { class: 'meta' }, d.a));
   const q = d.t === 's' ? encodeURIComponent(d.c + ' ' + d.p) : d.la != null ? d.la + ',' + d.lo : '';
   root.append(h('div', { class: 'acts' },
@@ -112,6 +110,7 @@ function detail(ctx, d) {
     d.u && !/facebook\.com|instagram\.com/.test(d.u) ? h('a', { class: 'btn', href: d.u, target: '_blank', rel: 'noopener noreferrer' }, t('site')) : null,
     q ? h('a', { class: 'btn', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer' }, t('gmap')) : null,
     FEATURES.share ? h('button', { class: 'btn', onclick: () => ctx.actions.share(d) }, t('share')) : null));
+  root.append(h('p', { class: 'meta drive' }, '🚃 ' + t('drive')));
   if (d.t === 's' && d.br && d.br.length) {
     root.append(h('h3', {}, t('brands')));
     root.append(h('ul', { class: 'brands' }, d.br.map(b => h('li', {}, h('b', {}, b[0]), flavTags(b[1]).map(f => h('span', { class: 'ft' }, f))))));
@@ -128,7 +127,8 @@ function popular(ctx) {
     const ym = data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '');
     root.append(h('p', { class: 'lead' }, t('pop.lead', { ym })));
     const box = h('div', { class: 'cards' });
-    data.rank.top.slice(0, 20).forEach(o => {
+    root.append(h('p', { class: 'lead' }, t('pop.beer.note')));
+    data.rank.top.slice(0, ctx.popN()).forEach(o => {
       const d = data.byKey.get(o.k); if (!d) return;
       box.append(h('div', { class: 'card' },
         h('div', { class: 'rk' }, h('span', { class: 'no' }, o.r), h('h3', {}, o.n), typeTag(d)),
@@ -140,8 +140,8 @@ function popular(ctx) {
         h('div', { class: 'acts2' }, h('button', { class: 'btn', onclick: () => ctx.actions.select(d.k, true) }, t('pop.seemap')))));
     });
     root.append(box);
+    if (data.rank.top.length > ctx.popN()) root.append(h('button', { class: 'btn more', onclick: () => ctx.actions.popMore() }, t('pop.more')));
   }
-  root.append(h('p', { class: 'lead' }, t('pop.beer')));
   return root;
 }
 

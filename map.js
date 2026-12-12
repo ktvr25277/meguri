@@ -12,14 +12,14 @@ export class MapView {
     this.map = L.map(el, {
       zoomControl: false, attributionControl: true, minZoom: 4, maxZoom: 18, worldCopyJump: false,
       maxBounds: [[j.lat[0] - 8, j.lon[0] - 10], [j.lat[1] + 8, j.lon[1] + 10]], maxBoundsViscosity: 0.8,
-      tap: true, preferCanvas: true, zoomSnap: 0.25, zoomDelta: 1,
+      tap: true, preferCanvas: true,
     });
     L.tileLayer(MAP.tiles, {
       maxNativeZoom: 18, maxZoom: 18, minZoom: 4,
       attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
     }).addTo(this.map);
     this.cluster = L.markerClusterGroup({
-      showCoverageOnHover: false, spiderfyOnMaxZoom: true, maxClusterRadius: MAP.clusterPx, chunkedLoading: true, disableClusteringAtZoom: 14,
+      showCoverageOnHover: false, spiderfyOnMaxZoom: true, maxClusterRadius: MAP.clusterPx, chunkedLoading: true, animate: false, animateAddingMarkers: false, disableClusteringAtZoom: 14,
       iconCreateFunction: c => {
         const ch = c.getAllChildMarkers(), n = ch.length, nb = ch.filter(x => x._d.t === 'b').length, p = Math.round(nb / n * 100), s = n < 10 ? 38 : n < 100 ? 44 : 52;
         return L.divIcon({ html: '<i style="background:conic-gradient(' + TYPE_COLOR.b + ' 0 ' + p + '%,' + TYPE_COLOR.s + ' ' + p + '% 100%)"></i><span>' + n + '</span>', className: 'mk-cluster', iconSize: [s, s] });
@@ -60,8 +60,8 @@ export class MapView {
   setUser(u) { this.user = u; this.drawSel(); }
 
   fitJapan(animate = false) {
-    const j = MAP.japan;
-    this.map.fitBounds([[j.lat[0] + 5, j.lon[0] + 3], [j.lat[1], j.lon[1] - 2]], { animate, padding: [6, 6] });
+    const s = this.map.getSize();                     // 北海道から沖縄までが収まる拡大(整数段)にする
+    this.map.setView([35.3, 137.3], s.x >= 380 && s.y >= 470 ? 5 : 4, { animate });
   }
   fitItems(a) {
     if (!a.length) return;
@@ -74,5 +74,6 @@ export class MapView {
     return this.items.filter(d => b.contains([d.la, d.lo]));
   }
   // 画面の中心に近い順の並べ替えに使う
+  zoom() { return this.map.getZoom(); }
   center() { const c = this.map.getCenter(); return { la: c.lat, lo: c.lng }; }
 }

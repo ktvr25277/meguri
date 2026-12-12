@@ -60,7 +60,7 @@ a{color:inherit}
 .stage{position:relative;height:min(58vh,520px);min-height:340px;border-radius:20px;overflow:hidden;background:#e9eef5;border:1px solid var(--line);z-index:0}
 #map{position:absolute;inset:0;background:#e9eef5}
 .leaflet-container{font-family:var(--body)}
-.mk-cluster{position:relative;display:grid!important;place-items:center;border-radius:50%;color:#fff;font:700 13px/1 var(--body);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.mk-cluster{display:grid!important;place-items:center;border-radius:50%;color:#fff;font:700 13px/1 var(--body);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .mk-cluster i{position:absolute;inset:0;border-radius:50%}
 .mk-cluster span{position:relative;display:grid;place-items:center;width:calc(100% - 9px);height:calc(100% - 9px);border-radius:50%;background:var(--hero)}
 .mk{display:grid!important;place-items:center;border-radius:50%;color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
@@ -169,3 +169,22 @@ a{color:inherit}
 .credits a{color:var(--sub)}
 .row .tx .tt{display:inline-flex;overflow:visible}
 .row .tx span.sub2{display:block;overflow:visible}
+
+/* 品質チェックの指摘への対応 */
+.age{background:#fff4dc;color:#5a3a00;text-align:center;font-size:12.5px;line-height:1.5;padding:5px 12px;border-bottom:1px solid #f1dcae}
+.chip{min-height:44px;height:auto}
+.tbtn{min-height:44px}
+.logo{display:inline-block;padding:12px 0}
+.foot-wrap a,.credits a,.totop{display:inline-block;padding:11px 4px}
+.foot p{margin:2px 0}
+.cr{background:rgba(0,0,0,.62);padding:4px 9px;font-size:11px}
+:focus-visible{outline-color:#c96f00}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.meta.drive{font-size:13px;color:#8a4a00}
+.unloc summary{min-height:44px}
+.stage{height:min(66vh,560px)}
+@media (min-width:900px){.stage{height:640px}.herocard{min-height:380px}}
+.legend{font-size:13px}
+.lhead small{font-size:13px}
+.row .tx span{font-size:13.5px}
+.sub2 .tt{margin-right:6px}

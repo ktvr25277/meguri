@@ -11,8 +11,8 @@ const isDesk = () => matchMedia('(min-width:900px)').matches;
 const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement('span'); e.className = 'ico'; e.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; return e; };
 
 const img = (p, w) => h('img', { src: p.u + w, srcset: [480, 800, 1200, 1800].map(x => p.u + x + ' ' + x + 'w').join(','), sizes: '(min-width:1120px) 1120px, 100vw', alt: p.alt, loading: 'lazy', decoding: 'async' });
-const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'Photo: ' + p.by + ' / Unsplash');
-let data = null, map = null, shown = 12, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
+const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'イメージ写真 Photo: ' + p.by + ' / Unsplash');
+let data = null, map = null, shown = 12, popN = 10, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
 // ---- 画面から呼ぶ操作 ----
 const actions = {
@@ -28,6 +28,7 @@ const actions = {
     else { history.replaceState({}, '', location.pathname); set({ sel: null }); }
   },
   more() { shown += 20; renderPanel(true); },
+  popMore() { popN += 10; renderSections(); },
   toast(msg) {
     const e = $('toast'); e.textContent = msg; e.hidden = false;
     clearTimeout(actions._tt); actions._tt = setTimeout(() => (e.hidden = true), 2800);
@@ -48,9 +49,13 @@ const actions = {
 };
 
 const ctx = {
-  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions,
+  get state() { return state; }, get data() { return data; }, get shown() { return shown; }, actions, popN: () => popN, wide: () => !state.user && map.zoom() < 6.5,
   inView() {
-    const c = map.center();
+    if (!state.user && map.zoom() < 6.5) {            // 日本全体が見えているときは、北から南の県の順(「近い順」は意味を持たないので)
+      const o = Object.fromEntries(PREFS.map(([j], n) => [j, n]));
+      return map.inView().sort((a, b) => (o[a.p] ?? 99) - (o[b.p] ?? 99));
+    }
+    const c = state.user ? { la: state.user.lat, lo: state.user.lon } : map.center();
     return map.inView().sort((a, b) => km(c.la, c.lo, a.la, a.lo) - km(c.la, c.lo, b.la, b.lo));
   },
 };
@@ -63,6 +68,7 @@ const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 // 地図の枠をちょうど見える位置へ(ページ内を滑らかに移動)
 function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function renderTop() {
+  $('age').textContent = t('age');
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
   $('h1').textContent = t('tagline'); $('hsub').textContent = t('tagline.sub');
@@ -101,7 +107,7 @@ function renderChips() {
         if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
         shown = 12; set({ types: on_ });
       },
-    }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, String(n)) : null));
+    }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, ty.t === 's' && data ? n + ' / ' + data.items.filter(d => d.t === 's').length.toLocaleString() : String(n)) : null));
   });
   if (FEATURES.geolocate) box.append(h('button', { class: 'chip', onclick: () => actions.locate() },
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
