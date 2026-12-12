@@ -1,6 +1,6 @@
 // 地図: Leaflet + 国土地理院の淡色地図タイル。
 // 画面側(app.js)とのやりとりは、この部品の公開メソッドだけ。Googleマップなどに差し替えるときは、同じメソッドを持つ部品に置き換えます。
-import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261213a';
+import { TYPES, MAP, iconSvg, TYPE_COLOR } from './config.js?v=20261213b';
 
 const L = window.L;
 

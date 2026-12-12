@@ -1,0 +1,3103 @@
+[
+ {
+  "k": "東京|麒麟麦酒（株） スプリングバレーブルワリー東京|スプリングバレー",
+  "name": "スプリングバレー",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Session Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Juicy or Hazy Strong Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style Dark Lager（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Style Amber Lager（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Fresh Hop Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Australian-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Amber Lager（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Session Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fresh Hop Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Session Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Juicy or Hazy Strong Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Dark Lager（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Specialty Saison（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Dark Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "ワールド・ビア・カップ",
+    "year": 2024,
+    "cat": "American Wheat Beer",
+    "medal": "銅",
+    "src": "https://asiabrewersnetwork.com/news/asian-brewers-take-home-14-medals-from-the-2024-world-beer-cup"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Australian-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Amber Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Fresh Hop Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Free-Style High-Alcohol Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Fruit Wheat Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "International-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "International-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Specialty Saison（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Other Strong Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Free-Style High-Alcohol Light Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fruit Wheat Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fresh Hop Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "International-Style Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Free-Style Dark Lager（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Session Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Australian-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Emerging India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Dark Lager（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Other International-Style Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style High-Alcohol Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Dark Lager（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "India Pale Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Australian-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy Strong Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 62
+ },
+ {
+  "k": "三重|（有）二軒茶屋餅角屋本店|伊勢角屋ビール",
+  "name": "伊勢角屋ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Hoppy Lager（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Specialty Saison（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Juicy or Hazy India Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Emerging India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Juicy or Hazy Imperial India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Emerging India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Other International-Style Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Hoppy Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Imperial India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Brett Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Imperial India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Juicy or Hazy Imperial India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Yuzu Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Juicy or Hazy Strong Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style India Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Juicy or Hazy Strong Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Juicy or Hazy Strong Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy Strong Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Sake Yeast Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Australian-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 40
+ },
+ {
+  "k": "千葉|（株）イクスピアリ|ハーヴェスト・ムーン",
+  "name": "ハーヴェスト・ムーン",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic English-Style Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic English-Style Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "German-Style Schwarzbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Style Brown Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fresh Hop Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Classic English-Style Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Schwarzbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Schwarzbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Brown Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Belgian-Style Strong Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Classic English-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style Brown Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Pumpkin Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Golden or Blonde Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Dortmunder/Export or German-Style Oktoberfest（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Pumpkin Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic English-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic English-Style Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Brown Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 29
+ },
+ {
+  "k": "長野|麗人酒造（株）|諏訪浪漫ビール",
+  "name": "諏訪浪漫ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American Wheat Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Chili Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Golden or Blonde Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Chili Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic Irish-Style Dry Stout（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Chili Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Chili Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American Wheat Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Chili Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Düsseldolf-Style Altbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Köln-Style Kölsch（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Classic Irish-Style Dry Stout（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Golden or Blonde Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Düsseldolf-Style Altbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Duesseldolf-Style Altbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Classic Irish-Style Dry Stout（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Golden or Blonde Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Köln-Style Kölsch（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Herb and Spice Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Golden or Blonde Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 22
+ },
+ {
+  "k": "山梨|富士観光開発（株）|富士桜高原ビール",
+  "name": "富士桜高原ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "German-Style Pilsener（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Pilsener（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Yuzu Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "German-Style Wheat Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "German-Style Pilsener（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Yuzu Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Wheat Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Pilsener（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Doppelbock or Eisbock（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Wheat Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Light Lager（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Yuzu Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 20
+ },
+ {
+  "k": "神奈川|（株）横浜ビール|横浜ビール",
+  "name": "横浜ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Köln-Style Kölsch（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Düsseldorf-Style Altbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Bohemian-Style Pilsener（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Düsseldolf-Style Altbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "ワールド・ビア・カップ",
+    "year": 2024,
+    "cat": "German-Style Altbier",
+    "medal": "銀",
+    "src": "https://asiabrewersnetwork.com/news/asian-brewers-take-home-14-medals-from-the-2024-world-beer-cup"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Fruited American-Style Sour Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Düsseldolf-Style Altbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Session Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Wood- and Barrel-Aged Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Session Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Session India Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Duesseldolf-Style Altbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Saison（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Belgian-Style Specialty Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Düsseldolf-Style Altbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Strong Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy Strong Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Köln-Style Kölsch（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 19
+ },
+ {
+  "k": "神奈川|（株）小田原鈴廣|箱根ビール",
+  "name": "箱根ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Export Stout（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "English-Style Brown Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Münchner-Style Helles（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "English-Style Brown Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Brown Porter（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "English-Style Brown Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Export Stout（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Muenchner-Style Helles（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "English-Style Brown Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Münchner-Style Helles（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "English-Style Brown Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Brown Porter（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 15
+ },
+ {
+  "k": "山梨|Far Yeast Brewing（株） 源流醸造所|Far Yeast",
+  "name": "Far Yeast",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Belgian-Style Strong Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Wood- and Barrel-Aged Strong Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Wood- and Barrel-Aged Sour Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Smoke Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Köln-Style Kölsch（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Specialty Saison（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Juicy or Hazy India Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fruit Beer（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Wood- and Barrel-Aged Strong Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fruited Wood- and Barrel-Aged Sour Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 14
+ },
+ {
+  "k": "東京|石川酒造（株）|多摩の恵",
+  "name": "多摩の恵",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Münchner-Style Dunkel（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Classic English-Style Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Münchner-Style Dunkel（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "International-Style Dark Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Classic English-Style Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Classic English-Style Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "International-Style Dark Lager（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Märzen or Franconian-Style Rotbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 13
+ },
+ {
+  "k": "大阪|（同）シクロ ディレイラブリューワークス|ディレイラブリューワークス",
+  "name": "ディレイラブリューワークス",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Herb and Spice Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Japanese Green Tea Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "German-Style Sour Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "German-Style Sour Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Free-Style Light Lager（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Specialty Saison（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Sour Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Extra Special Bitter（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Juicy or Hazy Imperial India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Specialty Saison（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Specialty Saison（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 12
+ },
+ {
+  "k": "北海道|（株）札幌開拓使麦酒醸造所|開拓使ビール",
+  "name": "開拓使ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "International-Style Light Lager（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Düsseldorf-Style Altbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Düsseldolf-Style Altbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Düsseldolf-Style Altbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "International-Style Light Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "German-Style Wheat Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Duesseldolf-Style Altbier（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "German-Style Wheat Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "German-Style Wheat Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 12
+ },
+ {
+  "k": "岩手|世嬉の一酒造（株）|いわて蔵ビール",
+  "name": "いわて蔵ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Export Stout（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Field Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Sake Yeast Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Field Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "English-Style India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Muenchner-Style Helles（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style Strong Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Field Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Wild Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Dark Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 11
+ },
+ {
+  "k": "群馬|（同）オクトワン|OCTONE Brewing",
+  "name": "OCTONE Brewing",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic Saison（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Hoppy Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Classic Saison（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Specialty Saison（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Robust Porter（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Classic Saison（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Yuzu Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Yuzu Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Yuzu Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Saison（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 10
+ },
+ {
+  "k": "千葉|エルオーエル（株）|むぎのくら谷津醸造所 / ならしのクラフトビール",
+  "name": "むぎのくら谷津醸造所 / ならしのクラフトビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Belgo-Style Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Belgian- and French-Style Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Amber/Red Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Old Ale or Strong Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Chili Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Old Ale or Strong Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Old Ale or Strong Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 9
+ },
+ {
+  "k": "香川|（同）ナカタ|小豆島まめまめビール",
+  "name": "小豆島まめまめビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style High-Alcohol Dark Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Fruit Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Belgian-Style Fruit Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Sake Yeast Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Free-Style Light Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Chili Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Sake Yeast Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Imperial India Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style Amber/Red Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 9
+ },
+ {
+  "k": "新潟|（株）天朝閣|スワンレイクビール",
+  "name": "スワンレイクビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Robust Porter（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Robust Porter（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Golden or Blonde Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Amber/Red Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Amber/Red Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Lager（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Robust Porter（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Robust Porter（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "American-Style Amber/Red Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 9
+ },
+ {
+  "k": "青森|(株) A-WORLD OIRASE Brewery|奥入瀬地ビール",
+  "name": "奥入瀬地ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Münchner-Style Dunkel（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Other Beer-Flavored Alcohol Beverage（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Bohemian-Style Pilsener（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "International-Style Dark Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "International-Style Dark Lager（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Bohemian-Style Pilsener（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Bohemian-Style Pilsener（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Vienna-Style Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "International-Style Dark Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 9
+ },
+ {
+  "k": "新潟|荒井アンドアソシエイツ（株）|妙高高原ビール",
+  "name": "妙高高原ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Field Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Kellerbier or Zwickelbier（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "English-Style India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Kellerbier or Zwickelbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Bohemian-Style Pilsener（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Kellerbier or Zwickelbier（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Kellerbier or Zwickelbier（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "茨城|株式会社木内酒造 1823|常陸野ネストビール",
+  "name": "常陸野ネストビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Other International-Style Lager（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Hoppy Lager（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Fruit Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Belgian-Style Witbier（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Belgian-Style Witbier（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Honey Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Non-Alcohol Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy Strong Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "奈良|（株）近鉄リテーリング|大和醸造",
+  "name": "大和醸造",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic Saison（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic Irish-Style Dry Stout（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Coffee Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Classic Saison（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Irish-Style Dry Stout（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Saison（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Irish-Style Dry Stout（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Saison（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "徳島|（株）スペック RISE&WIN Brewing Co.|KAMIKATZビール",
+  "name": "KAMIKATZビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Emerging India Pale Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fruited American-Style Sour Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Ordinary Bitter or Special Bitter（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Belgo-Style Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Oatmeal Stout（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style Strong Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Robust Porter（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Imperial India Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "東京|スコッチモルト販売（株）|TOKYO ALEWORKS",
+  "name": "TOKYO ALEWORKS",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Pumpkin Beer（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Style India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Barley Wine-Style Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Juicy or Hazy Imperial India Pale Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Imperial India Pale Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "American-Style India Pale Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Chocolate Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Scotch Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "神奈川|（有）たのし屋本舗|横須賀ビール",
+  "name": "横須賀ビール",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Field Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Belgo-Style Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "American-Belgo-Style Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Session India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Coffee Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style High-Alcohol Dark Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "島根|島根ビール（株）|ビアへるん",
+  "name": "ビアへるん",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "International-Style Light Lager（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "South German-Style Hefeweizen（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Juicy or Hazy India Pale Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Extra Special Bitter（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Fruit Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Sweet Stout or Cream Stout（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 8
+ },
+ {
+  "k": "愛媛|（株）ありがとうサービス|今治街中麦酒",
+  "name": "今治街中麦酒",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American-Style Black Ale or American-Style Stout（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Coffee Beer（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fruited American-Style Sour Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Fruit Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fruit Wheat Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Fruit Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 7
+ },
+ {
+  "k": "栃木|（株）三本松茶屋|Nikko Brewing",
+  "name": "Nikko Brewing",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "German-Style Schwarzbier（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Belgian-Style Pale Ale or Blonde Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Belgian-Style Pale Ale or Blonde Ale（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Belgian-Style Strong Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Belgian-Style Pale Ale or Blonde Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 7
+ },
+ {
+  "k": "東京|株式会社スモークビアファクトリー|NAMACHAん Brewing第四工場",
+  "name": "NAMACHAん Brewing第四工場",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fruited American-Style Sour Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style High-Alcohol Dark Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Chili Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Smoke Beer（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Smoke Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Hoppy Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 7
+ },
+ {
+  "k": "岩手|上閉伊酒造（株）|遠野麦酒「ZUMONA」",
+  "name": "遠野麦酒「ZUMONA」",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Classic Saison（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Fresh Hop Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Bohemian-Style Pilsener（ボトル/缶）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Classic Saison（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "International-Style Light Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Juicy or Hazy India Pale Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2021,
+    "cat": "Free-Style Light Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2021_award.pdf"
+   }
+  ],
+  "n": 7
+ },
+ {
+  "k": "高知|株式会社CHOKA’S|SOUTH HORIZON BREWING",
+  "name": "SOUTH HORIZON BREWING",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style High-Alcohol Dark Ale（樽）",
+    "medal": "金",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Free-Style High-Alcohol Light Ale（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style High-Alcohol Light Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Free-Style High-Alcohol Dark Ale（樽）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Fresh Hop Beer（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American-Style Amber Lager（樽）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "ワールド・ビア・カップ",
+    "year": 2024,
+    "cat": "American-Style Amber Lager",
+    "medal": "銅",
+    "src": "https://asiabrewersnetwork.com/news/asian-brewers-take-home-14-medals-from-the-2024-world-beer-cup"
+   }
+  ],
+  "n": 7
+ },
+ {
+  "k": "新潟|八海醸造（株）猿倉山ビール醸造所|RYDEEN BEER",
+  "name": "RYDEEN BEER",
+  "awards": [
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "Düsseldorf-Style Altbier（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2025,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2025_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "German-Style Pilsener（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "Irish-Style Red Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2024,
+    "cat": "American Wheat Beer（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2024_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2023,
+    "cat": "Irish-Style Red Ale（ボトル/缶）",
+    "medal": "銅",
+    "src": "https://cgi.beertaster.org/medal/ibc2023_award.pdf"
+   },
+   {
+    "event": "インターナショナル・ビアカップ",
+    "year": 2022,
+    "cat": "Free-Style Light Ale（ボトル/缶）",
+    "medal": "銀",
+    "src": "https://cgi.beertaster.org/medal/ibc2022_award.pdf"
+   }
+  ],
+  "n": 7
+ }
+]

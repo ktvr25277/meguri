@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213a';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213a';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213a';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213a';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213a';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213a';
+import { state, toggleFav, setVote } from './store.js?v=20261213b';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213b';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213b';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213b';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213b';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213b';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -376,4 +376,34 @@ export function renderNews(ctx) {
   el.hidden = false;
   el.replaceChildren(h('b', { class: 'newb' }, 'NEW'), h('ul', {}, list.map(e => h('li', {}, h('span', { class: 'nd' }, e.date.slice(5).replace('-', '/')), ' ' + (state.lang === 'en' && e.title_en ? e.title_en : e.title)))), h('a', { href: 'updates.html' }, t('news.all') + ' ›'));
 }
-export const VIEWS = { explore, taste, recent, popular, tips, favs };
+// ---- 画面: ビールの人気(みんなの投票+はじめの目安) ----
+function beerRank(ctx) {
+  const { data } = ctx, root = h('div', { class: 'view' });
+  const rows = [];
+  for (const [id, c] of Object.entries(state.totals || {})) {
+    if (!id.startsWith('m:')) continue;
+    const d = data.byKey.get(id.slice(2)); if (!d || d.t !== 'b') continue;
+    const like = c[1] || 0, all = (c[1] || 0) + (c[2] || 0) + (c[3] || 0);
+    if (like > 0) rows.push({ d, like, all });
+  }
+  rows.sort((a, b) => b.like - a.like || (b.like / b.all) - (a.like / a.all));
+  if (rows.length) {
+    root.append(h('p', { class: 'votehd' }, t('brank.votes')));
+    const box = h('div', { class: 'tiles2' });
+    rows.slice(0, 8).forEach((o, i) => box.append(h('button', { class: 'tile2 rec', onclick: () => ctx.actions.select(o.d.k, true) },
+      h('span', { class: 't2-body' }, h('span', { class: 'rec-ym' }, (i + 1) + t('brank.rank')), h('span', { class: 't2-name' }, phr(nameOf(o.d))),
+        h('span', { class: 't2-kura' }, typeTag(o.d), ' ' + prefName(o.d.p)), h('span', { class: 't2-one' }, t('brank.like', { n: o.like, a: o.all }))))));
+    root.append(box);
+  } else root.append(h('p', { class: 'lead' }, t('brank.empty')));
+  const seed = (data.seed || []).filter(o => data.byKey.get(o.k)).slice(0, 8);
+  if (seed.length) {
+    root.append(h('p', { class: 'votehd' }, t('brank.seed')));
+    const box = h('div', { class: 'tiles2' });
+    seed.forEach(o => { const d = data.byKey.get(o.k); box.append(h('button', { class: 'tile2 rec', onclick: () => ctx.actions.select(d.k, true) },
+      h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(nameOf(d))), h('span', { class: 't2-kura' }, typeTag(d), ' ' + prefName(d.p)),
+        h('span', { class: 'rec-ym' }, t('brank.aw', { n: o.n })), h('span', { class: 't2-one' }, t('brank.src', { e: [...new Set(o.awards.map(a => a.event))].slice(0, 2).join('・') }))))); });
+    root.append(box, h('p', { class: 'lead' }, t('brank.seed.note')));
+  }
+  return root;
+}
+export const VIEWS = { explore, taste, recent, popular, beerrank: beerRank, tips, favs };
