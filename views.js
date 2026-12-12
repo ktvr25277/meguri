@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213b';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213b';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213b';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213b';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213b';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213b';
+import { state, toggleFav, setVote } from './store.js?v=20261213c';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213c';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213c';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213c';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213c';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213c';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -64,6 +64,7 @@ export function makerRow(d, ctx, n) {
         h('b', {}, nameOf(d), fresh ? h('span', { class: 'newb s' }, 'NEW') : null),
         h('span', { class: 'sub2' }, typeTag(d), ' ' + subText(d, true) + (brandLine ? ' ・ ' + brandLine : '')))),
     tipChip(ctx, d),
+    d.aw ? h('span', { class: 'awchip', title: t('aw.title', { n: d.aw.n }) }, '🏅' + d.aw.n) : null,
     dist ? h('span', { class: 'dist' }, dist) : null,
     h('button', { class: 'st' + (state.favs.has(d.k) ? ' on' : ''), 'aria-label': t('fav.aria', { n: nameOf(d) }), 'aria-pressed': String(state.favs.has(d.k)), onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? '★' : '☆'));
 }
@@ -154,6 +155,13 @@ function explore(ctx) {
 }
 
 // ---- 画面: 造り手の詳細 ----
+function awardBox(o) {
+  const by = {}; o.awards.forEach(a => { const k = a.event + ' ' + a.year; (by[k] = by[k] || []).push(a); });
+  const srcs = [...new Set(o.awards.map(a => a.src))].slice(0, 3);
+  return h('div', { class: 'awbox' }, h('b', {}, '🏅 ' + t('aw.title', { n: o.n })),
+    h('ul', {}, Object.entries(by).sort((x, y) => y[0].slice(-4) - x[0].slice(-4)).slice(0, 6).map(([k, v]) => h('li', {}, k + ' : ' + v.length + (state.lang === 'ja' ? '件' : '')))),
+    h('p', { class: 'meta' }, t('aw.src'), ' ', srcs.map((u, i) => h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, '[' + (i + 1) + ']')).reduce((a, x) => a.concat(a.length ? [' ', x] : [x]), [])));
+}
 function detail(ctx, d) {
   const root = h('div', { class: 'detail' });
   if (!d) return root;
@@ -162,6 +170,7 @@ function detail(ctx, d) {
   if (d.b) root.append(h('div', { class: 'co' }, d.c));
   root.append(h('p', { class: 'meta' }, typeTag(d), ' ' + subText(d, true) + (d.y ? ' ' + t('open') : '')));
   if (tipsOf(ctx, d).length) root.append(h('p', { class: 'meta' }, tipChip(ctx, d)));
+  if (d.aw) root.append(awardBox(d.aw));
   if (d.t === 's' && d.la != null) root.append(h('div', { class: 'tags' }, h('span', { class: 'tag' }, t('loc.est'))));
   root.append(h('p', { class: 'meta' }, t('check')));
   if (d.a) root.append(h('p', { class: 'meta' }, d.a));

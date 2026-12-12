@@ -394,3 +394,6 @@ body{line-break:strict;word-break:auto-phrase}
 .newb.s{margin-left:6px;vertical-align:middle;font-size:10px;padding:0 6px}
 .tile2.rec{text-align:left;cursor:pointer}.rec-ym{font-size:12.5px;font-weight:700;color:#8a4a00;display:block;margin:4px 0}
 .rec .t2-body{display:flex;flex-direction:column;gap:2px;padding:14px}
+.typebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0}.tb-l{font-size:13px;font-weight:700;color:var(--sub)}
+.awchip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fff7e8;border:1px solid #f1dcae;font-size:12px;font-weight:700;color:#8a4a00;white-space:nowrap}
+.awbox{margin:10px 0;padding:12px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f1dcae}.awbox ul{margin:6px 0;padding-left:18px;font-size:13.5px}

@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213b';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213b';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213b';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213b';
-import { MapView } from './map.js?v=20261213b';
-import { initAuth, openAccount } from './auth.js?v=20261213b';
-import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213b';
-import { initTaste } from './taste.js?v=20261213b';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213c';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213c';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213c';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213c';
+import { MapView } from './map.js?v=20261213c';
+import { initAuth, openAccount } from './auth.js?v=20261213c';
+import { VIEWS, h, footer, openTip, phr, renderNews } from './views.js?v=20261213c';
+import { initTaste } from './taste.js?v=20261213c';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -76,6 +76,7 @@ const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function renderTop() {
   $('age').textContent = t('age');
+  document.title = t('doc.title');
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
@@ -118,6 +119,20 @@ function renderLegend() {
     h('span', { class: 'lg' }, h('i', { class: 'sample' }, h('i', { class: 'mk mk-s' }), h('b', { class: 'nb' }, '1')), t('legend.n')));
   box.querySelector('.sample .mk').innerHTML = iconSvg('s', 15);
 }
+function renderTypeBar() {
+  const box = $('typebar'); if (!box) return; box.replaceChildren(h('span', { class: 'tb-l' }, t('typebar.l')));
+  TYPES.forEach(ty => box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
+    const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
+    if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
+    shown = 12; set({ types: on_ });
+  } }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja))));
+}
+// ビール専用の区画はビールが、日本酒専用の区画は日本酒が選ばれているときだけ出す
+function applyTypeVisibility() {
+  const b = !!state.types.beer, s = !!state.types.sake;
+  [['recent', b], ['beerrank', b], ['taste', s], ['popular', s]].forEach(([id, on]) => { const el = $('sec-' + id); if (el) el.hidden = !on; });
+  const tb = $('typebar'); if (tb) tb.hidden = !data;
+}
 function renderChips() {
   const box = $('chips'); box.innerHTML = '';
   TYPES.forEach(ty => {
@@ -146,7 +161,7 @@ function renderPanel(keep) {
 function renderSections() {
   if (!data) return;
   ['recent', 'taste', 'popular', 'beerrank', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
-  renderNews(ctx);
+  renderNews(ctx); renderTypeBar(); applyTypeVisibility();
 }
 const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => renderPanel(keep), 100); };   // 地図の丸の組み直しが済んでから描く
 
@@ -154,6 +169,7 @@ const schedulePanel = keep => { clearTimeout(panelQ); panelQ = setTimeout(() => 
 on(keys => {
   if (!data) return;
   const has = k => keys.includes(k);
+  if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); }
   if (has('types') || has('pref')) {
     updateMap();
     if (has('pref')) {
