@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meguri.bloomsfun.com/sitemap.xml
