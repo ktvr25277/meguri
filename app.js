@@ -1,16 +1,14 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, SHEET, MAP, FEATURES } from './config.js';
+import { TYPES, TABS, FEATURES } from './config.js';
 import { state, on, set, toggleFav, setLang } from './store.js';
 import { t, PREFS, prefName, LANGS } from './i18n.js';
 import { loadAll, typeOf, nameOf } from './data.js';
 import { MapView } from './map.js';
-import { VIEWS, h } from './views.js';
+import { VIEWS, h, footer } from './views.js';
 
 const $ = id => document.getElementById(id);
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const isDesk = () => matchMedia('(min-width:900px)').matches;
 const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement('span'); e.className = 'ico'; e.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; return e; };
-const CHIPS_H = 56;                      // 地図の上に浮かぶ絞り込みの高さ
 
 let data = null, map = null, shown = 12, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
@@ -18,8 +16,9 @@ let data = null, map = null, shown = 12, pushed = false;   // pushed: 選ぶと�
 const actions = {
   select(k, center) {
     const d = data.byKey.get(k); if (!d) return;
-    if (history.state && history.state.k) history.replaceState({ k }, '', '?k=' + k); else { history.pushState({ k }, '', '?k=' + k); pushed = true; }
-    set({ sel: k, tab: 'explore', sheet: isDesk() ? state.sheet : 'half' });
+    if (history.state && history.state.k) history.replaceState({ k }, '', '?k=' + encodeURIComponent(k)); else { history.pushState({ k }, '', '?k=' + encodeURIComponent(k)); pushed = true; }
+    set({ sel: k });
+    goMap();
     if (center !== false && d.la != null) requestAnimationFrame(() => map.flyTo(d.lo, d.la, Math.min(map.view.w, 1.0)));
   },
   deselect() {
@@ -32,7 +31,7 @@ const actions = {
     clearTimeout(actions._tt); actions._tt = setTimeout(() => (e.hidden = true), 2800);
   },
   async share(d) {
-    const url = location.origin + location.pathname + '?k=' + d.k;
+    const url = location.origin + location.pathname + '?k=' + encodeURIComponent(d.k);
     try {
       if (navigator.share) { await navigator.share({ title: nameOf(d), url }); return; }
       await navigator.clipboard.writeText(url); actions.toast(t('share.copied'));
@@ -41,7 +40,7 @@ const actions = {
   locate() {
     if (!navigator.geolocation) { actions.toast(t('locate.fail')); return; }
     navigator.geolocation.getCurrentPosition(
-      p => { const u = { lat: p.coords.latitude, lon: p.coords.longitude }; set({ user: u, pref: '' }); map.flyTo(u.lon, u.lat, 1.4); if (!isDesk() && state.sheet === 'full') set({ sheet: 'half' }); },
+      p => { const u = { lat: p.coords.latitude, lon: p.coords.longitude }; set({ user: u, pref: '' }); goMap(); map.flyTo(u.lon, u.lat, 1.4); },
       () => actions.toast(t('locate.fail')), { timeout: 10000, maximumAge: 60000 });
   },
 };
@@ -59,15 +58,27 @@ const visible = () => data.items.filter(d => state.types[typeOf(d).id] && (!stat
 const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 
 // ---- 見た目の組み立て ----
+// 地図の枠をちょうど見える位置へ(ページ内を滑らかに移動)
+function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function renderTop() {
-  $('logo').textContent = t('app.title');
-  $('badge').textContent = t('beta');
+  $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
+  $('h1').textContent = t('tagline'); $('hsub').textContent = t('tagline.sub');
+  $('cta-go').textContent = t('hero.go'); $('cta-near').textContent = t('hero.near');
   const sel = $('pref'); sel.innerHTML = '';
-  sel.add(new Option(t('pref.all'), ''));
+  sel.add(new Option(t('hero.pref'), '__'));
   PREFS.forEach(([j]) => sel.add(new Option(prefName(j), j)));
-  sel.value = state.pref;
+  sel.value = state.pref || '__';
+  ['explore', 'popular', 'tips', 'favs'].forEach(id => ($('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id)));
   document.documentElement.lang = state.lang;
+  if (data) {
+    const c = ty => data.items.filter(d => d.t === ty).length;
+    $('stats').textContent = t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length });
+  }
+  const nav = $('banners'); nav.innerHTML = '';
+  TABS.forEach(tb => nav.append(h('a', { class: 'bn' + (tb.id === 'explore' ? ' main' : ''), href: '#sec-' + tb.id },
+    icon(tb.icon, 24), h('span', { class: 'tx' }, h('b', {}, t('bn.' + tb.id)), h('span', { class: 'd' }, t('bn.' + tb.id + '.d'))))));
+  $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
 function renderChips() {
   const box = $('chips'); box.innerHTML = '';
@@ -85,67 +96,18 @@ function renderChips() {
   if (FEATURES.geolocate) box.append(h('button', { class: 'chip', onclick: () => actions.locate() },
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
 }
-function renderTabs() {
-  const nav = $('tabs'); nav.innerHTML = '';
-  TABS.forEach(tb => {
-    const b = h('button', { class: 'tab', 'aria-current': state.tab === tb.id ? 'page' : 'false', onclick: () => { shown = 12; set({ tab: tb.id, sel: tb.id === 'explore' ? state.sel : null }); } },
-      icon(tb.icon), h('span', {}, t('tab.' + tb.id)));
-    nav.append(b);
-  });
-}
 let panelQ = 0;
 function renderPanel(keep) {
   if (!data) return;
-  const tb = TABS.find(x => x.id === state.tab) || TABS[0];
-  const body = $('pbody'), st = body.scrollTop;
-  body.replaceChildren(VIEWS[tb.view](ctx));
-  body.scrollTop = keep ? st : 0;
+  const body = $('pbody');
+  body.replaceChildren(VIEWS.explore(ctx));
+  if (!keep) $('panel').scrollTop = 0;
 }
-const schedulePanel = keep => { cancelAnimationFrame(panelQ); panelQ = requestAnimationFrame(() => renderPanel(keep)); };
-
-// ---- 下のシートと、地図の使える範囲 ----
-function sheetHeight() {
-  const H = $('stage').clientHeight;
-  return state.sheet === 'full' ? H - 6 : state.sheet === 'half' ? Math.round(H * SHEET.halfRatio) : SHEET.peek;
+function renderSections() {
+  if (!data) return;
+  ['popular', 'tips', 'favs'].forEach(id => $('v-' + id).replaceChildren(VIEWS[id](ctx)));
 }
-function applyLayout() {
-  const panel = $('panel'), desk = isDesk(), full = !desk && state.tab !== 'explore';
-  panel.classList.toggle('full', full);
-  panel.style.height = desk || full ? '' : sheetHeight() + 'px';
-  const H = $('stage').clientHeight;
-  map.setInsets({ t: CHIPS_H, r: 0, l: 0, b: desk || full ? 0 : Math.min(sheetHeight(), H * 0.6) });
-}
-function bindSheet() {
-  const handle = $('handle'), panel = $('panel');
-  let drag = null;
-  handle.addEventListener('pointerdown', e => {
-    handle.setPointerCapture(e.pointerId);
-    drag = { y: e.clientY, h: panel.offsetHeight, t: performance.now(), moved: false, last: e.clientY, lt: performance.now(), v: 0 };
-    panel.classList.add('dragging');
-  });
-  handle.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dy = drag.y - e.clientY; if (Math.abs(dy) > 4) drag.moved = true;
-    const now = performance.now(); drag.v = (drag.last - e.clientY) / Math.max(1, now - drag.lt); drag.last = e.clientY; drag.lt = now;
-    const H = $('stage').clientHeight, nh = clamp(drag.h + dy, SHEET.peek, H - 6);
-    panel.style.height = nh + 'px';
-    map.setInsets({ t: CHIPS_H, r: 0, l: 0, b: Math.min(nh, H * 0.6) });
-  });
-  const end = () => {
-    if (!drag) return;
-    panel.classList.remove('dragging');
-    const H = $('stage').clientHeight, snaps = { peek: SHEET.peek, half: Math.round(H * SHEET.halfRatio), full: H - 6 };
-    let next;
-    if (!drag.moved) next = state.sheet === 'peek' ? 'half' : state.sheet === 'half' ? 'full' : 'peek';
-    else {
-      const cur = panel.offsetHeight + drag.v * 160;      // 指の勢いも少し加味する
-      next = Object.entries(snaps).sort((a, b) => Math.abs(a[1] - cur) - Math.abs(b[1] - cur))[0][0];
-    }
-    drag = null;
-    if (next === state.sheet) applyLayout(); else set({ sheet: next });
-  };
-  handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
-}
+const schedulePanel = keep => { cancelAnimationFrame(panelQ); panelQ = requestAnimationFrame(() => { renderPanel(keep); }); };
 
 // ---- 状態が変わったとき ----
 on(keys => {
@@ -162,30 +124,29 @@ on(keys => {
   if (has('favs')) map.setFavs(state.favs);
   if (has('sel')) map.setSelected(state.sel);
   if (has('user')) map.setUser(state.user);
-  if (has('lang')) { renderTop(); renderChips(); renderTabs(); }
-  if (has('tab')) renderTabs();
-  applyLayout();
+  if (has('lang')) { renderTop(); renderChips(); renderSections(); }
+  if (has('favs') || has('votes') || has('lang')) renderSections();
   schedulePanel(has('favs') || has('votes'));
 });
 
 window.addEventListener('popstate', () => {
   const k = history.state && history.state.k;
-  if (k && data.byKey.has(k)) set({ sel: k, tab: 'explore' });
+  if (k && data.byKey.has(k)) set({ sel: k });
   else { pushed = false; if (state.sel) set({ sel: null }); }
 });
-matchMedia('(min-width:900px)').addEventListener('change', () => { applyLayout(); renderPanel(); });
 
 // ---- 起動 ----
 async function start() {
-  renderTop(); renderTabs();
+  renderTop();
   map = new MapView($('map'), {
     onTap(d) { if (d) actions.select(d.k, false); else if (state.sel) actions.deselect(); },
     onCluster(items) { map.fitItems(items); },
-    onMove() { if (state.tab === 'explore' && !state.sel) { shown = 12; schedulePanel(false); } },
+    onMove() { if (!state.sel) { shown = 12; schedulePanel(false); } },
   });
-  bindSheet();
-  $('pref').onchange = e => { shown = 12; set({ pref: e.target.value, sel: null, tab: 'explore' }); };
+  $('pref').onchange = e => { if (e.target.value === '__') return; shown = 12; set({ pref: e.target.value, sel: null }); goMap(); };
   $('langbtn').onclick = () => setLang(LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length]);
+  $('cta-near').onclick = () => actions.locate();
+  $('cta-go').onclick = e => { e.preventDefault(); goMap(); };
   $('zin').onclick = () => map.zoomCenter(0.55);
   $('zout').onclick = () => map.zoomCenter(1.8);
   $('zin').setAttribute('aria-label', t('zoom.in')); $('zout').setAttribute('aria-label', t('zoom.out'));
@@ -193,16 +154,17 @@ async function start() {
     data = await loadAll();
   } catch (e) { $('loading').textContent = t('err'); return; }
   $('loading').remove();
+  renderTop(); renderSections();
   map.setLand(data.land);
   updateMap(); map.setFavs(state.favs);
-  renderChips(); applyLayout();
+  renderChips();
   map.fitJapan(false);
   const k = new URLSearchParams(location.search).get('k');
   if (k && data.byKey.has(k)) {
-    history.replaceState({ k }, '', '?k=' + k);
-    state.sel = k; state.sheet = isDesk() ? state.sheet : 'half';
-    map.setSelected(k); applyLayout();
+    history.replaceState({ k }, '', '?k=' + encodeURIComponent(k));
+    state.sel = k; map.setSelected(k);
     const d = data.byKey.get(k); if (d.la != null) map.flyTo(d.lo, d.la, 1.0, false);
+    setTimeout(goMap, 300);
   }
   renderPanel();
 }

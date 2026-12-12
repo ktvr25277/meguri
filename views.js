@@ -63,7 +63,6 @@ function explore(ctx) {
   const list = ctx.inView();
   const root = h('div', { class: 'view' });
   if (!s.sel) {
-    root.append(h('div', { class: 'hero' }, h('h1', {}, t('tagline')), h('p', {}, t('tagline.sub'))));
     root.append(h('div', { class: 'lhead' }, h('b', {}, t('here.title')), h('span', { class: 'cnt' }, t('here.count', { n: list.length })), h('small', {}, t('here.lead'))));
     const ul = h('ul', { class: 'rows' });
     if (!list.length) ul.append(h('li', { class: 'empty' }, t('here.empty')));
@@ -78,7 +77,6 @@ function explore(ctx) {
       else det.append(h('ul', {}, un.map(d => h('li', {}, h('button', { onclick: () => ctx.actions.select(d.k, false) }, nameOf(d))))));
       root.append(det);
     }
-    root.append(footer());
   } else root.append(detail(ctx, data.byKey.get(s.sel)));
   return root;
 }
@@ -129,7 +127,7 @@ function popular(ctx) {
     });
     root.append(box);
   }
-  root.append(h('p', { class: 'lead' }, t('pop.beer')), footer());
+  root.append(h('p', { class: 'lead' }, t('pop.beer')));
   return root;
 }
 
@@ -144,7 +142,6 @@ function tips(ctx) {
     h('p', {}, pick({ ja: o.text, en: o.text_en })),
     h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
     o.k && data.byKey.get(o.k) ? h('button', { class: 'btn', onclick: () => ctx.actions.select(o.k, true) }, t('pop.seemap')) : null)));
-  root.append(footer());
   return root;
 }
 
@@ -155,7 +152,7 @@ function favs(ctx) {
   root.append(h('h2', { class: 'vt' }, t('favs.title')), h('p', { class: 'lead' }, t('favs.lead')));
   const ul = h('ul', { class: 'rows' });
   if (!arr.length) ul.append(h('li', { class: 'empty' }, t('favs.none'))); else arr.forEach(d => ul.append(makerRow(d, ctx)));
-  root.append(ul, similar(ctx, arr), footer());
+  root.append(ul, similar(ctx, arr));
   return root;
 }
 function similar(ctx, arr) {
