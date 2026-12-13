@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213l';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213l';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213l';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213l';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213l';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213l';
+import { state, toggleFav, setVote } from './store.js?v=20261213m';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213m';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213m';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213m';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213m';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213m';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----

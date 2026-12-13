@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213l';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213l';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, HTML_LANG } from './i18n.js?v=20261213l';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213l';
-import { MapView } from './map.js?v=20261213l';
-import { initAuth, openAccount } from './auth.js?v=20261213l';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213l';
-import { initTaste } from './taste.js?v=20261213l';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213m';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213m';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213m';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213m';
+import { MapView } from './map.js?v=20261213m';
+import { initAuth, openAccount } from './auth.js?v=20261213m';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213m';
+import { initTaste } from './taste.js?v=20261213m';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -87,7 +87,8 @@ function renderTop() {
   $('age').textContent = t('age');
   document.title = t('doc.title'); renderSummary();
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
-  { const ls = $('langbtn'); if (!ls.options.length) LANGS.forEach(l => ls.add(new Option(LANG_NAMES[l], l))); ls.value = state.lang; }
+  { const ls = $('langbtn'); if (!ls.children.length) LANGS.forEach(l => ls.append(h('button', { type: 'button', 'data-l': l, lang: HTML_LANG[l], title: LANG_NAMES[l], onclick: () => setLang(l) }, h('span', { class: 'f' }, LANG_NAMES[l]), h('span', { class: 's' }, LANG_SHORT[l]))));
+    [...ls.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === state.lang))); }
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
   $('cta-go').textContent = t('hero.go'); $('cta-near').textContent = t('hero.near');
   $('cta-pref').textContent = t('hero.pref');
@@ -259,7 +260,6 @@ async function start() {
     onMove() { if (!state.sel) { shown = 12; clearTimeout(mv); mv = setTimeout(() => schedulePanel(false), 120); } },
   });
   $('cta-pref').onclick = () => { const s = document.getElementById('placesel'); goMap(); setTimeout(() => { if (s) { s.focus(); try { s.showPicker(); } catch (e) { /* 一部のブラウザでは開かない */ } } }, 500); };
-  $('langbtn').onchange = e => setLang(e.target.value);
   $('cta-near').onclick = () => actions.locate();
   $('cta-go').onclick = e => { e.preventDefault(); goMap(); };
   $('zin').onclick = () => map.zoomCenter(0.55);
