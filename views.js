@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213m';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213m';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213m';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213m';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213m';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213m';
+import { state, toggleFav, setVote } from './store.js?v=20261213n';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213n';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213n';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213n';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213n';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213n';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -186,10 +186,10 @@ function detail(ctx, d) {
     root.append(h('ul', { class: 'brands' }, d.br.map(b => h('li', {}, h('b', {}, b[0]), flavTags(b[1]).map(f => h('span', { class: 'ft' }, f))))));
   }
   tipsOf(ctx, d).forEach(o => root.append(h('div', { class: 'tiplink' },
-    h('b', {}, '📖 ' + t('tip.in')),
+    h('b', {}, '📖 ' + t(o.cat === 'story' ? 'tip.in.story' : 'tip.in')),
     h('p', {}, '「' + pick({ ja: o.title, en: o.title_en }) + '」(' + pick({ ja: o.kind, en: o.kind_en }) + ')'),
     h('p', { class: 'sm' }, pick({ ja: o.text, en: o.text_en }).slice(0, 70) + '…'),
-    h('button', { class: 'btn amber', onclick: () => ctx.actions.goTip(d.k) }, t('tip.see')))));
+    h('button', { class: 'btn amber', onclick: () => ctx.actions.goTip(o.id) }, t('tip.see')))));
   root.append(h('div', { class: 'vote' }, h('b', {}, t('vote.q')), voteRow('m:' + d.k, ctx), h('p', { class: 'meta' }, t('vote.note'))));
   return root;
 }
@@ -312,28 +312,30 @@ function tipModal(ctx, o) {
   return h('div', { class: 'mbody' },
     o.art ? h('img', { class: 'martc', src: o.art, alt: '' }) : null,
     h('p', { class: 'mrank' }, pick({ ja: o.kind, en: o.kind_en })), h('h3', {}, pick({ ja: o.title, en: o.title_en })),
-    h('p', { class: 'meta' }, t('tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
+    h('p', { class: 'meta' }, t(o.cat === 'story' ? 'tips.maker' : 'tips.drink') + ': ' + pick({ ja: o.drink, en: o.drink_en })),
     whereBox(ctx, o),
     h('p', {}, pick({ ja: o.text, en: o.text_en })),
     h('p', { class: 'src' }, t('tips.src') + ': ', h('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer' }, o.src), ' (' + t('tips.date') + ' ' + o.date + ')'),
     d ? h('div', { class: 'acts2' }, mapBtn(ctx, d)) : null, d && d.la == null ? h('p', { class: 'meta' }, t('nomap')) : null);
 }
-export function openTip(ctx, k) { const o = ctx.data.works.find(x => x.k === k); if (o) openModal(() => tipModal(ctx, o)); }
+export function openTip(ctx, ref) { const o = ctx.data.works.find(x => x.id === ref) || ctx.data.works.find(x => x.k === ref); if (o) openModal(() => tipModal(ctx, o)); }
+let tipN = 8;
 function tips(ctx) {
   const { data } = ctx, root = h('div', { class: 'view' });
   if (!data.works.length) root.append(h('p', { class: 'lead' }, t('tips.none')));
   const box = h('div', { class: 'tiles2', id: 'tiles-tips' });
   const works = data.works.filter(o => { const d = o.k && data.byKey.get(o.k); return !SCOPE || (d && SCOPE.has(d.p)); });
   if (SCOPE && !works.length) root.append(h('p', { class: 'lead' }, t('scope.none', { p: SCOPE_LABEL })));
-  works.forEach(o => {
+  works.slice(0, tipN).forEach(o => {
     const d = o.k && data.byKey.get(o.k);
-    box.append(h('button', { class: 'tile2 tip ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.k, onclick: () => openTip(ctx, o.k) },
+    box.append(h('button', { class: 'tile2 tip ' + (d && d.t === 'b' ? 'tb' : 'ts'), id: 'tip-' + o.id, onclick: () => openTip(ctx, o.id) },
       h('span', { class: 't2-face art' }, o.art ? h('img', { src: o.art, alt: '', loading: 'lazy' }) : h('span', { class: 't2-ico' }, svgEl(iconSvg(d ? d.t : 's', 40)))),
       h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(pick({ ja: o.title, en: o.title_en }))), h('span', { class: 't2-kura' }, phr(pick({ ja: o.kind, en: o.kind_en }))),
         h('span', { class: 't2-meta' }, d ? h('span', {}, prefName(d.p)) : null), h('span', { class: 't2-one' }, phr(pick({ ja: o.drink, en: o.drink_en }))))));
   });
-  box.append(h('div', { class: 'tile2 fill' }, h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(t('tips.more'))), h('span', { class: 't2-kura' }, phr(t('tips.more.d'))))));
+  if (works.length <= tipN) box.append(h('div', { class: 'tile2 fill' }, h('span', { class: 't2-body' }, h('span', { class: 't2-name' }, phr(t('tips.more'))), h('span', { class: 't2-kura' }, phr(t('tips.more.d'))))));
   root.append(box);
+  if (works.length > tipN) root.append(h('button', { class: 'btn more', onclick: () => { tipN += 8; const el = document.getElementById('v-tips'); if (el) el.replaceChildren(tips(ctx)); } }, t('more') + ' (' + (works.length - tipN) + ')'));
   return root;
 }
 
