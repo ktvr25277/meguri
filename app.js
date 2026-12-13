@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213w';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213w';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213w';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213w';
-import { MapView } from './map.js?v=20261213w';
-import { initAuth, openAccount } from './auth.js?v=20261213w';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213w';
-import { initTaste } from './taste.js?v=20261213w';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213x';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213x';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213x';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213x';
+import { MapView } from './map.js?v=20261213x';
+import { initAuth, openAccount } from './auth.js?v=20261213x';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213x';
+import { initTaste } from './taste.js?v=20261213x';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -74,6 +74,8 @@ const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 // ---- 見た目の組み立て ----
 // 地図の枠をちょうど見える位置へ(ページ内を滑らかに移動)
 function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+// 地図へ移動して、都道府県の選択を開く
+function pickPrefUI() { const s = document.getElementById('placesel'); goMap(); setTimeout(() => { if (s) { s.focus(); try { s.showPicker(); } catch (e) { /* 一部のブラウザでは開かない */ } } }, 500); }
 const CJK = () => state.lang === 'ja' || state.lang === 'zh';
 function renderSummary() {
   const sec = $('about-site'); if (!sec) return;
@@ -109,7 +111,9 @@ function renderTop() {
   }
   const hc = $('herocard'); if (!hc.querySelector('img')) hc.prepend(img(PHOTOS.hero, 1200), credit(PHOTOS.hero));
   const nav = $('banners'); nav.innerHTML = '';
-  TABS.forEach(tb => nav.append(h('a', { class: 'bn2 bn-' + tb.id, href: tb.id === 'pref' ? '#sec-explore' : '#sec-' + tb.id },
+  // 「近くの造り手」「県で選ぶ」のタイルは、上のボタンと同じ動きにする
+  const tileAct = { explore: FEATURES.geolocate ? () => actions.locate() : null, pref: pickPrefUI };
+  TABS.forEach(tb => nav.append(h('a', { class: 'bn2 bn-' + tb.id, href: tb.id === 'pref' ? '#sec-explore' : '#sec-' + tb.id, onclick: tileAct[tb.id] ? e => { e.preventDefault(); tileAct[tb.id](); } : null },
     icon(tb.icon, 22), h('span', { class: 'tx' }, h('b', {}, phr(t('bn.' + tb.id))), h('span', { class: 'd' }, phr(t('bn.' + tb.id + '.d')))))));
   $('foot').replaceChildren(footer(), h('a', { class: 'totop', href: '#' }, '↑ ' + t('totop')));
 }
@@ -263,7 +267,7 @@ async function start() {
     onCluster(items) { map.fitItems(items); },
     onMove() { if (!state.sel) { shown = 12; clearTimeout(mv); mv = setTimeout(() => schedulePanel(false), 120); } },
   });
-  $('cta-pref').onclick = () => { const s = document.getElementById('placesel'); goMap(); setTimeout(() => { if (s) { s.focus(); try { s.showPicker(); } catch (e) { /* 一部のブラウザでは開かない */ } } }, 500); };
+  $('cta-pref').onclick = pickPrefUI;
   $('cta-near').onclick = () => actions.locate();
   $('cta-go').onclick = e => { e.preventDefault(); goMap(); };
   $('zin').onclick = () => map.zoomCenter(0.55);
