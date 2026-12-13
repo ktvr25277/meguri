@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213o';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213o';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213o';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213o';
-import { MapView } from './map.js?v=20261213o';
-import { initAuth, openAccount } from './auth.js?v=20261213o';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213o';
-import { initTaste } from './taste.js?v=20261213o';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213p';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213p';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213p';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213p';
+import { MapView } from './map.js?v=20261213p';
+import { initAuth, openAccount } from './auth.js?v=20261213p';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213p';
+import { initTaste } from './taste.js?v=20261213p';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -99,6 +99,10 @@ function renderTop() {
     $('u-' + id).textContent = t('sub.' + id, { ym });
   });
   document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
+  { // ホーム画面に追加したときの名前を、表示言語に合わせる
+    const hn = { ja: '造り手めぐり', en: 'Brewery Trail', ko: '브루어리 트레일', zh: '酒廠巡禮' }[state.lang] || '造り手めぐり';
+    ['apple-mobile-web-app-title', 'application-name'].forEach(n => { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute('content', hn); });
+  }
   if (data) {
     const c = ty => data.items.filter(d => d.t === ty).length;
     $('stats').replaceChildren(phr(t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length }), ' '));
