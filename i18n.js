@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261213r';
+import { state } from './store.js?v=20261213s';
 
 export const LANGS = ['ja', 'en', 'ko', 'zh'];
 export const LANG_NAMES = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文' };
