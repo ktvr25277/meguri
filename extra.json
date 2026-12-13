@@ -1,1 +1,288 @@
-[]
+[
+ {
+  "k": "s378",
+  "site": "https://www.shunnoten.co.jp/",
+  "est": 1790,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "銘柄は春鶯囀。1976年に糖類の使用をやめ、純米酒の比率を高めた蔵。酒蔵ギャラリー「六斎」に試飲・販売の場がある。",
+  "note_en": "Maker of Shunnoten sake, with a tasting and sales space at its Rokusai brewery gallery.",
+  "src": [
+   "https://www.shunnoten.co.jp/",
+   "https://www.shunnoten.co.jp/yorozuya/",
+   "https://www.shunnoten.co.jp/rokusai/",
+   "https://www.shunnoten.co.jp/en/rokusai/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s379",
+  "site": "https://www.sasaichi.co.jp/",
+  "est": 1661,
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "自家井戸の「御前水」と地元契約栽培の酒米で手造り。直営の酒遊館に試飲カウンターとカフェを併設。",
+  "note_en": "Brews with its own well water and local rice; runs a shop with tasting counter and cafe.",
+  "src": [
+   "https://www.sasaichi.co.jp/",
+   "https://www.sasaichi.co.jp/about/",
+   "https://www.sasaichi.co.jp/corporate/",
+   "https://www.sasaichi.co.jp/shuyukan/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s380",
+  "miss": 1,
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s381",
+  "site": "https://www.sake-shichiken.co.jp/",
+  "est": 1750,
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "甲斐駒ヶ岳の天然水で醸す「七賢」の蔵。瓶内二次発酵のスパークリング日本酒にも力を入れる。",
+  "note_en": "Maker of Shichiken, known for bottle-fermented sparkling sake; visits by reservation.",
+  "src": [
+   "https://www.sake-shichiken.co.jp/",
+   "https://www.sake-shichiken.co.jp/about",
+   "https://www.sake-shichiken.co.jp/visit"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s802",
+  "miss": 1,
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s1546",
+  "site": "https://www.sake-shichiken.co.jp/",
+  "est": 1750,
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "北杜市白州の台ヶ原宿にある蔵。甲斐駒ヶ岳の水で醸し、スパークリング日本酒も展開。見学は予約制。",
+  "note_en": "Hakushu brewery in an old post town, using water from Mt. Kaikoma; known for sparkling sake. Tours by reservation.",
+  "src": [
+   "https://www.sake-shichiken.co.jp/",
+   "https://www.sake-shichiken.co.jp/visit",
+   "https://www.sake-shichiken.co.jp/about"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s383",
+  "site": "https://osawa-sake.jp/",
+  "est": 1689,
+  "tour": "no",
+  "langs": [
+   "ja"
+  ],
+  "note": "佐久市茂田井の蔵。蓼科山系の伏流水と地元産の酒米で醸す。敷地内に美術館や民俗資料館があるが、酒蔵見学は不可。",
+  "note_en": "Saku brewery using Tateshina water and local rice; museums on site, but no brewery tours.",
+  "src": [
+   "https://osawa-sake.jp/",
+   "https://osawa-sake.jp/culture"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s384",
+  "site": "https://store.sawanohana.com/",
+  "est": 1901,
+  "langs": [
+   "ja"
+  ],
+  "note": "長野県産の酒米と八ヶ岳水系の伏流水で醸す佐久の蔵。銘柄は澤の花とBeau Michelle。",
+  "note_en": "Saku brewery using Nagano rice and water from the Yatsugatake range.",
+  "src": [
+   "https://store.sawanohana.com/about"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s385",
+  "site": "https://ichinoya.com/",
+  "est": 1865,
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "大町の蔵。明治期の建物で温湿度を管理し、四季を通じて醸造する。見学は平日のみ。",
+  "note_en": "Omachi brewery brewing year-round; weekday tours, contact in advance.",
+  "src": [
+   "https://ichinoya.com/about/",
+   "https://ichinoya.com/en",
+   "https://ichinoya.com/en/pages/%E5%B8%82%E9%87%8E%E5%B1%8B%E9%85%92%E8%94%B5%E8%A6%8B%E5%AD%A6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s386",
+  "site": "https://www.nanawarai.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "木曽町福島の蔵。直営通販で清酒のほか焼酎、リキュール、漬物も扱う。",
+  "note_en": "Kiso brewery whose own shop sells sake, shochu, liqueurs and pickles.",
+  "src": [
+   "https://www.nanawarai.com/smp/business.php",
+   "https://www.nanawarai.com/smp/index.html"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s387",
+  "site": "https://shusen.jp/",
+  "est": 1540,
+  "langs": [
+   "ja"
+  ],
+  "note": "川中島町の蔵。女性杜氏が醸し、銘柄は川中島、幻舞、桂正宗。信州最古の酒蔵と紹介。",
+  "note_en": "Nagano City brewery with a woman toji; describes itself as Shinshu's oldest.",
+  "src": [
+   "https://shusen.jp/",
+   "https://shusen.jp/company.html",
+   "https://shusen.jp/shop.html"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s388",
+  "site": "https://www.asamadake.com/",
+  "est": 1841,
+  "tour": "no",
+  "langs": [
+   "ja"
+  ],
+  "note": "小諸の蔵。浅間山の伏流水の硬水で仕込み、穏やかな香りと飲みやすさを目指す。",
+  "note_en": "Komoro brewery using hard underground water from Mt. Asama.",
+  "src": [
+   "https://www.asamadake.com/about",
+   "https://www.asamadake.com/kaisyagaiyou"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|萌木の村（株）|八ケ岳ビールタッチダウン",
+  "site": "https://www.yatsugatakebrewery.com/",
+  "est": 1997,
+  "langs": [
+   "ja"
+  ],
+  "note": "清里の標高約1230mで醸造。麦芽重視のラガーが得意で、デコクション製法と地元産ホップも活用。",
+  "note_en": "Malt-focused lagers brewed with decoction mashing in the Kiyosato highlands.",
+  "src": [
+   "https://www.yatsugatakebrewery.com/",
+   "https://www.yatsugatakebrewery.com/brewery/",
+   "https://www.yatsugatakebrewery.com/company/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|富士観光開発（株）|富士桜高原ビール",
+  "site": "https://www.fujizakura-beer.jp/about/",
+  "est": 1997,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "富士北麓の標高1000mの森で、ドイツ式の醸造と富士山麓の軟水を生かす。工場見学は不定期イベント。",
+  "note_en": "German-style beer brewed with soft water in a forest at the northern foot of Mt. Fuji.",
+  "src": [
+   "https://www.fujizakura-beer.jp/about/",
+   "https://www.fujizakura-beer.jp/en/",
+   "https://www.fujizakura-beer.jp/craft-beer-brewery/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|ふじやまビール（株）|ふじやまビール",
+  "site": "https://fujiyama-beer.com/company",
+  "est": 1997,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "富士山の天然水と欧州産麦芽を使い、ドイツの技術で醸造。レストランも運営。",
+  "note_en": "German-style beer made with Mt. Fuji natural water; also runs a restaurant.",
+  "src": [
+   "https://fujiyama-beer.com/company",
+   "https://fujiyama-beer.com/beer"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|アウトサイダー･ブルーイング（同）|Outsider",
+  "site": "https://outsiderbrewing.com/en/",
+  "est": 2015,
+  "tour": "no",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "甲府の醸造所。野生酵母や高アルコールのビールが得意で、ブルーパブも運営。",
+  "note_en": "Kofu brewery known for wild-yeast and high-alcohol beers; runs a brewpub.",
+  "src": [
+   "https://outsiderbrewing.com/en/",
+   "https://outsiderbrewing.com/en/about/",
+   "https://outsiderbrewing.com/en/company/",
+   "https://outsiderbrewing.com/company/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|Far Yeast Brewing（株） 源流醸造所|Far Yeast",
+  "site": "https://faryeast.com/en",
+  "est": 2011,
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "小菅村の源流醸造所で多摩川源流域の水を使い醸造。見学とランチのツアーは予約制。",
+  "note_en": "Brews at the headwaters of the Tama River in Kosuge; brewery and lunch tours by reservation.",
+  "src": [
+   "https://faryeast.com/en",
+   "https://faryeast.com/en/pages/company",
+   "https://faryeast.com/en/blogs/news/12592",
+   "https://faryeast.com/pages/far-yeast-beer-adventure-tour"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|フジネゴシアン株式会社|BRIGHT BLUE BREWING",
+  "miss": 1,
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|CinCin BREWERY株式会社|CinCin山中湖ブルワリー",
+  "site": "https://cincinbrewery.com/ja",
+  "est": 2023,
+  "langs": [
+   "ja"
+  ],
+  "note": "山中湖畔で富士山の天然水を使い醸造。県産の副原料も取り入れ、2階にタップルーム併設。",
+  "note_en": "Brews by Lake Yamanaka with natural Mt. Fuji water; taproom upstairs.",
+  "src": [
+   "https://cincinbrewery.com/ja/pages/company"
+  ],
+  "ck": "2026-12-13"
+ }
+]
