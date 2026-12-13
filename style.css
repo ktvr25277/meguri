@@ -434,3 +434,11 @@ body{line-break:strict;word-break:auto-phrase}
 .bn-explore,.bn-explore:hover{--bg:var(--hero);--fg:#fff;background:var(--hero);color:#fff;border-color:var(--hero)}
 .bn-explore .ico{background:var(--amber);color:var(--hero)}
 .bn-explore .d{color:#c9d3e6}
+
+/* 確認できた情報 */
+.xbox{margin:.6rem 0;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.xbox>b{display:block;margin-bottom:.35rem;color:var(--hero)}
+.xbox dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.2rem 0}
+.xbox dt{color:var(--muted,#667);font-size:.85em}
+.xbox dd{margin:0}
+.xbox p{margin:.4rem 0 0}

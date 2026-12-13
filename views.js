@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213v';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213v';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213v';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213v';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213v';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213v';
+import { state, toggleFav, setVote } from './store.js?v=20261213w';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213w';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213w';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213w';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213w';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213w';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -163,6 +163,23 @@ function awardBox(o) {
     h('ul', {}, Object.entries(by).sort((x, y) => y[0].slice(-4) - x[0].slice(-4)).slice(0, 6).map(([k, v]) => h('li', {}, k + ' : ' + v.length + (state.lang === 'ja' ? '件' : '')))),
     h('p', { class: 'meta' }, t('aw.src'), ' ', srcs.map((u, i) => h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, '[' + (i + 1) + ']')).reduce((a, x) => a.concat(a.length ? [' ', x] : [x]), [])));
 }
+
+// 確認できた情報(extra.json)。公式サイトなどで確かめた項目だけを出す
+const LANGN = { ja: '日本語', en: 'English', ko: '한국어', zh: '中文' };
+function extraBox(x) {
+  const rows = [];
+  if (x.est) rows.push([t('x.est'), t('x.est.v', { y: x.est })]);
+  if (x.tour) rows.push([t('tour'), t('x.tour.' + x.tour)]);
+  if (x.langs && x.langs.length) rows.push([t('lang'), x.langs.map(l => LANGN[l] || l).join(' / ')]);
+  const note = pick({ ja: x.note, en: x.note_en || x.note });
+  const srcs = (x.src || []).filter(u => /^https?:\/\//.test(u));
+  if (!rows.length && !note) return h('span');
+  return h('div', { class: 'xbox' },
+    h('b', {}, t('x.title')),
+    rows.length ? h('dl', {}, rows.map(r => [h('dt', {}, r[0]), h('dd', {}, r[1])]).flat()) : null,
+    note ? h('p', {}, note) : null,
+    srcs.length ? h('p', { class: 'meta' }, t('x.src') + ': ', srcs.map((u, i) => [i ? ' ・ ' : '', h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, new URL(u).hostname)]).flat(), x.ck ? '(' + t('x.ck') + ' ' + x.ck + ')' : '') : null);
+}
 function detail(ctx, d) {
   const root = h('div', { class: 'detail' });
   if (!d) return root;
@@ -175,10 +192,11 @@ function detail(ctx, d) {
   if (d.t === 's' && d.la != null) root.append(h('div', { class: 'tags' }, h('span', { class: 'tag' }, t('loc.est'))));
   root.append(h('p', { class: 'meta' }, t('check')));
   if (d.a) root.append(h('p', { class: 'meta' }, d.a));
+  if (d.x) root.append(extraBox(d.x));
   const q = d.t === 's' ? encodeURIComponent(d.c + ' ' + d.p) : d.la != null ? d.la + ',' + d.lo : '';
   root.append(h('div', { class: 'acts' },
     h('button', { class: 'btn' + (state.favs.has(d.k) ? ' amber' : ''), onclick: () => toggleFav(d.k) }, state.favs.has(d.k) ? t('fav.on') : t('fav.add')),
-    d.u && !/facebook\.com|instagram\.com/.test(d.u) ? h('a', { class: 'btn', href: d.u, target: '_blank', rel: 'noopener noreferrer' }, t('site')) : null,
+    (d.u || (d.x && d.x.site)) && !/facebook\.com|instagram\.com/.test(d.u || d.x.site) ? h('a', { class: 'btn', href: d.u || d.x.site, target: '_blank', rel: 'noopener noreferrer' }, t('site')) : null,
     q ? h('a', { class: 'btn', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer' }, t('gmap')) : null,
     FEATURES.share ? h('button', { class: 'btn', onclick: () => ctx.actions.share(d) }, t('share')) : null));
   root.append(h('p', { class: 'meta hintfav' }, '☆ ' + t('hint.fav')));
