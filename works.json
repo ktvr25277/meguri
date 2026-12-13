@@ -67,6 +67,22 @@
   "id": "w4"
  },
  {
+  "k": "大阪|（株）箕面ビール|箕面ビール",
+  "title": "箕面ビールのスタウトは世界大会の常連",
+  "kind": "国際大会の受賞",
+  "drink": "箕面ビール(大阪府)",
+  "text": "箕面ビールの公式サイトの受賞歴ページによると、スタウトはワールド・ビア・カップ(ドライスタウト部門)で2016年と2025年に金賞、2026年に銀賞を取っています。2012年には「ゆずホワイト」が同大会のフルーツ・ウィートビア部門で金賞でした。地元の柚子など近隣の果物も使うと紹介されています。",
+  "title_en": "Minoh Beer's stout is a regular at world competitions",
+  "kind_en": "Awards",
+  "drink_en": "Minoh Beer (Osaka)",
+  "text_en": "According to the awards page on Minoh Beer's official site, its Stout won gold in the Dry Stout category at the World Beer Cup in 2016 and 2025, and silver in 2026. In 2012 its Yuzu White took gold in the Fruit Wheat Beer category at the same event. The brewery is also described as using local yuzu and nearby fruit.",
+  "src": "箕面ビール 公式サイト(受賞歴)",
+  "url": "https://www.minoh-beer.jp/award/",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w5"
+ },
+ {
   "k": "s577",
   "title": "もやしもん",
   "kind": "アニメ・漫画(コラボ)",
@@ -80,7 +96,7 @@
   "url": "https://www.kobe-np.co.jp/news/economy/202505/0019043538.shtml",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w5"
+  "id": "w6"
  },
  {
   "k": "s1019",
@@ -96,7 +112,7 @@
   "url": "https://www.visit-hokkaido.jp/spot/detail_12196.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w6"
+  "id": "w7"
  },
  {
   "k": "s202",
@@ -112,7 +128,7 @@
   "url": "https://shinkame.co.jp/about/",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w7"
+  "id": "w8"
  },
  {
   "k": "s452",
@@ -128,7 +144,23 @@
   "url": "https://animeanime.jp/article/2025/05/02/90647.html",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w8"
+  "id": "w9"
+ },
+ {
+  "k": "山梨|富士観光開発（株）|富士桜高原ビール",
+  "title": "燻製麦芽のラオホで世界に名を知られる",
+  "kind": "国際大会の受賞",
+  "drink": "富士桜高原ビール(山梨県)",
+  "text": "ウィキペディアによると、富士桜高原ビールは1998年に醸造を始め、ドイツの醸造専門学校で学んだ醸造士が造っています。1999年に燻製麦芽を使うラオホが国内の大会で初受賞し、2012年にワールド・ビア・カップで金賞、2014年にはワールド・ビア・アワードで世界一に選ばれたと書かれています(いずれも2016年3月時点の記述)。",
+  "title_en": "Known worldwide for its smoked-malt Rauch",
+  "kind_en": "Awards",
+  "drink_en": "Fujizakura Kogen Beer (Yamanashi)",
+  "text_en": "Wikipedia says Fujizakura Kogen Beer began brewing in 1998, with brewers trained at a German brewing school. Its smoked-malt Rauch first won an award in 1999 at a Japanese competition. The article lists a gold at the World Beer Cup in 2012 and a world-best title at the World Beer Awards in 2014 (as of March 2016).",
+  "src": "Wikipedia「富士桜高原麦酒」",
+  "url": "https://ja.wikipedia.org/wiki/富士桜高原麦酒",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w10"
  },
  {
   "k": "s845",
@@ -144,7 +176,7 @@
   "url": "https://www.atpress.ne.jp/news/198386",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w9"
+  "id": "w11"
  },
  {
   "k": "s273",
@@ -160,7 +192,7 @@
   "url": "https://www.pref.niigata.lg.jp/site/minamiuonuma-miryoku/1291752083636.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w10"
+  "id": "w12"
  },
  {
   "k": "s2",
@@ -176,7 +208,7 @@
   "url": "https://dengekionline.com/articles/171537/",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w11"
+  "id": "w13"
  },
  {
   "k": "s669",
@@ -192,7 +224,23 @@
   "url": "https://www.mlit.go.jp/tagengo-db/R2-01729.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w12"
+  "id": "w14"
+ },
+ {
+  "k": "秋田|株式会社あきた芸術村|田沢湖ビール",
+  "title": "劇団が始めた「秋田県第1号」の地ビール",
+  "kind": "開業の経緯",
+  "drink": "田沢湖ビール(秋田県)",
+  "text": "田沢湖ビールを造るのは、1953年に劇団として始まった「わらび座」です。1994年の酒税法改正をきっかけに、地ビールを「新しい文化の創造」と位置づけ、3年間の準備を経て1997年に開業しました。記事では秋田県第1号の地ビールとされ、仕込み水には和賀山塊の伏流水を使うと紹介されています。",
+  "title_en": "A beer started by a theater troupe: Akita's first local beer",
+  "kind_en": "Origin",
+  "drink_en": "Tazawako Beer (Akita)",
+  "text_en": "Tazawako Beer is made by Warabiza, which began as a theater troupe in 1953. After the 1994 liquor tax reform, it treated local beer as a form of cultural creation and, after three years of preparation, opened in 1997. An article calls it Akita's first local beer and says the brewing water is underground flow from the Waga mountains.",
+  "src": "データ・マックス記事(2017年10月)",
+  "url": "https://data-max.co.jp/article/19115",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w15"
  },
  {
   "k": "神奈川|熊澤酒造（株）|湘南ビール",
@@ -208,7 +256,7 @@
   "url": "https://www.bepal.net/archives/246930",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w13"
+  "id": "w16"
  },
  {
   "k": "s431",
@@ -224,7 +272,7 @@
   "url": "https://www.inside-games.jp/article/2016/11/04/103224.html",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w14"
+  "id": "w17"
  },
  {
   "k": "s395",
@@ -240,7 +288,7 @@
   "url": "https://serai.jp/gourmet/1274185",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w15"
+  "id": "w18"
  },
  {
   "k": "s76",
@@ -256,7 +304,23 @@
   "url": "https://www.sakigake.jp/news/article/20220724AK0020/",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w16"
+  "id": "w19"
+ },
+ {
+  "k": "滋賀|長濱浪漫ビール（株）|長濱浪漫ビール",
+  "title": "江戸時代の米蔵で飲む、できたてビール",
+  "kind": "建物",
+  "drink": "長濱浪漫ビール(滋賀県)",
+  "text": "長濱浪漫ビールのレストランは、江戸時代の米蔵を改装した建物です。公式サイトの沿革では、ビールの製造開始は1996年3月13日、2016年11月1日には同じ敷地で蒸溜所を設けてウイスキー造りも始めました。ウイスキー用の蒸溜所は8坪と、とても小さな造りだと紹介されています。",
+  "title_en": "Fresh beer in an Edo-period rice storehouse",
+  "kind_en": "Buildings",
+  "drink_en": "Nagahama Roman Beer (Shiga)",
+  "text_en": "The restaurant of Nagahama Roman Beer is in a converted rice storehouse said to date from the Edo period. The official company history lists the start of beer production on 13 March 1996 and the opening of a whisky distillery on 1 November 2016. The distillery floor is only 8 tsubo, so it is very small.",
+  "src": "長濱浪漫ビール 公式サイト(トップ・会社概要)",
+  "url": "https://www.romanbeer.com/company/",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w20"
  },
  {
   "k": "s669",
@@ -272,7 +336,7 @@
   "url": "https://www.mlit.go.jp/tagengo-db/en/R2-01729.html",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w17"
+  "id": "w21"
  },
  {
   "k": "s371",
@@ -288,7 +352,7 @@
   "url": "https://www.maff.go.jp/hokuriku/food/export/attach/pdf/sake_f_5.pdf",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w18"
+  "id": "w22"
  },
  {
   "k": "s229",
@@ -304,7 +368,7 @@
   "url": "https://www.mlit.go.jp/tagengo-db/R3-00549.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w19"
+  "id": "w23"
  },
  {
   "k": "s1126",
@@ -320,7 +384,23 @@
   "url": "https://furunavi.jp/product_detail.aspx?pid=280527",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w20"
+  "id": "w24"
+ },
+ {
+  "k": "沖縄|石垣島ビール（株）|石垣島ビール",
+  "title": "「日本最南端のビール工場」でシークワーサーのビール",
+  "kind": "地域の素材",
+  "drink": "石垣島ビール(沖縄県)",
+  "text": "石垣島ビールは自らを「日本最南端のビール工場」と紹介しています。ハイビールには沖縄のシークワーサーを使い、泡盛とラム酒とビールを混ぜた個性的な地ビールもあります。2025年3月にはヴァイツェンと新しいハイビールがダブルでグランプリを取ったと、公式サイトに載っています。",
+  "title_en": "Citrus beer from \"Japan's southernmost brewery\"",
+  "kind_en": "Local ingredients",
+  "drink_en": "Ishigakijima Beer (Okinawa)",
+  "text_en": "Ishigakijima Beer calls itself \"Japan's southernmost beer factory.\" Its Hi Beer uses shikuwasa citrus, and it also makes an unusual blend of awamori, rum and beer. Its official site says that in March 2025 its Weizen and a new Hi Beer both took grand prizes.",
+  "src": "石垣島ビール 公式サイト",
+  "url": "http://ishigakibeer.com",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w25"
  },
  {
   "k": "s89",
@@ -336,7 +416,7 @@
   "url": "https://tabi-mag.jp/yg0014/",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w21"
+  "id": "w26"
  },
  {
   "k": "s152",
@@ -352,7 +432,7 @@
   "url": "https://www.city.kasama.lg.jp/data/doc/1688525444_doc_203_0.pdf",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w22"
+  "id": "w27"
  },
  {
   "k": "s149",
@@ -368,7 +448,7 @@
   "url": "https://gourmet.watch.impress.co.jp/docs/news/1357558.html",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w23"
+  "id": "w28"
  },
  {
   "k": "s218",
@@ -384,7 +464,23 @@
   "url": "https://serai.jp/gourmet/133594",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w24"
+  "id": "w29"
+ },
+ {
+  "k": "新潟|エチゴビール（株）本社工場|エチゴビール",
+  "title": "新潟から始まった、地ビールの先駆け",
+  "kind": "日本初・歴史",
+  "drink": "エチゴビール(新潟県)",
+  "text": "新潟県観光協会のページによると、1994年にビール製造免許に必要な最低製造量が大きく下がり、小さな造り手もビールを造れるようになりました。エチゴビールはその年に全国に先駆けてブルーパブを開き、1995年2月には日本で初めての国内製造クラフトビールになったとされています。個性のあるビールを大切にしていると紹介されています。",
+  "title_en": "Echigo Beer: a pioneer of Japanese local beer",
+  "kind_en": "First / History",
+  "drink_en": "Echigo Beer (Niigata)",
+  "text_en": "The Niigata tourism association says the 1994 reform sharply lowered the minimum production volume needed for a beer license. Echigo Beer opened a brewpub that year ahead of others in Japan, and in February 1995 it is said to have become Japan's first domestically produced craft beer. The page adds that it values distinctive flavors.",
+  "src": "新潟県観光協会「新潟県のクラフトビール特集」",
+  "url": "https://niigata-kankou.or.jp/feature/beer",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w30"
  },
  {
   "k": "s434",
@@ -400,7 +496,7 @@
   "url": "https://tabi-mag.jp/gi0064/",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w25"
+  "id": "w31"
  },
  {
   "k": "s1219",
@@ -416,7 +512,7 @@
   "url": "https://animenewsnetwork.com/interest/2010-07-19/moyashimon-sengoku-basara-get-alcohol-tie-ins",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w26"
+  "id": "w32"
  },
  {
   "k": "s16",
@@ -432,7 +528,7 @@
   "url": "https://allabout.co.jp/gm/gc/386507/",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w27"
+  "id": "w33"
  },
  {
   "k": "s299",
@@ -448,7 +544,23 @@
   "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/515114.pdf",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w28"
+  "id": "w34"
+ },
+ {
+  "k": "北海道|網走ビール（株）|網走ビール",
+  "title": "仕込み水は、オホーツクの「流氷」",
+  "kind": "地域の素材",
+  "drink": "網走ビール(北海道)",
+  "text": "網走ビールの「流氷ドラフト」は、網走の冬に流れ着く流氷を仕込み水にしたビールだと公式サイトにあります。ほかにも知床ドラフトなど、網走の素材や土地の特色を生かした、色あざやかなビールが並んでいます。",
+  "title_en": "Brewed with drift ice from the Sea of Okhotsk",
+  "kind_en": "Local ingredients",
+  "drink_en": "Abashiri Beer (Hokkaido)",
+  "text_en": "The official site says Ryuhyo Draft is brewed with drift ice that reaches Abashiri in winter as its brewing water. The lineup also includes colorful beers such as Shiretoko Draft that use Abashiri ingredients and local character.",
+  "src": "網走ビール 公式サイト",
+  "url": "https://www.abashiribeer.jp/",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w35"
  },
  {
   "k": "s535",
@@ -464,7 +576,7 @@
   "url": "https://animenewsnetwork.com/interest/2010-07-19/moyashimon-sengoku-basara-get-alcohol-tie-ins",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w29"
+  "id": "w36"
  },
  {
   "k": "s259",
@@ -480,7 +592,7 @@
   "url": "https://niigata-kankou.or.jp/spot/detail_42114.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w30"
+  "id": "w37"
  },
  {
   "k": "岡山|（資）多胡本家酒造場|作州津山ビール",
@@ -496,7 +608,7 @@
   "url": "https://www.okayama-kanko.jp/spot/detail_10523.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w31"
+  "id": "w38"
  },
  {
   "k": "s515",
@@ -512,7 +624,23 @@
   "url": "https://animenewsnetwork.com/interest/2010-07-19/moyashimon-sengoku-basara-get-alcohol-tie-ins",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w32"
+  "id": "w39"
+ },
+ {
+  "k": "岩手|（株）ベアレン醸造所|べアレンビール",
+  "title": "社名は「熊」、100年前の仕込み釜で造る",
+  "kind": "名前・設備",
+  "drink": "ベアレン醸造所(岩手県)",
+  "text": "ベアレンはドイツ語で「熊(複数形)」の意味だと、ウィキペディアにあります。岩手の自然と、がっしりした醸造職人をイメージした名前だそうです。ドイツの醸造所から移した、約100年前の銅製の仕込み釜を使い、建物はレンガや瓦を造っていた古い工場を改装したものです。公式サイトも「100年以上前の仕込釜」を紹介しています。",
+  "title_en": "The name means \"bears,\" and the kettle is 100 years old",
+  "kind_en": "Name / Equipment",
+  "drink_en": "Baeren Brewery (Iwate)",
+  "text_en": "Wikipedia says Baeren is German for bears (plural), chosen to evoke Iwate's nature and sturdy brewers. It brews with a copper kettle about 100 years old that was moved from a German brewery, in a building converted from an old brick and tile factory. The official site also mentions a kettle over 100 years old.",
+  "src": "Wikipedia「ベアレン醸造所」/ ベアレン公式サイト",
+  "url": "https://ja.wikipedia.org/wiki/ベアレン醸造所",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w40"
  },
  {
   "k": "s522",
@@ -528,7 +656,7 @@
   "url": "https://www.mlit.go.jp/tagengo-db/common/001554297.pdf",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w33"
+  "id": "w41"
  },
  {
   "k": "s49",
@@ -544,7 +672,7 @@
   "url": "https://www.walkerplus.com/article/160844",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w34"
+  "id": "w42"
  },
  {
   "k": "s513",
@@ -560,7 +688,7 @@
   "url": "https://animenewsnetwork.com/interest/2010-07-19/moyashimon-sengoku-basara-get-alcohol-tie-ins",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w35"
+  "id": "w43"
  },
  {
   "k": "s691",
@@ -576,7 +704,23 @@
   "url": "https://www.mlit.go.jp/tagengo-db/H30-01100.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w36"
+  "id": "w44"
+ },
+ {
+  "k": "長野|（株）ヤッホーブルーイング|佐久醸造所",
+  "title": "よなよなエールの歩み、軽井沢から北海道まで",
+  "kind": "開業の経緯・歴史",
+  "drink": "ヤッホーブルーイング(長野県)",
+  "text": "ウィキペディアによると、ヤッホーブルーイングは1996年8月にビール製造免許を取り、1998年にはよなよなエールがジャパンカップのペール・ブラウン系エール部門で金賞を取りました。2000年にはインターナショナル・ビア・コンペティションでも金賞です。2023年3月には北海道のエスコンフィールド内に醸造レストランを開いています。",
+  "title_en": "Yo-Ho Brewing: from Nagano to a ballpark in Hokkaido",
+  "kind_en": "Founding / History",
+  "drink_en": "Yo-Ho Brewing (Nagano)",
+  "text_en": "Wikipedia says Yo-Ho Brewing got its beer license in August 1996 and that Yona Yona Ale won gold in the Japan Cup's pale and brown ale category in 1998. It also took gold at the International Beer Competition in 2000. In March 2023 the company opened a brewery restaurant inside ES CON Field HOKKAIDO.",
+  "src": "Wikipedia「ヤッホーブルーイング」",
+  "url": "https://ja.wikipedia.org/wiki/ヤッホーブルーイング",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w45"
  },
  {
   "k": "s629",
@@ -592,7 +736,7 @@
   "url": "https://shimane-sake.or.jp/en/sakebrewery/rihaku",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w37"
+  "id": "w46"
  },
  {
   "k": "s1361",
@@ -608,7 +752,7 @@
   "url": "https://press.moviewalker.jp/news/article/1297247/",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w38"
+  "id": "w47"
  },
  {
   "k": "s379",
@@ -624,7 +768,7 @@
   "url": "https://www.yamanashi-kankou.jp/special/2020_sasaichi.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w39"
+  "id": "w48"
  },
  {
   "k": "s344",
@@ -640,7 +784,23 @@
   "url": "https://precious.jp/articles/-/16756",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w40"
+  "id": "w49"
+ },
+ {
+  "k": "福岡|門司港レトロビール（株）|門司港レトロビール",
+  "title": "小説『コンビニ兄弟』とのコラボビール",
+  "kind": "作品コラボ",
+  "drink": "門司港レトロビール(福岡県)",
+  "text": "門司港のブルワリーは、北九州ゆかりの作家・町田そのこさんの小説『コンビニ兄弟』とのコラボビールを出しています。公式サイトには、熊本地震の復興を応援する「天草シラヌイヴァイツェン」も載っています。店では醸造したてのビールと料理を楽しめると紹介されています。",
+  "title_en": "A collaboration beer with the novel \"Konbini Kyodai\"",
+  "kind_en": "Collaboration",
+  "drink_en": "Mojiko Retro Beer (Fukuoka)",
+  "text_en": "The Mojiko brewery sells a collaboration beer with the novel Konbini Kyodai by Sonoko Machida. Its official site also lists Amakusa Shiranui Weizen, a beer supporting recovery from the Kumamoto earthquake. The shop serves freshly brewed beer with food.",
+  "src": "門司港ビール 公式サイト",
+  "url": "http://mojibeer.ntf.ne.jp",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w50"
  },
  {
   "k": "s76",
@@ -656,7 +816,7 @@
   "url": "https://honcierge.jp/articles/shelf_story/11022",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w41"
+  "id": "w51"
  },
  {
   "k": "s758",
@@ -672,7 +832,7 @@
   "url": "https://discoverjapan-web.com/article/73281",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w42"
+  "id": "w52"
  },
  {
   "k": "s910",
@@ -688,7 +848,7 @@
   "url": "https://online.bunka.go.jp/heritages/detail/136437",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w43"
+  "id": "w53"
  },
  {
   "k": "s441",
@@ -704,7 +864,23 @@
   "url": "https://honcierge.jp/articles/shelf_story/11022",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w44"
+  "id": "w54"
+ },
+ {
+  "k": "静岡|（株）蔵屋鳴沢|反射炉ビヤ",
+  "title": "世界遺産・韮山反射炉のとなりの醸造所",
+  "kind": "地域の歴史",
+  "drink": "反射炉ビヤ(静岡県)",
+  "text": "反射炉ビヤは、伊豆の蔵屋鳴沢が自社の醸造所で造るクラフトビールです。公式サイトによると、醸造所の隣には世界文化遺産の韮山反射炉があり、茶畑の小高い場所から反射炉と富士山をいっしょに眺められるそうです。",
+  "title_en": "Brewed next to the World Heritage Nirayama Reverberatory Furnace",
+  "kind_en": "Local history",
+  "drink_en": "Hansharo Beer (Shizuoka)",
+  "text_en": "Hansharo Beer is a craft beer made at Kuraya Narusawa's own brewery in Izu. The official site says the World Heritage Nirayama Reverberatory Furnace stands next door, and that from a small rise in the tea fields you can see the furnace and Mt. Fuji together.",
+  "src": "蔵屋鳴沢 公式サイト",
+  "url": "http://www.kuraya-narusawa.co.jp",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w55"
  },
  {
   "k": "京都|黄桜（株）キザクラカッパカントリー|京都麦酒",
@@ -720,7 +896,7 @@
   "url": "https://www.mlit.go.jp/tagengo-db/R1-01265.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w45"
+  "id": "w56"
  },
  {
   "k": "s462",
@@ -736,7 +912,7 @@
   "url": "https://www.pref.aichi.jp/shinshiroshitara/okumikawa/works/sekiya.html",
   "date": "2026-12-13",
   "cat": "story",
-  "id": "w46"
+  "id": "w57"
  },
  {
   "k": "s381",
@@ -752,7 +928,7 @@
   "url": "https://honcierge.jp/articles/shelf_story/11022",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w47"
+  "id": "w58"
  },
  {
   "k": "s342",
@@ -768,7 +944,23 @@
   "url": "https://honcierge.jp/articles/shelf_story/11022",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w48"
+  "id": "w59"
+ },
+ {
+  "k": "新潟|（株）天朝閣|スワンレイクビール",
+  "title": "旧豪農の屋敷で育てるスワンレイクビール",
+  "kind": "建物",
+  "drink": "スワンレイクビール(新潟県)",
+  "text": "スワンレイクビールは、五頭山のふもとにある旧豪農・五十嵐邸の敷地で造られています。新潟県観光協会によると、ビール蔵は1997年に開業し、ガラス張りのレストランから醸造の様子が見えます。近くの瓢湖は「白鳥の湖」と呼ばれる場所です。",
+  "title_en": "Beer from a former wealthy farmer's estate",
+  "kind_en": "Buildings",
+  "drink_en": "Swan Lake Beer (Niigata)",
+  "text_en": "Swan Lake Beer is brewed at the Igarashi estate, a former wealthy farmhouse at the foot of Mt. Goto. The Niigata tourism association says the brewery opened in 1997 and visitors can watch brewing from a glass-walled restaurant. Nearby Lake Hyotan is called the Swan Lake.",
+  "src": "新潟県観光協会「瓢湖屋敷の杜ブルワリー」",
+  "url": "https://niigata-kankou.or.jp/spot/detail_7107.html",
+  "date": "2026-12-13",
+  "cat": "story",
+  "id": "w60"
  },
  {
   "k": "s25",
@@ -784,7 +976,7 @@
   "url": "https://honcierge.jp/articles/shelf_story/11022",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w49"
+  "id": "w61"
  },
  {
   "k": "神奈川|（株）KEY CORPORATION|鍵屋醸造所",
@@ -800,7 +992,7 @@
   "url": "https://premium.gamepedia.jp/hobby/archives/22318",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w50"
+  "id": "w62"
  },
  {
   "k": "長野|（株）北アルプスブルワリー|",
@@ -816,6 +1008,6 @@
   "url": "https://premium.gamepedia.jp/hobby/archives/22318",
   "date": "2026-12-13",
   "cat": "work",
-  "id": "w51"
+  "id": "w63"
  }
 ]
