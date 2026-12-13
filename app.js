@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213t';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213t';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213t';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213t';
-import { MapView } from './map.js?v=20261213t';
-import { initAuth, openAccount } from './auth.js?v=20261213t';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213t';
-import { initTaste } from './taste.js?v=20261213t';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213u';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213u';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213u';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213u';
+import { MapView } from './map.js?v=20261213u';
+import { initAuth, openAccount } from './auth.js?v=20261213u';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213u';
+import { initTaste } from './taste.js?v=20261213u';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;

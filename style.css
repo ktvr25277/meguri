@@ -426,3 +426,11 @@ body{line-break:strict;word-break:auto-phrase}
 @media (min-width:700px){.a2hs{left:auto;right:20px;max-width:380px}}
 
 .rep{margin-top:10px}.rep a{color:inherit;text-decoration:underline;font-size:13px}
+/* 機能タイル: 色分けをやめ、ネイビーと琥珀の2色に統一(一番大事な「近くの造り手」だけ塗りつぶし) */
+.bn2,.bn-pref,.bn-taste,.bn-popular,.bn-tips,.bn-favs{--bg:var(--surface);--fg:var(--ink);background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 1px 0 rgba(18,32,58,.04);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.bn2:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 6px 16px rgba(18,32,58,.10)}
+.bn2 .ico{background:var(--hero);color:var(--amber)}
+.bn2 .d{color:var(--sub);opacity:1}
+.bn-explore,.bn-explore:hover{--bg:var(--hero);--fg:#fff;background:var(--hero);color:#fff;border-color:var(--hero)}
+.bn-explore .ico{background:var(--amber);color:var(--hero)}
+.bn-explore .d{color:#c9d3e6}
