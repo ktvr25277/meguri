@@ -1,6 +1,6 @@
 // 味の計算(ブラウザの中だけで行う)。6つの味 [華やか, 芳醇, 重厚, 穏やか, ドライ, 軽快] を、
 // 全国の平均と散らばりで「標準化」して比べます(軸ごとに値の幅が違うため)。
-import { t } from './i18n.js?v=20261213p';
+import { t } from './i18n.js?v=20261213q';
 const AX = 6;
 let ST = null, BR = [];
 const day = () => Math.floor(Date.now() / 864e5);

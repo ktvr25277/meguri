@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213p';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213p';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213p';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213p';
-import { MapView } from './map.js?v=20261213p';
-import { initAuth, openAccount } from './auth.js?v=20261213p';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213p';
-import { initTaste } from './taste.js?v=20261213p';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213q';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213q';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213q';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213q';
+import { MapView } from './map.js?v=20261213q';
+import { initAuth, openAccount } from './auth.js?v=20261213q';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213q';
+import { initTaste } from './taste.js?v=20261213q';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -293,4 +293,21 @@ async function start() {
   if (pq && PREFS.some(([j]) => j === pq)) { shown = 12; set({ pref: pq, sel: null }); }
   renderPanel(); setTimeout(() => renderPanel(), 600);
 }
-start();
+// ---- iPhoneの人にだけ出す「ホーム画面に追加」の案内(2回目の訪問から、最大3回。閉じたら二度と出さない) ----
+function maybeA2hs() {
+  try {
+    const ua = navigator.userAgent || '';
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!ios || navigator.standalone) return;
+    const key = 'bm_a2hs'; let s = {}; try { s = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { s = {}; }
+    if (s.closed) return;
+    if (!sessionStorage.getItem('bm_a2hs_s')) { sessionStorage.setItem('bm_a2hs_s', '1'); s.n = (s.n || 0) + 1; localStorage.setItem(key, JSON.stringify(s)); }
+    if (s.n < 2 || s.n > 4) return;
+    const bar = h('div', { class: 'a2hs', role: 'note', id: 'a2hs' },
+      h('div', { class: 'a2t' }, h('b', {}, t('a2hs.t')), h('span', {}, t('a2hs.how'))),
+      h('button', { type: 'button', 'aria-label': t('close'), onclick: () => { s.closed = true; try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) { /* 保存できなくても閉じる */ } bar.remove(); } }, '×'));
+    setTimeout(() => document.body.append(bar), 2500);
+  } catch (e) { /* 案内が出せなくても、サイトは使える */ }
+}
+
+start().then(maybeA2hs);

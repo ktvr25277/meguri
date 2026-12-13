@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261213p';
+import { state } from './store.js?v=20261213q';
 
 export const LANGS = ['ja', 'en', 'ko', 'zh'];
 export const LANG_NAMES = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文' };
@@ -10,6 +10,7 @@ const PEN = Object.fromEntries(PREFS);
 
 const D = {
   ja: {
+    'a2hs.t': 'ホーム画面に追加すると、アイコンから一発で開けます', 'a2hs.how': '画面の共有ボタン(□に↑のマーク)を押して、「ホーム画面に追加」を選んでください。',
     'tips.maker': '造り手', 'tip.in.story': 'この造り手の豆知識',
     'app.title': '造り手めぐり', 'beta': 'β版',
     'tagline': '旅先で、｜いちばん近い｜造り手へ。',
@@ -68,6 +69,7 @@ const D = {
     'dist': '{km} km', 'near': '現在地から',
   },
   en: {
+    'a2hs.t': 'Add to your Home Screen for one-tap access', 'a2hs.how': 'Tap the Share button (a square with an arrow) and choose "Add to Home Screen".',
     'tips.maker': 'Maker', 'tip.in.story': 'A story about this maker',
     'app.title': 'Brewery Trail', 'beta': 'Beta',
     'tagline': 'Find the nearest maker, wherever you travel.',
@@ -126,6 +128,7 @@ const D = {
     'dist': '{km} km', 'near': 'From you',
   },
   ko: {
+    'a2hs.t': '홈 화면에 추가하면 아이콘으로 바로 열 수 있어요', 'a2hs.how': '공유 버튼(네모에 화살표 표시)을 누르고 "홈 화면에 추가"를 선택하세요.',
     'tips.maker': '양조장', 'tip.in.story': '이 양조장의 이야기',
     'app.title': '造り手めぐり', 'beta': '베타',
     'tagline': '여행지에서, 가장 가까운 양조장으로.',
@@ -184,6 +187,7 @@ const D = {
     'dist': '{km} km', 'near': '현재 위치에서',
   },
   zh: {
+    'a2hs.t': '加入主畫面，一點就能開啟', 'a2hs.how': '點選分享按鈕（方框加箭頭的圖示），再選擇「加入主畫面」。',
     'tips.maker': '酒廠', 'tip.in.story': '關於這間酒廠的小故事',
     'app.title': '造り手めぐり', 'beta': '測試版',
     'tagline': '旅途中，找到最近的酒廠。',
