@@ -431,9 +431,6 @@ body{line-break:strict;word-break:auto-phrase}
 .bn2:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 6px 16px rgba(18,32,58,.10)}
 .bn2 .ico{background:var(--hero);color:var(--amber)}
 .bn2 .d{color:var(--sub);opacity:1}
-.bn-explore,.bn-explore:hover{--bg:var(--hero);--fg:#fff;background:var(--hero);color:#fff;border-color:var(--hero)}
-.bn-explore .ico{background:var(--amber);color:var(--hero)}
-.bn-explore .d{color:#c9d3e6}
 
 /* 確認できた情報 */
 .xbox{margin:.6rem 0;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
