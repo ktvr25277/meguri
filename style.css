@@ -424,3 +424,5 @@ body{line-break:strict;word-break:auto-phrase}
 .a2hs .a2t{flex:1;display:flex;flex-direction:column;gap:2px}.a2hs b{font-size:14px}.a2hs span{opacity:.9}
 .a2hs button{flex:0 0 auto;border:0;background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 @media (min-width:700px){.a2hs{left:auto;right:20px;max-width:380px}}
+
+.rep{margin-top:10px}.rep a{color:inherit;text-decoration:underline;font-size:13px}

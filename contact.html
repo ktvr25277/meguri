@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700&display=swap"><title>ご意見・お問い合わせ | 造り手めぐり / Brewery Trail</title><meta name="description" content="情報の誤りの連絡、改善の要望、ご意見はこちらから。"><link rel="canonical" href="https://meguri.bloomsfun.com/contact.html"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><style>:root{--bg:#f3f5f9;--ink:#14213a;--sub:#566176;--line:#dce2ee;--surface:#fff;--hero:#12203a}@media (prefers-color-scheme:dark){:root{--bg:#0c1627;--ink:#eef2fa;--sub:#a5b1c8;--line:#27375a;--surface:#16243e}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.85 "Noto Sans JP",system-ui,sans-serif}header{background:var(--hero);color:#fff;padding:14px 18px}header a{color:#fff;font:400 19px/1 "Dela Gothic One","Noto Sans JP",sans-serif;text-decoration:none}main{max-width:720px;margin:0 auto;padding:26px 18px 60px}h1{font:400 clamp(24px,5vw,32px)/1.3 "Dela Gothic One","Noto Sans JP",sans-serif;margin:8px 0 18px}h2{font-size:18px;margin:30px 0 6px}p,li{color:var(--ink)}li{margin:4px 0}.sub{color:var(--sub)}a{color:inherit}body{line-break:strict;word-break:auto-phrase}p,li{text-wrap:pretty}label{display:block;font-weight:700;margin:18px 0 6px}select,textarea,input[type=text],input[type=email]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}textarea{min-height:150px;resize:vertical}button.go{margin-top:20px;font:700 16px inherit;font-family:inherit;padding:13px 28px;border:0;border-radius:999px;background:#ffa21f;color:#14213a;cursor:pointer}button.go[disabled]{opacity:.55}.hp{position:absolute;left:-9999px;height:0;overflow:hidden}.note{font-size:13px;color:var(--sub)}#msg{margin-top:16px;font-weight:700}#msg.err{color:#c0392b}#tgt{font-size:14px;color:var(--sub)}</style></head><body>
+<header><a href="./" id="home">造り手めぐり</a></header><main>
+<h1 id="h">ご意見・お問い合わせ</h1>
+<p id="lead">情報の誤り、改善してほしい点、ご意見をお送りください。すべてに返事はできませんが、すべて読みます。</p>
+<p id="tgt" hidden></p>
+<form id="f" novalidate>
+<label for="kind" id="lk">種類</label>
+<select id="kind"><option value="error"></option><option value="request"></option><option value="other"></option></select>
+<label for="body" id="lb">内容</label>
+<textarea id="body" maxlength="2000" required></textarea>
+<label for="contact" id="lc">返事がほしい場合のメールアドレス(任意)</label>
+<input type="email" id="contact" maxlength="200" autocomplete="email">
+<p class="note" id="nc">メールアドレスは、お返事のためだけに使います。入れなければ、お返事はできません。</p>
+<div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="go" id="send" type="submit">送る</button>
+<p id="msg" role="status"></p>
+</form>
+<p class="note" id="priv"></p>
+</main>
+<script>
+(function(){
+var L={
+ja:{h:'ご意見・お問い合わせ',lead:'情報の誤り、改善してほしい点、ご意見をお送りください。すべてに返事はできませんが、すべて読みます。',k:'種類',e:'情報の誤りを知らせる',r:'改善してほしいこと',o:'その他のご意見',b:'内容',c:'返事がほしい場合のメールアドレス(任意)',nc:'メールアドレスは、お返事のためだけに使います。入れなければ、お返事はできません。',s:'送る',sending:'送っています…',ok:'送りました。ありがとうございます。',fail:'送れませんでした。しばらくしてからもう一度お試しください。',short:'内容を、5文字以上で書いてください。',bad:'メールアドレスの形が正しくありません。',tg:'対象: ',home:'造り手めぐり',priv:'送られた内容は、運営者だけが読みます。ほかの人には表示されません。詳しくは、プライバシーポリシーをご覧ください。',pl:'プライバシーポリシー',wait:'続けて送るときは、少し間をあけてください。'},
+en:{h:'Feedback & contact',lead:'Tell us about wrong information, things you want improved, or any thoughts. We cannot reply to everything, but we read all of it.',k:'Type',e:'Report wrong information',r:'Request an improvement',o:'Other feedback',b:'Message',c:'Email address, if you want a reply (optional)',nc:'Your email is used only to reply. Without it, we cannot reply.',s:'Send',sending:'Sending…',ok:'Sent. Thank you.',fail:'Could not send. Please try again later.',short:'Please write at least 5 characters.',bad:'The email address looks wrong.',tg:'About: ',home:'Brewery Trail',priv:'Messages are read only by the operator and are not shown to others. See the privacy policy for details.',pl:'Privacy policy',wait:'Please wait a little before sending another.'},
+ko:{h:'의견·문의',lead:'잘못된 정보, 개선했으면 하는 점, 의견을 보내 주세요. 모두 답장드리지는 못하지만, 모두 읽습니다.',k:'종류',e:'잘못된 정보 알리기',r:'개선 요청',o:'기타 의견',b:'내용',c:'답장을 원하시면 이메일 주소(선택)',nc:'이메일 주소는 답장을 위해서만 사용합니다. 입력하지 않으면 답장할 수 없습니다.',s:'보내기',sending:'보내는 중…',ok:'보냈습니다. 감사합니다.',fail:'보내지 못했습니다. 잠시 후 다시 시도해 주세요.',short:'5자 이상 입력해 주세요.',bad:'이메일 주소 형식이 올바르지 않습니다.',tg:'대상: ',home:'造り手めぐり',priv:'보낸 내용은 운영자만 읽으며 다른 사람에게 표시되지 않습니다. 자세한 내용은 개인정보 처리방침을 확인해 주세요.',pl:'개인정보 처리방침',wait:'연속으로 보낼 때는 잠시 간격을 두어 주세요.'},
+zh:{h:'意見・聯絡',lead:'請告訴我們錯誤的資訊、希望改善的地方或任何意見。我們無法一一回覆，但每一則都會閱讀。',k:'類型',e:'回報錯誤資訊',r:'希望改善的地方',o:'其他意見',b:'內容',c:'若希望回覆，請留下電子郵件地址（選填）',nc:'電子郵件地址只用於回覆。若未填寫，我們無法回覆。',s:'送出',sending:'送出中…',ok:'已送出，謝謝您。',fail:'無法送出，請稍後再試。',short:'請至少寫 5 個字。',bad:'電子郵件地址格式不正確。',tg:'對象：',home:'造り手めぐり',priv:'送出的內容只有營運者會閱讀，不會顯示給其他人。詳情請見隱私權政策。',pl:'隱私權政策',wait:'連續送出時，請稍微間隔一下。'}
+};
+var lang='ja';try{lang=localStorage.getItem('bm_lang')||'';}catch(e){}
+if(!L[lang]){var nl=(navigator.language||'ja').toLowerCase();lang=/^ja/.test(nl)?'ja':/^ko/.test(nl)?'ko':/^zh/.test(nl)?'zh':'en';}
+var T=L[lang],$=function(i){return document.getElementById(i);};
+document.documentElement.lang={ja:'ja',en:'en',ko:'ko',zh:'zh-Hant'}[lang];
+document.title=T.h+' | 造り手めぐり / Brewery Trail';
+$('h').textContent=T.h;$('lead').textContent=T.lead;$('lk').textContent=T.k;$('lb').textContent=T.b;$('lc').textContent=T.c;$('nc').textContent=T.nc;$('send').textContent=T.s;$('home').textContent=T.home;
+var o=$('kind').options;o[0].text=T.e;o[1].text=T.r;o[2].text=T.o;
+var pa=document.createElement('a');pa.href=lang==='en'?'privacy-en.html':'privacy.html';pa.textContent=T.pl;$('priv').textContent=T.priv+' ';$('priv').appendChild(pa);
+var q=new URLSearchParams(location.search),tk=q.get('k')||'',tn=q.get('n')||'';
+if(tk&&tn){$('tgt').hidden=false;$('tgt').textContent=T.tg+tn.slice(0,80);}
+if(q.get('t')==='error')$('kind').value='error';
+var last=0;
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var m=$('msg');m.className='';m.textContent='';
+ if($('website').value)return; /* 迷惑な自動投稿よけ */
+ var body=$('body').value.trim(),em=$('contact').value.trim();
+ if(body.length<5){m.className='err';m.textContent=T.short;return;}
+ if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.className='err';m.textContent=T.bad;return;}
+ if(Date.now()-last<30000){m.className='err';m.textContent=T.wait;return;}
+ $('send').disabled=true;m.textContent=T.sending;
+ var row={kind:$('kind').value,body:body.slice(0,2000),contact:em||null,target:tk?(tk+' '+tn).slice(0,200):null,lang:lang,page:location.pathname.slice(0,100)};
+ fetch('https://surnaxsfkafqrdzduvgy.supabase.co/rest/v1/feedback',{method:'POST',headers:{apikey:'sb_publishable_J8hM6iSwJongExZ26vMPMg_KSRRPjZf',Authorization:'Bearer sb_publishable_J8hM6iSwJongExZ26vMPMg_KSRRPjZf','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)})
+ .then(function(r){if(!r.ok)throw new Error(r.status);last=Date.now();m.textContent=T.ok;$('body').value='';$('contact').value='';})
+ .catch(function(){m.className='err';m.textContent=T.fail;})
+ .then(function(){$('send').disabled=false;});
+});
+})();
+</script></body></html>

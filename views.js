@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213q';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213q';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213q';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213q';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213q';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213q';
+import { state, toggleFav, setVote } from './store.js?v=20261213r';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213r';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213r';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213r';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213r';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213r';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -116,7 +116,8 @@ export function footer() {
     h('p', {},
       h('a', { href: 'https://sakenowa.com', target: '_blank', rel: 'noopener' }, 'さけのわ'), ' / ',
       h('a', { href: 'about.html' }, t('link.about')), ' / ',
-      h('a', { href: 'privacy.html' }, t('link.privacy'))));
+      h('a', { href: 'privacy.html' }, t('link.privacy')), ' / ',
+      h('a', { href: 'contact.html' }, t('link.contact'))));
 }
 
 // ---- 画面: 探す(一覧) ----
@@ -191,6 +192,7 @@ function detail(ctx, d) {
     h('p', { class: 'sm' }, pick({ ja: o.text, en: o.text_en }).slice(0, 70) + '…'),
     h('button', { class: 'btn amber', onclick: () => ctx.actions.goTip(o.id) }, t('tip.see')))));
   root.append(h('div', { class: 'vote' }, h('b', {}, t('vote.q')), voteRow('m:' + d.k, ctx), h('p', { class: 'meta' }, t('vote.note'))));
+  root.append(h('p', { class: 'meta rep' }, h('a', { href: 'contact.html?t=error&k=' + encodeURIComponent(d.k) + '&n=' + encodeURIComponent(nameOf(d)), target: '_blank', rel: 'noopener' }, t('report.err'))));
   return root;
 }
 
