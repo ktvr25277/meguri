@@ -284,5 +284,138 @@
    "https://cincinbrewery.com/ja/pages/company"
   ],
   "ck": "2026-12-13"
+ },
+ {
+  "k": "s831",
+  "site": "https://store.yoro-sake.jp/",
+  "est": 1849,
+  "langs": [
+   "ja"
+  ],
+  "note": "笛吹川の水と山梨県産の酒米を使い、約200年の蔵で6代目杜氏が醸す。",
+  "note_en": "Sake brewed in a roughly 200-year-old kura with Fuefuki River water and Yamanashi rice.",
+  "src": [
+   "https://store.yoro-sake.jp/",
+   "https://store.yoro-sake.jp/about"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s1045",
+  "site": "https://www.tanizakura.co.jp/",
+  "est": 1848,
+  "langs": [
+   "ja"
+  ],
+  "note": "八ヶ岳南麓・大泉町の蔵。直営店があり、例年3月初めに蔵開きを行う。",
+  "note_en": "Brewery in Oizumi, Hokuto, with its own shop and an open-house each early March.",
+  "src": [
+   "https://www.tanizakura.co.jp/",
+   "https://www.tanizakura.co.jp/company/",
+   "https://www.tanizakura.co.jp/info/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s1052",
+  "site": "https://takenoishuzo.jp/",
+  "est": 1865,
+  "langs": [
+   "ja"
+  ],
+  "note": "八ヶ岳の伏流水と花酵母で醸す蔵。銘柄は青煌と武の井。",
+  "note_en": "Uses Yatsugatake underground water and flower yeasts; brands Seiko and Takenoi.",
+  "src": [
+   "https://takenoishuzo.jp/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s1107",
+  "site": "https://www.taikan-y.co.jp/",
+  "est": 1877,
+  "tour": "res",
+  "langs": [
+   "ja"
+  ],
+  "note": "甲府で創業し2007年に南アルプス市へ移転。地元米と南アルプスの水を重視。見学は予約制。",
+  "note_en": "Founded in Kofu, moved to Minami-Alps in 2007; visits by reservation.",
+  "src": [
+   "https://www.taikan-y.co.jp/",
+   "https://www.taikan-y.co.jp/about/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s1265",
+  "site": "https://www.kainokaiun.jp/",
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "富士河口湖町の蔵。清酒「甲斐の開運」を醸し、予約制の蔵見学と有料試飲がある。",
+  "note_en": "Kawaguchiko brewer of Kai no Kaiun; reservation-only tours, also offered in English.",
+  "src": [
+   "https://www.kainokaiun.jp/",
+   "https://www.kainokaiun.jp/concept.html",
+   "https://www.kainokaiun.jp/sakagurakengaku-Jap.html",
+   "https://www.kainokaiun.jp/en-sakagurakengaku.html"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "s382",
+  "site": "https://suien.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "安曇野の酒米と北アルプスの伏流水で「酔園」を醸す蔵。",
+  "note_en": "Azumino brewer of Suien sake, using local rice and Northern Alps underground water.",
+  "src": [
+   "https://suien.co.jp/",
+   "https://suien-sake.com/about/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|宇宙カンパニー（同）|うちゅうブルーイング",
+  "site": "https://uchubrewing.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "北杜市のクラフトビール醸造所。タップルームあり。サイトはリニューアル作業中。",
+  "note_en": "Craft brewery in Hokuto with a taproom; website under renewal.",
+  "src": [
+   "https://uchubrewing.com/"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|Nori's Beer|",
+  "site": "https://norisbeer.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "市川三郷町の醸造所。2023年に醸造免許を取得し、県産のゆずやぶどう、茶などを使う。",
+  "note_en": "Ichikawamisato microbrewery using Yamanashi yuzu, grapes and tea; licensed in 2023.",
+  "src": [
+   "https://norisbeer.com/",
+   "https://norisbeer.com/pages/story"
+  ],
+  "ck": "2026-12-13"
+ },
+ {
+  "k": "山梨|WOLVES BREWING|",
+  "site": "https://www.wolvesbrewing.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "丹波山村の雲取山登山口近くにあるタップルーム併設の醸造所。",
+  "note_en": "Brewery and taproom in Tabayama village, near a Mt. Kumotori trailhead.",
+  "src": [
+   "https://www.wolvesbrewing.com/"
+  ],
+  "ck": "2026-12-13"
  }
 ]
