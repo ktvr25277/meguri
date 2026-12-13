@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213i';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213i';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213i';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213i';
-import { MapView } from './map.js?v=20261213i';
-import { initAuth, openAccount } from './auth.js?v=20261213i';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213i';
-import { initTaste } from './taste.js?v=20261213i';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213j';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213j';
+import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213j';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213j';
+import { MapView } from './map.js?v=20261213j';
+import { initAuth, openAccount } from './auth.js?v=20261213j';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213j';
+import { initTaste } from './taste.js?v=20261213j';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -89,10 +89,7 @@ function renderTop() {
   $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
   $('cta-go').textContent = t('hero.go'); $('cta-near').textContent = t('hero.near');
-  const sel = $('pref'); sel.innerHTML = '';
-  sel.add(new Option(t('hero.pref'), '__'));
-  PREFS.forEach(([j]) => sel.add(new Option(prefName(j), j)));
-  sel.value = state.pref || '__';
+  $('cta-pref').textContent = t('hero.pref');
   ['explore', 'recent', 'popular', 'taste', 'tips', 'favs'].forEach(id => {
     $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
     const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
@@ -135,48 +132,43 @@ function computeScope() {
     data.items.forEach(d => { if (d.la == null) return; const k = km(u.lat, u.lon, d.la, d.lo); if (k < NEAR_KM) ps.add(d.p); if (k < bd) { bd = k; best = d; } });
     if (!ps.size && best) ps.add(best.p);
     scopeLabelText = t('scope.near') + '(' + [...ps].slice(0, 4).map(prefName).join(state.lang === 'ja' ? '・' : ', ') + (ps.size > 4 ? '…' : '') + ')';
-    setScope(ps, scopeLabelText); return;
+    scopeSetCache = ps; setScope(ps, scopeLabelText); return;
   }
-  if (state.pref) { scopeLabelText = prefName(state.pref); setScope(new Set([state.pref]), scopeLabelText); return; }
-  scopeLabelText = ''; setScope(null, '');
+  if (state.pref) { scopeLabelText = prefName(state.pref); scopeSetCache = new Set([state.pref]); setScope(scopeSetCache, scopeLabelText); return; }
+  scopeLabelText = ''; scopeSetCache = null; setScope(null, '');
 }
-let scopeLabelText = '';
+let scopeLabelText = '', scopeSetCache = null;
+const SCOPE_SET = () => scopeSetCache;
 const scoped = id => ['recent', 'popular', 'taste', 'tips'].includes(id);
 function scopeTitle(id) { const base = t('bn.' + id); if (!scopeLabelText || !scoped(id)) return base; const lab = state.user ? t('scope.near') : scopeLabelText; return state.lang === 'ja' ? lab + 'の' + base : base + ' · ' + lab; }
 function renderTypeBar() {
   computeScope();
-  const box = $('typebar'); if (!box) return;
   ['recent', 'popular', 'taste', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
-  box.replaceChildren(...(scopeLabelText ? [h('span', { class: 'scope' }, t('scope.now', { p: scopeLabelText })), h('button', { class: 'chip', onclick: () => actions.pickPref(null) }, t('scope.all'))] : []), h('span', { class: 'tb-l' }, t('typebar.l')));
-  TYPES.forEach(ty => box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
-    const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
-    if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
-    shown = 12; set({ types: on_ });
-  } }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja))));
 }
 // ビール専用の区画はビールが、日本酒専用の区画は日本酒が選ばれているときだけ出す
 function applyTypeVisibility() {
   const b = !!state.types.beer, s = !!state.types.sake;
   
-  const tb = $('typebar'); if (tb) tb.hidden = !data;
 }
 function renderChips() {
-  const box = $('chips'); box.innerHTML = '';
-  TYPES.forEach(ty => {
-    const n = data ? data.items.filter(d => d.t === ty.t && d.la != null).length : 0;
-    box.append(h('button', {
-      class: 'chip', 'aria-pressed': String(!!state.types[ty.id]),
-      onclick: () => {
-        const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
-        if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
-        shown = 12; set({ types: on_ });
-      },
-    }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, ty.t === 's' && data ? n + ' / ' + data.items.filter(d => d.t === 's').length.toLocaleString() : String(n)) : null));
-  });
+  const box = $('placebar'); if (!box) return; box.hidden = !data; box.replaceChildren();
+  const sel = h('select', { id: 'placesel', class: 'chip prefsel', 'aria-label': t('place.label'), onchange: e => {
+    const v = e.target.value; if (v === '__near') return; actions.pickPref(v === '__' ? null : v);
+  } }, h('option', { value: '__' }, t('chip.all')), state.user ? h('option', { value: '__near' }, t('scope.near.km', { km: NEAR_KM })) : null, PREFS.map(([j]) => h('option', { value: j }, prefName(j))));
+  sel.value = state.user ? '__near' : (state.pref || '__');
+  box.append(h('span', { class: 'pb-l' }, '📍'), sel);
   if (FEATURES.geolocate) box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.user), onclick: () => (state.user ? actions.pickPref(null) : actions.locate()) },
     icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 16, 2), t('locate')));
-  { const sel = h('select', { class: 'chip prefsel', 'aria-label': t('hero.pref'), onchange: e => { const v = e.target.value; if (v === '__') actions.pickPref(null); else { actions.pickPref(v); goMap(); } } }, h('option', { value: '__' }, t('chip.all')), PREFS.map(([j]) => h('option', { value: j }, prefName(j))));
-    sel.value = state.pref && !state.user ? state.pref : '__'; box.append(sel); }
+  if (scopeLabelText) box.append(h('button', { class: 'chip clr', onclick: () => actions.pickPref(null) }, '× ' + t('scope.all')));
+  box.append(h('span', { class: 'pb-sep' }));
+  TYPES.forEach(ty => {
+    const n = data ? data.items.filter(d => d.t === ty.t && (!SCOPE_SET() || SCOPE_SET().has(d.p))).length : 0;
+    box.append(h('button', { class: 'chip', 'aria-pressed': String(!!state.types[ty.id]), onclick: () => {
+      const on_ = { ...state.types, [ty.id]: !state.types[ty.id] };
+      if (!Object.values(on_).some(Boolean)) TYPES.forEach(o => (on_[o.id] = true));
+      shown = 12; set({ types: on_ });
+    } }, (() => { const e = h('i', { class: 'dot ' + ty.sprite }); e.innerHTML = iconSvg(ty.t, 15); return e; })(), h('span', {}, ty.label[state.lang] || ty.label.ja), n ? h('em', {}, n.toLocaleString()) : null));
+  });
 }
 let panelQ = 0;
 let savedView = null;
@@ -200,7 +192,7 @@ on(keys => {
   if (!data) return;
   const has = k => keys.includes(k);
   if (has('types')) { renderTypeBar(); applyTypeVisibility(); renderChips(); renderSections(); }
-  if (has('pref') || has('user')) { renderTypeBar(); renderSections(); }
+  if (has('pref') || has('user')) { renderTypeBar(); renderSections(); renderChips(); }
   if (has('types') || has('pref')) {
     updateMap();
     if (has('pref')) {
@@ -265,7 +257,7 @@ async function start() {
     onCluster(items) { map.fitItems(items); },
     onMove() { if (!state.sel) { shown = 12; clearTimeout(mv); mv = setTimeout(() => schedulePanel(false), 120); } },
   });
-  $('pref').onchange = e => { if (e.target.value === '__') return; shown = 12; set({ pref: e.target.value, sel: null }); goMap(); };
+  $('cta-pref').onclick = () => { const s = document.getElementById('placesel'); goMap(); setTimeout(() => { if (s) { s.focus(); try { s.showPicker(); } catch (e) { /* 一部のブラウザでは開かない */ } } }, 500); };
   $('langbtn').onclick = () => setLang(LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length]);
   $('cta-near').onclick = () => actions.locate();
   $('cta-go').onclick = e => { e.preventDefault(); goMap(); };

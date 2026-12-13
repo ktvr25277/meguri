@@ -1,5 +1,5 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261213i';
+import { state } from './store.js?v=20261213j';
 
 export const LANGS = ['ja', 'en'];
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
@@ -11,7 +11,7 @@ const D = {
     'tagline': '旅先で、｜いちばん近い｜造り手へ。',
     'tagline.sub': 'クラフトビールと日本酒。｜造っている場所で味わう、｜日本のお酒の地図です。',
     'tab.explore': '探す', 'tab.popular': '人気', 'tab.tips': '豆知識', 'tab.favs': 'お気に入り',
-    'hero.pref': '都道府県から探す', 'hero.go': '地図で探す', 'hero.near': '現在地の近くを探す', 'hero.stats': 'ビールの醸造所 {b}軒｜日本酒の蔵 {s}か所｜(うち地図に出せる蔵 {m})',
+    'hero.pref': '県から探す', 'hero.go': '地図で探す', 'hero.near': '現在地の近くを探す', 'hero.stats': 'ビールの醸造所 {b}軒｜日本酒の蔵 {s}か所｜(うち地図に出せる蔵 {m})',
     'bn.explore': '近くの造り手', 'bn.explore.d': '旅先で、｜いちばん近い｜醸造所・酒蔵が｜分かる', 'bn.popular': '人気', 'bn.popular.d': 'いま人気の｜日本酒とビール',
     'bn.tips': '作品の豆知識', 'bn.tips.d': 'アニメ・映画に｜出てきた｜お酒の話', 'bn.favs': 'お気に入り', 'bn.favs.d': '☆で集めて、｜味の近い｜お酒も見つかる', 'map.title': '造り手マップ', 'totop': 'ページの上へ',
     'pref.all': '全国', 'locate': '現在地', 'locate.fail': '現在地を取得できませんでした。端末の位置情報の許可を確認してください。',
@@ -58,7 +58,7 @@ const D = {
     'bn.beerrank': '人気のビール', 'sub.beerrank': 'みんなの投票で決まる、醸造所ランキング', 'brank.votes': 'みんなの「好き」の多い順', 'brank.rank': '位', 'brank.like': '好き {n}票(全{a}票)', 'brank.empty': '投票が3票以上集まった醸造所から、ここに並びます。醸造所の詳細で「好き・まあまあ・合わない」を押してください。', 'brank.seed': 'はじめの目安: 受賞歴のある醸造所', 'brank.aw': '受賞 {n}回', 'brank.src': '{e}', 'brank.seed.note': '投票が集まるまでの目安です。みんなの投票ではありません。受賞は公開された大会結果をもとにしています。',
     'doc.title': '造り手めぐり Brewery Trail | 日本のクラフトビール・日本酒の造り手マップ', 'typebar.l': '表示するお酒', 'aw.title': '国際大会の受賞 {n}回', 'aw.src': '出典(公式の受賞結果):',
     'ssr.h': '日本のクラフトビール醸造所と日本酒の蔵を探せるサイト', 'ssr.p1': '造り手めぐりは、旅先で「いちばん近い、お酒の造り手」を見つけるためのサイトです。現在、クラフトビールの醸造所{b}軒と、日本酒の蔵{s}軒を載せています。地図で探せるほか、都道府県ごとに、醸造所の住所・開業年・公式サイトと、日本酒の蔵の代表銘柄、日本酒の味の傾向をまとめた一覧ページがあります。', 'ssr.p2': 'データは、きた産業株式会社の「クラフトビール全国醸造所リスト」とさけのわのデータをもとにしています。', 'ssr.about': 'サイトについて・データの出典', 'ssr.pref': '都道府県から探す',
-    'scope.now': '表示中: {p}', 'scope.all': '全国に戻す', 'scope.near': '現在地周辺', 'chip.all': '全国(県を選ぶ)', 'scope.none': '{p}では、まだ表示できるものがありません。', 'pop.pref.note': '数字は、全国での順位です。', 'pop.pref.none': '{p}には、今月の全国30位以内の銘柄がありません。代わりに、{p}の日本酒を紹介します。',
+    'scope.now': '表示中: {p}', 'scope.all': '全国に戻す', 'scope.near': '現在地周辺', 'chip.all': '全国(県を選ぶ)', 'scope.near.km': '現在地周辺({km}km)', 'place.label': '場所を選ぶ', 'scope.none': '{p}では、まだ表示できるものがありません。', 'pop.pref.note': '数字は、全国での順位です。', 'pop.pref.none': '{p}には、今月の全国30位以内の銘柄がありません。代わりに、{p}の日本酒を紹介します。',
     'pop.sub.beer': 'ビール(みんなの投票)', 'pop.sub.sake': '日本酒(さけのわのランキング)', 'recent.nosake': '日本酒の新着は、まだ用意できていません。ビールの新しい醸造所は、「ビール」を選ぶと出ます。', 'taste.nobeer': 'ビールの味のデータは、まだ用意できていません。味で選べるのは日本酒です。「日本酒」を選んでください。',
     'link.about': 'サイトについて・データの出典', 'link.privacy': 'プライバシーポリシー', 'err': 'データを読み込めませんでした。',
     'dist': '{km} km', 'near': '現在地から',
@@ -115,7 +115,7 @@ const D = {
     'bn.beerrank': 'Popular beer', 'sub.beerrank': 'Brewery ranking by everyone\'s votes', 'brank.votes': 'Most liked by visitors', 'brank.rank': '', 'brank.like': '{n} of {a} voted Like', 'brank.empty': 'Breweries with 3 or more votes will appear here. Vote on a brewery page.', 'brank.seed': 'To start: award-winning breweries', 'brank.aw': '{n} awards', 'brank.src': '{e}', 'brank.seed.note': 'A guide until votes come in. These are not visitor votes. Awards come from published competition results.',
     'doc.title': 'Brewery Trail (造り手めぐり) | Japan craft beer & sake maker map', 'typebar.l': 'Show', 'aw.title': 'International competition awards: {n}', 'aw.src': 'Sources (official results):',
     'ssr.h': 'Find craft breweries and sake breweries across Japan', 'ssr.p1': 'Brewery Trail helps you find the closest maker of Japanese drinks while you travel. It currently lists {b} craft breweries and {s} sake breweries. Besides the map, each prefecture has a list page with brewery addresses, opening years and official sites, plus sake brands and flavor tendencies.', 'ssr.p2': 'Data comes from the Kita Sangyo craft brewery list and the Sakenowa open data.', 'ssr.about': 'About this site and data sources', 'ssr.pref': 'Browse by prefecture',
-    'scope.now': 'Showing: {p}', 'scope.all': 'Show all Japan', 'scope.near': 'Near you', 'chip.all': 'All Japan (pick prefecture)', 'scope.none': 'Nothing to show for {p} yet.', 'pop.pref.note': 'Numbers are national ranks.', 'pop.pref.none': 'No {p} brand is in this month\'s national top 30. Here are some sake from {p} instead.',
+    'scope.now': 'Showing: {p}', 'scope.all': 'Show all Japan', 'scope.near': 'Near you', 'chip.all': 'All Japan (pick a prefecture)', 'scope.near.km': 'Near you ({km} km)', 'place.label': 'Choose a place', 'scope.none': 'Nothing to show for {p} yet.', 'pop.pref.note': 'Numbers are national ranks.', 'pop.pref.none': 'No {p} brand is in this month\'s national top 30. Here are some sake from {p} instead.',
     'pop.sub.beer': 'Beer (visitor votes)', 'pop.sub.sake': 'Sake (Sakenowa ranking)', 'recent.nosake': 'New sake breweries are not available yet. Choose Beer to see new breweries.', 'taste.nobeer': 'Beer flavor data is not available yet. Choose Sake to pick by taste.',
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
@@ -126,7 +126,7 @@ export function t(k, v) {
   let s = (D[state.lang] || D.ja)[k];
   if (s === undefined) s = D.ja[k];
   if (s === undefined) return k;
-  if (v && typeof s === 'string') for (const a in v) s = s.replace('{' + a + '}', v[a]);
+  if (v && typeof s === 'string') for (const a in v) s = s.split('{' + a + '}').join(v[a]);
   return s;
 }
 export const prefName = p => (state.lang === 'ja' ? p : PEN[p] || p);

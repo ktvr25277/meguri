@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312203a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffa21f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261213i">
+<link rel="stylesheet" href="style.css?v=20261213j">
 <script src="leaflet.js"></script>
 <script src="leaflet.markercluster.js"></script>
 <link rel="alternate" type="application/atom+xml" title="更新履歴" href="/feed.xml">
@@ -29,17 +29,17 @@
   <div class="herocard ph" id="herocard"><div class="in">
     <h1 id="h1"></h1>
     <p id="hsub"></p>
-    <div class="ctas"><a class="cta" id="cta-go" href="#sec-explore"></a><button class="cta ghost" id="cta-near"></button></div>
+    <div class="ctas"><a class="cta" id="cta-go" href="#sec-explore"></a><button class="cta ghost" id="cta-near"></button><button class="cta ghost" id="cta-pref"></button></div>
   </div></div>
-  <div class="row2"><select id="pref" aria-label="都道府県"></select><p class="stats" id="stats"></p></div>
+  <div class="row2"><p class="stats" id="stats"></p></div>
 </div></section>
 
 <div class="wrap"><section class="newsbar" id="newsbar" hidden aria-label="新着"></section></div>
 <div class="wrap"><nav class="banners" id="banners" aria-label="機能"></nav></div>
 
+<div class="placebar" id="placebar" role="group" aria-label="場所とお酒の種類"></div>
 <section class="sec" id="sec-explore"><div class="wrap">
   <div class="sechead"><span class="sh-ico" id="i-explore"></span><div><h2 class="st" id="t-explore"></h2><p class="sh-sub" id="u-explore"></p></div></div>
-  <div class="chips" id="chips"></div>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="qres"><ul id="qres" class="qres" hidden></ul></div>
   <div class="legend" id="legend"></div>
   <div class="mapwrap">
@@ -52,7 +52,6 @@
   </div>
 </div></section>
 
-<div class="wrap"><div class="typebar" id="typebar" hidden></div></div>
 <section class="sec" id="sec-recent"><div class="wrap vwrap"><div class="sechead"><span class="sh-ico" id="i-recent"></span><div><h2 class="st" id="t-recent"></h2><p class="sh-sub" id="u-recent"></p></div></div><div id="v-recent"></div></div></section>
 <section class="sec" id="sec-popular"><div class="wrap vwrap"><div class="sechead"><span class="sh-ico" id="i-popular"></span><div><h2 class="st" id="t-popular"></h2><p class="sh-sub" id="u-popular"></p></div></div><div id="v-popular"></div></div></section>
 <section class="sec" id="sec-taste"><div class="wrap vwrap"><div class="sechead"><span class="sh-ico" id="i-taste"></span><div><h2 class="st" id="t-taste"></h2><p class="sh-sub" id="u-taste"></p></div></div><div id="v-taste"></div></div></section>
@@ -71,6 +70,6 @@
 <footer class="foot-wrap"><div class="wrap vwrap" id="foot"></div></footer>
 <div class="toast" id="toast" hidden role="status"></div>
 <noscript><p style="padding:20px">このサイトの表示には、JavaScriptが必要です。 / JavaScript is required.</p></noscript>
-<script type="module" src="app.js?v=20261213i"></script>
+<script type="module" src="app.js?v=20261213j"></script>
 </body>
 </html>
