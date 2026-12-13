@@ -1,19 +1,19 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213j';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213j';
-import { t, PREFS, prefName, LANGS } from './i18n.js?v=20261213j';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213j';
-import { MapView } from './map.js?v=20261213j';
-import { initAuth, openAccount } from './auth.js?v=20261213j';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213j';
-import { initTaste } from './taste.js?v=20261213j';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213l';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213l';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, HTML_LANG } from './i18n.js?v=20261213l';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213l';
+import { MapView } from './map.js?v=20261213l';
+import { initAuth, openAccount } from './auth.js?v=20261213l';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213l';
+import { initTaste } from './taste.js?v=20261213l';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
 const icon = (inner, size = 24, sw = 1.9) => { const e = document.createElement('span'); e.className = 'ico'; e.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; return e; };
 
 const img = (p, w) => h('img', { src: p.u + w, srcset: [480, 800, 1200, 1800].map(x => p.u + x + ' ' + x + 'w').join(','), sizes: '(min-width:1120px) 1120px, 100vw', alt: p.alt, loading: 'lazy', decoding: 'async' });
-const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, 'イメージ写真 Photo: ' + p.by + ' / Unsplash');
+const credit = p => h('a', { class: 'cr', href: p.page, target: '_blank', rel: 'noopener noreferrer' }, (state.lang === 'ja' ? 'イメージ写真 ' : '') + 'Photo: ' + p.by + ' / Unsplash');
 let mv = 0, data = null, map = null, shown = 12, popN = 6, pushed = false;   // pushed: 選ぶときに履歴を1つ足したか
 
 // ---- 画面から呼ぶ操作 ----
@@ -74,29 +74,30 @@ const updateMap = () => map.setItems(visible().filter(d => d.la != null));
 // ---- 見た目の組み立て ----
 // 地図の枠をちょうど見える位置へ(ページ内を滑らかに移動)
 function goMap() { const el = isDesk() ? $('sec-explore') : $('stage'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+const CJK = () => state.lang === 'ja' || state.lang === 'zh';
 function renderSummary() {
   const sec = $('about-site'); if (!sec) return;
   if (!sec.dataset.ja) sec.dataset.ja = sec.innerHTML;
   if (state.lang === 'ja') { sec.innerHTML = sec.dataset.ja; return; }
   const lis = [...sec.querySelectorAll('li a')].map(a => a.getAttribute('href')), b = data ? data.items.filter(d => d.t === 'b').length : 870, s = data ? data.items.filter(d => d.t === 's').length : 1746;
   sec.replaceChildren(h('h2', { id: 'ssr-h' }, t('ssr.h')), h('p', {}, t('ssr.p1', { b: b.toLocaleString(), s: s.toLocaleString() })), h('p', {}, t('ssr.p2'), ' ', h('a', { href: 'about.html' }, t('ssr.about'))),
-    h('h3', { style: 'font-size:15px;margin:14px 0 4px' }, t('ssr.pref')), h('ul', {}, lis.map((href, i) => h('li', {}, h('a', { href }, PREFS[i] ? PREFS[i][1] : href)))));
+    h('h3', { style: 'font-size:15px;margin:14px 0 4px' }, t('ssr.pref')), h('ul', {}, lis.map((href, i) => h('li', {}, h('a', { href }, PREFS[i] ? (state.lang === 'en' ? PREFS[i][1] : prefName(PREFS[i][0])) : href)))));
 }
 function renderTop() {
   $('age').textContent = t('age');
   document.title = t('doc.title'); renderSummary();
   $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
-  $('langbtn').textContent = state.lang === 'ja' ? 'EN' : '日本語';
+  { const ls = $('langbtn'); if (!ls.options.length) LANGS.forEach(l => ls.add(new Option(LANG_NAMES[l], l))); ls.value = state.lang; }
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
   $('cta-go').textContent = t('hero.go'); $('cta-near').textContent = t('hero.near');
   $('cta-pref').textContent = t('hero.pref');
   ['explore', 'recent', 'popular', 'taste', 'tips', 'favs'].forEach(id => {
     $('t-' + id).textContent = id === 'explore' ? t('map.title') : t('bn.' + id);
     const tab = TABS.find(x => x.id === id); if (tab) $('i-' + id).replaceChildren(icon(tab.icon, 24)); else $('i-' + id).replaceChildren(icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 24));
-    const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (state.lang === 'ja' ? '年' : '-') + data.rank.ym.slice(4, 6) + (state.lang === 'ja' ? '月' : '') : '';
+    const ym = data && data.rank ? data.rank.ym.slice(0, 4) + (CJK() ? '年' : state.lang === 'ko' ? '년 ' : '-') + data.rank.ym.slice(4, 6) + (CJK() ? '月' : state.lang === 'ko' ? '월' : '') : '';
     $('u-' + id).textContent = t('sub.' + id, { ym });
   });
-  document.documentElement.lang = state.lang;
+  document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
   if (data) {
     const c = ty => data.items.filter(d => d.t === ty).length;
     $('stats').replaceChildren(phr(t('hero.stats', { b: c('b').toLocaleString(), s: c('s').toLocaleString(), m: data.items.filter(d => d.t === 's' && d.la != null).length }), ' '));
@@ -131,7 +132,7 @@ function computeScope() {
     const ps = new Set(); let best = null, bd = 1e9;
     data.items.forEach(d => { if (d.la == null) return; const k = km(u.lat, u.lon, d.la, d.lo); if (k < NEAR_KM) ps.add(d.p); if (k < bd) { bd = k; best = d; } });
     if (!ps.size && best) ps.add(best.p);
-    scopeLabelText = t('scope.near') + '(' + [...ps].slice(0, 4).map(prefName).join(state.lang === 'ja' ? '・' : ', ') + (ps.size > 4 ? '…' : '') + ')';
+    scopeLabelText = t('scope.near') + '(' + [...ps].slice(0, 4).map(prefName).join(state.lang === 'ja' || state.lang === 'zh' ? '・' : ', ') + (ps.size > 4 ? '…' : '') + ')';
     scopeSetCache = ps; setScope(ps, scopeLabelText); return;
   }
   if (state.pref) { scopeLabelText = prefName(state.pref); scopeSetCache = new Set([state.pref]); setScope(scopeSetCache, scopeLabelText); return; }
@@ -140,7 +141,7 @@ function computeScope() {
 let scopeLabelText = '', scopeSetCache = null;
 const SCOPE_SET = () => scopeSetCache;
 const scoped = id => ['recent', 'popular', 'taste', 'tips'].includes(id);
-function scopeTitle(id) { const base = t('bn.' + id); if (!scopeLabelText || !scoped(id)) return base; const lab = state.user ? t('scope.near') : scopeLabelText; return state.lang === 'ja' ? lab + 'の' + base : base + ' · ' + lab; }
+function scopeTitle(id) { const base = t('bn.' + id); if (!scopeLabelText || !scoped(id)) return base; const lab = state.user ? t('scope.near') : scopeLabelText; return state.lang === 'ja' ? lab + 'の' + base : state.lang === 'zh' ? lab + '的' + base : state.lang === 'ko' ? lab + ' ' + base : base + ' · ' + lab; }
 function renderTypeBar() {
   computeScope();
   ['recent', 'popular', 'taste', 'tips'].forEach(id => { const el = $('t-' + id); if (el) el.textContent = scopeTitle(id); });
@@ -258,7 +259,7 @@ async function start() {
     onMove() { if (!state.sel) { shown = 12; clearTimeout(mv); mv = setTimeout(() => schedulePanel(false), 120); } },
   });
   $('cta-pref').onclick = () => { const s = document.getElementById('placesel'); goMap(); setTimeout(() => { if (s) { s.focus(); try { s.showPicker(); } catch (e) { /* 一部のブラウザでは開かない */ } } }, 500); };
-  $('langbtn').onclick = () => setLang(LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length]);
+  $('langbtn').onchange = e => setLang(e.target.value);
   $('cta-near').onclick = () => actions.locate();
   $('cta-go').onclick = e => { e.preventDefault(); goMap(); };
   $('zin').onclick = () => map.zoomCenter(0.55);

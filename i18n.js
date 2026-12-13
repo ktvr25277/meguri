@@ -1,7 +1,9 @@
 // 文言。新しい言語は D に足し、LANGS に入れます。
-import { state } from './store.js?v=20261213j';
+import { state } from './store.js?v=20261213l';
 
-export const LANGS = ['ja', 'en'];
+export const LANGS = ['ja', 'en', 'ko', 'zh'];
+export const LANG_NAMES = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文' };
+export const HTML_LANG = { ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hant' };
 export const PREFS = [["北海道","Hokkaido"],["青森","Aomori"],["岩手","Iwate"],["宮城","Miyagi"],["秋田","Akita"],["山形","Yamagata"],["福島","Fukushima"],["茨城","Ibaraki"],["栃木","Tochigi"],["群馬","Gunma"],["埼玉","Saitama"],["千葉","Chiba"],["東京","Tokyo"],["神奈川","Kanagawa"],["新潟","Niigata"],["富山","Toyama"],["石川","Ishikawa"],["福井","Fukui"],["山梨","Yamanashi"],["長野","Nagano"],["岐阜","Gifu"],["静岡","Shizuoka"],["愛知","Aichi"],["三重","Mie"],["滋賀","Shiga"],["京都","Kyoto"],["大阪","Osaka"],["兵庫","Hyogo"],["奈良","Nara"],["和歌山","Wakayama"],["鳥取","Tottori"],["島根","Shimane"],["岡山","Okayama"],["広島","Hiroshima"],["山口","Yamaguchi"],["徳島","Tokushima"],["香川","Kagawa"],["愛媛","Ehime"],["高知","Kochi"],["福岡","Fukuoka"],["佐賀","Saga"],["長崎","Nagasaki"],["熊本","Kumamoto"],["大分","Oita"],["宮崎","Miyazaki"],["鹿児島","Kagoshima"],["沖縄","Okinawa"]];
 const PEN = Object.fromEntries(PREFS);
 
@@ -120,14 +122,131 @@ const D = {
     'link.about': 'About · Data sources', 'link.privacy': 'Privacy policy', 'err': 'Could not load the data.',
     'dist': '{km} km', 'near': 'From you',
   },
+  ko: {
+    'app.title': '造り手めぐり', 'beta': '베타',
+    'tagline': '여행지에서, 가장 가까운 양조장으로.',
+    'tagline.sub': '수제 맥주와 사케. 만드는 곳에서 맛보는, 일본 술 지도입니다.',
+    'tab.explore': '찾기', 'tab.popular': '인기', 'tab.tips': '이야기', 'tab.favs': '즐겨찾기',
+    'hero.pref': '현에서 찾기', 'hero.go': '지도로 찾기', 'hero.near': '내 주변 양조장 찾기', 'hero.stats': '맥주 양조장 {b}곳 · 사케 양조장 {s}곳 (지도 표시 {m}곳)',
+    'bn.explore': '가까운 양조장', 'bn.explore.d': '여행지에서 가장 가까운 양조장을 찾아요', 'bn.popular': '인기', 'bn.popular.d': '지금 인기 있는 사케와 맥주',
+    'bn.tips': '작품 속 술 이야기', 'bn.tips.d': '애니메이션·영화에 나온 술 이야기', 'bn.favs': '즐겨찾기', 'bn.favs.d': '☆로 모으면 취향이 비슷한 술도 찾아요', 'map.title': '양조장 지도', 'totop': '맨 위로',
+    'pref.all': '전국', 'locate': '현재 위치', 'locate.fail': '현재 위치를 가져오지 못했습니다. 기기의 위치 정보 권한을 확인해 주세요.',
+    'zoom.in': '확대', 'zoom.out': '축소',
+    'here.title': '지도에 보이는 양조장', 'here.count': '{n}곳', 'here.lead': '지도 위 동그라미 숫자를 모두 더한 수입니다. 지도 중심에서 가까운 순으로 나열됩니다.',
+    'legend.b': '맥주 양조장', 'legend.s': '사케 양조장', 'legend.c': '짙은 원 = 묶음 (누르면 확대)', 'legend.t': '지도 보는 법', 'tip.has': '이야기 있음', 'login.btn': '로그인', 'login.google': 'Google로 계속하기', 'login.or': '또는 이메일로 로그인', 'login.me': '계정', 'login.title': '로그인 / 가입', 'login.why': '로그인하면 ☆와 투표가 다른 기기에도 남고, 모두의 투표 수에 집계됩니다.', 'login.how': '이메일 주소를 입력하면 로그인 링크를 보내 드립니다. 비밀번호는 필요 없습니다.', 'login.email': '이메일 주소', 'login.send': '로그인 링크 보내기', 'login.sending': '보내는 중…', 'login.sent': '{e}(으)로 링크를 보냈습니다. 메일을 열어 링크를 눌러 주세요. (오지 않으면 스팸함도 확인하세요)', 'login.fail': '보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'login.bad': '이메일 주소 형식이 올바르지 않습니다.', 'login.note': '이메일 주소는 로그인 확인에만 사용합니다.', 'login.in': '로그인됨', 'login.synced': '☆와 투표가 이 계정에 저장됩니다.', 'login.logout': '로그아웃', 'login.ok': '로그인했습니다. ☆와 투표를 합쳤습니다.', 'login.out': '로그아웃했습니다.', 'login.err': '로그인하지 못했습니다. 다시 시도해 주세요.', 'guide.1': '가고 싶은 곳에 ☆', 'guide.1.d': '지도, 목록, 상세 화면의 ☆를 누르면 여기에 모입니다.', 'guide.2': '여행 전에 다시 보기', 'guide.2.d': '여행지별 "가고 싶은 곳 목록"으로 나중에 한눈에 볼 수 있습니다.', 'guide.3': '취향이 비슷한 술도', 'guide.3.d': '☆를 많이 누를수록 맛이 가까운 양조장이 아래에 나옵니다.',
+    'here.empty': '이 범위에는 아직 양조장이 없습니다. 지도를 움직여 보세요.',
+    'more': '더 보기', 'back': '목록으로', 'close': '닫기',
+    'age': '일본에서는 20세 이상만 술을 마실 수 있습니다. 음주 운전은 절대 안 됩니다.', 'unloc.title': '주소 미확인으로 지도에 표시하지 못한 양조장', 'unloc.hint': '현을 선택하면 여기에 이름이 나옵니다.',
+    'type.beer': '맥주', 'type.sake': '사케',
+    'fav.add': '☆ 즐겨찾기', 'fav.on': '★ 저장됨', 'site': '홈페이지', 'gmap': '구글 지도', 'share': '공유',
+    'share.copied': '링크를 복사했습니다.',
+    'tour': '견학', 'lang': '지원 언어', 'tbd': '조사 중', 'open': '개업', 'brands': '대표 브랜드', 'loc.est': '위치는 이름을 바탕으로 추정한 대략적인 값입니다', 'check': '견학 가능 여부와 지원 언어는 방문 전에 공식 사이트에서 확인해 주세요.', 'drive': '운전하실 분은 마시지 마세요. 전철이나 택시를 이용해 주세요.', 'fav.aria': '{n} 즐겨찾기에 추가', 'zoomhint': '지도를 확대하거나 현을 선택하면 가까운 순으로 나열됩니다. 지금은 북쪽에서 남쪽 순입니다.', 'pop.more': '더 보기', 'pop.beer.note': '맥주 인기 순위는 투표가 모이면 표시됩니다.',
+    'vote.q': '이곳의 술은 어땠나요?', 'vote.q2': '이 브랜드는 어땠나요?', 'vote.1': '좋아요', 'vote.2': '보통이에요', 'vote.3': '취향이 아니에요',
+    'vote.note': '투표는 이 브라우저에 저장됩니다.', 'voted': '투표했습니다.',
+    'pop.title': '인기 사케', 'pop.lead': '사케 리뷰 사이트 "사케노와"에서 {ym}에 인기가 있었던 브랜드입니다.', 'pop.beer': '맥주 순위는 투표가 충분히 모이면 표시됩니다.', 'pop.seemap': '양조장을 지도에서 보기',
+    'tips.title': '작품에 나온 술', 'tips.lead': '애니메이션·영화·드라마 등에 등장한 술과 그 양조장입니다. 출처를 확인한 것만 싣고 있습니다.',
+    'tips.none': '출처를 확인한 이야기부터 차례로 추가하겠습니다.', 'tips.drink': '등장한 술', 'tips.src': '출처', 'tips.date': '확인일',
+    'favs.title': '나의 즐겨찾기', 'favs.lead': '☆를 누르면 여기에 모입니다.', 'favs.none': '아직 즐겨찾기가 없습니다.',
+    'sim.title': '맛이 비슷한 사케', 'sim.lead': '취향이 비슷한 사람들이 좋아한 술은 투표가 모이면 표시됩니다. 그때까지는 즐겨찾기한 양조장과 맛이 가까운 사케를 보여 드립니다.', 'sim.none': '사케 양조장을 즐겨찾기에 넣으면 맛이 비슷한 브랜드가 나옵니다.',
+    'flav': ['화려함', '진한 풍미', '묵직함', '부드러움', '드라이', '경쾌함'],
+    'login.soon': '로그인 (준비 중)', 'login.msg': '로그인은 준비 중입니다. 즐겨찾기와 투표는 지금은 이 브라우저에 저장됩니다.',
+    'info.title': '이 사이트에 대하여',
+    'foot.1': '일본에서는 20세 이상만 술을 마실 수 있으며, 음주 운전은 법으로 금지되어 있습니다.',
+    'foot.2': '맥주 양조장: 기타산교 "수제 맥주 전국 양조장 리스트"(취득한 분량). 위치는 국토지리원 주소 검색으로 구했습니다. 2022년에 개업한 곳은 아직 포함되지 않았습니다.',
+    'foot.3': '사케 양조장·브랜드·맛 경향·인기 순위: 사케노와 데이터를 사용합니다. 양조장 위치는 이름을 바탕으로 추정한 값입니다.',
+    'foot.4': '폐업이나 이전이 반영되지 않았을 수 있습니다. 방문 전에 공식 안내를 확인해 주세요.',
+    'foot.5': '즐겨찾기와 투표는 사용 중인 브라우저에만 저장됩니다.',
+    'tx.hi': ['화려한 향', '진한 풍미', '묵직한 바디', '부드럽고 온화함', '깔끔한 드라이', '경쾌해서 마시기 편함'],
+    'tx.lo': ['향은 은은함', '풍미는 약한 편', '무겁지 않음', '개성이 뚜렷함', '단맛도 있음', '마시는 맛이 있음'],
+    'tx.plain': '튀지 않는 균형 잡힌 맛', 'tx.join': ', ', 'tx.then': '. ',
+    'mood.fruity': '과일향이 나는 가벼운 맛', 'mood.fruity.d': '화려한 향과 가벼움', 'mood.rich': '묵직하고 진한 맛', 'mood.rich.d': '풍미와 무게감이 있는 맛',
+    'mood.dry': '깔끔한 드라이', 'mood.dry.d': '끝맛이 깨끗한 쌉쌀함', 'mood.gentle': '부드럽고 온화함', 'mood.gentle.d': '둥글고 마시기 편한 맛',
+    'sub.explore': '맥주 양조장과 사케 양조장을 지도로', 'sub.taste': '오늘의 기분으로 맛을 찾아요', 'sub.popular': '사케는 사케노와 {ym}, 맥주는 방문자 투표', 'sub.tips': '출처를 확인한 작품만', 'sub.favs': '☆를 누른 양조장과 맛이 비슷한 술',
+    'bn.taste': '맛으로 고르기', 'bn.taste.d': '오늘의 기분으로 찾기', 'bn.pref': '현으로 고르기', 'bn.pref.d': '그 지역에서 마신다면',
+    'key.radar': '넓게 퍼진 방향이 그 술의 맛입니다. 여섯 가지 맛: 화려함·진한 풍미·묵직함·부드러움·드라이·경쾌함.',
+    'taste.today': '오늘의 한 병', 'taste.today.d': '매일 바뀌며, 맛 데이터가 있는 사케 중에서 고릅니다.', 'taste.pick': '기분을 고르면 어울리는 사케를 보여 드립니다.', 'taste.note': '맛 데이터가 있는 것은 사케뿐입니다. 맥주 맛 소개는 준비 중입니다.', 'taste.src': '맛 데이터: 사케노와',
+    'pref.title': '{p}에서 마신다면', 'pref.go': '{p}에서 마신다면', 'pref.counts': '맥주 양조장 {b}곳 · 사케 양조장 {s}곳', 'pref.tend': '전국 사케와 비교하면 {x}입니다.', 'pref.hi': '{a} 성향', 'pref.lo': '{a}은 약한 편', 'pref.brands': '맛 데이터가 있는 브랜드 (매일 변경)', 'pref.old': '역사가 오래된 양조장', 'pref.open': '{y}년 개업', 'pref.none': '이 지역의 맛 경향을 보여 드리기에는 맛 데이터가 부족합니다.',
+    'fav.profile': '나의 맛 취향', 'fav.profile.d': '즐겨찾기와 "좋아요"한 사케의 평균입니다.', 'fav.near': '취향에 가까운 사케', 'fav.diff': '일부러 다른 한 병', 'fav.diff.up': '취향보다 "{a}"이(가) 훨씬 강한 브랜드입니다.', 'fav.diff.down': '취향보다 "{a}"이(가) 훨씬 약한 브랜드입니다.', 'fav.diff.lead': '취향의 바깥쪽도 한번 시도해 보세요.',
+    'menu.favs': '즐겨찾기', 'tile.vote': '이 브랜드에 투표', 'tile.kura': '양조장',
+    'search.ph': '양조장·브랜드 이름으로 찾기 (일본어)', 'search.none': '찾지 못했습니다. 히라가나·가타카나로도 검색할 수 있습니다.', 'near.title': '가장 가까운 양조장', 'near.note': '사케는 지도에 표시된 양조장만 대상입니다.',
+    'guide.how': '즐겨찾기 사용법',
+    'bn.recent': '신규', 'sub.recent': '새로 문을 연 수제 맥주 양조장', 'recent.ym': '개업 {y}년 {m}월', 'recent.note': '개업 연월은 출처 목록을 따랐으며, 목록의 시점은 2026년 초입니다.', 'news.all': '업데이트 내역',
+    'bn.beerrank': '인기 맥주', 'sub.beerrank': '모두의 투표로 정해지는 양조장 순위', 'brank.votes': '"좋아요"가 많은 순', 'brank.rank': '위', 'brank.like': '좋아요 {n}표 (총 {a}표)', 'brank.empty': '투표가 3표 이상 모인 양조장부터 여기에 나열됩니다. 양조장 상세 화면에서 "좋아요·보통이에요·취향이 아니에요"를 눌러 주세요.', 'brank.seed': '참고용: 수상 경력이 있는 양조장', 'brank.aw': '수상 {n}회', 'brank.src': '{e}', 'brank.seed.note': '투표가 모일 때까지의 참고용입니다. 방문자 투표가 아닙니다. 수상은 공개된 대회 결과를 바탕으로 합니다.',
+    'doc.title': '造り手めぐり Brewery Trail | 일본 수제 맥주·사케 양조장 지도', 'typebar.l': '표시할 술', 'aw.title': '국제 대회 수상 {n}회', 'aw.src': '출처 (공식 수상 결과):',
+    'ssr.h': '일본의 수제 맥주 양조장과 사케 양조장을 찾는 사이트', 'ssr.p1': '造り手めぐり(브루어리 트레일)는 여행지에서 가장 가까운 술 양조장을 찾기 위한 사이트입니다. 현재 수제 맥주 양조장 {b}곳과 사케 양조장 {s}곳을 싣고 있습니다. 지도 검색 외에도 현별로 양조장 주소·개업 연도·공식 사이트와 사케의 대표 브랜드, 맛 경향을 정리한 목록 페이지가 있습니다.', 'ssr.p2': '데이터는 기타산교의 "수제 맥주 전국 양조장 리스트"와 사케노와 데이터를 바탕으로 합니다.', 'ssr.about': '사이트 소개 및 데이터 출처', 'ssr.pref': '현별로 찾기',
+    'scope.now': '표시 중: {p}', 'scope.all': '전국으로 되돌리기', 'scope.near': '현재 위치 주변', 'chip.all': '전국 (현 선택)', 'scope.near.km': '현재 위치 주변 ({km}km)', 'place.label': '장소 선택', 'scope.none': '{p}에는 아직 표시할 것이 없습니다.', 'pop.pref.note': '숫자는 전국 순위입니다.', 'pop.pref.none': '{p}에는 이번 달 전국 30위 이내 브랜드가 없습니다. 대신 {p}의 사케를 소개합니다.',
+    'pop.sub.beer': '맥주 (방문자 투표)', 'pop.sub.sake': '사케 (사케노와 순위)', 'recent.nosake': '사케의 신규 정보는 아직 준비되지 않았습니다. 새 맥주 양조장은 "맥주"를 선택하면 나옵니다.', 'taste.nobeer': '맥주 맛 데이터는 아직 준비되지 않았습니다. 맛으로 고를 수 있는 것은 사케입니다. "사케"를 선택해 주세요.',
+    'link.about': '사이트 소개 · 데이터 출처', 'link.privacy': '개인정보 처리방침', 'err': '데이터를 불러오지 못했습니다.',
+    'dist': '{km} km', 'near': '현재 위치에서',
+  },
+  zh: {
+    'app.title': '造り手めぐり', 'beta': '測試版',
+    'tagline': '旅途中，找到最近的酒廠。',
+    'tagline.sub': '精釀啤酒與日本酒。在釀造的地方品嚐，這是日本酒類的地圖。',
+    'tab.explore': '探索', 'tab.popular': '人氣', 'tab.tips': '小故事', 'tab.favs': '收藏',
+    'hero.pref': '依縣市尋找', 'hero.go': '用地圖尋找', 'hero.near': '尋找我附近的酒廠', 'hero.stats': '啤酒釀造所 {b} 家 · 日本酒酒廠 {s} 家（地圖上可顯示 {m} 家）',
+    'bn.explore': '附近的酒廠', 'bn.explore.d': '在旅途中找到最近的酒廠', 'bn.popular': '人氣', 'bn.popular.d': '現在受歡迎的日本酒與啤酒',
+    'bn.tips': '作品中的酒', 'bn.tips.d': '動畫、電影裡出現過的酒', 'bn.favs': '收藏', 'bn.favs.d': '用 ☆ 收集，也能找到口味相近的酒', 'map.title': '酒廠地圖', 'totop': '回到頂端',
+    'pref.all': '全國', 'locate': '目前位置', 'locate.fail': '無法取得目前位置。請確認裝置的定位權限。',
+    'zoom.in': '放大', 'zoom.out': '縮小',
+    'here.title': '地圖上看得到的酒廠', 'here.count': '{n} 家', 'here.lead': '這是地圖上圓圈數字的總和，依離地圖中心由近到遠排列。',
+    'legend.b': '啤酒釀造所', 'legend.s': '日本酒酒廠', 'legend.c': '深色圓圈 = 群組（點一下放大）', 'legend.t': '地圖說明', 'tip.has': '有小故事', 'login.btn': '登入', 'login.google': '使用 Google 登入', 'login.or': '或以電子郵件登入', 'login.me': '帳號', 'login.title': '登入 / 註冊', 'login.why': '登入後，☆ 與投票會保留在其他裝置，並計入大家的投票數。', 'login.how': '輸入電子郵件地址，我們會寄送登入連結給您。不需要密碼。', 'login.email': '電子郵件地址', 'login.send': '寄送登入連結', 'login.sending': '寄送中…', 'login.sent': '已將連結寄到 {e}。請開啟郵件並點選連結。（沒收到請檢查垃圾郵件）', 'login.fail': '無法寄出，請稍後再試。', 'login.bad': '電子郵件地址格式不正確。', 'login.note': '電子郵件地址只用於登入確認。', 'login.in': '已登入', 'login.synced': '☆ 與投票會儲存在此帳號。', 'login.logout': '登出', 'login.ok': '已登入，並合併了 ☆ 與投票。', 'login.out': '已登出。', 'login.err': '登入失敗，請再試一次。', 'guide.1': '在想去的地方按 ☆', 'guide.1.d': '按地圖、列表或詳細頁的 ☆，就會集中在這裡。', 'guide.2': '出發前再看一次', 'guide.2.d': '可當作各目的地的「想去清單」，之後一覽查看。', 'guide.3': '也找到口味相近的酒', 'guide.3.d': '☆ 越多，下方越會出現口味相近的酒廠。',
+    'here.empty': '這個範圍內還沒有酒廠。請移動地圖看看。',
+    'more': '顯示更多', 'back': '回到列表', 'close': '關閉',
+    'age': '在日本，年滿 20 歲才可飲酒。請勿酒後駕車。', 'unloc.title': '地址未確認、無法顯示在地圖上的酒廠', 'unloc.hint': '選擇縣市後，名稱會顯示在這裡。',
+    'type.beer': '啤酒', 'type.sake': '日本酒',
+    'fav.add': '☆ 收藏', 'fav.on': '★ 已收藏', 'site': '官方網站', 'gmap': 'Google 地圖', 'share': '分享',
+    'share.copied': '已複製連結。',
+    'tour': '參觀', 'lang': '支援語言', 'tbd': '調查中', 'open': '創立', 'brands': '代表品牌', 'loc.est': '位置是依名稱推算的大略位置', 'check': '能否參觀及支援語言，出發前請至官方網站確認。', 'drive': '要開車的人請勿飲酒，請搭乘電車或計程車。', 'fav.aria': '收藏 {n}', 'zoomhint': '放大地圖或選擇縣市，就會依距離由近到遠排列。目前依由北到南排列。', 'pop.more': '顯示更多', 'pop.beer.note': '啤酒的人氣排名會在投票累積後顯示。',
+    'vote.q': '這裡的酒如何？', 'vote.q2': '這個品牌如何？', 'vote.1': '喜歡', 'vote.2': '普通', 'vote.3': '不合口味',
+    'vote.note': '投票會儲存在這個瀏覽器中。', 'voted': '已投票。',
+    'pop.title': '人氣日本酒', 'pop.lead': '在日本酒評論網站「Sakenowa」上，{ym} 受歡迎的品牌。', 'pop.beer': '啤酒排名會在投票足夠後顯示。', 'pop.seemap': '在地圖上看酒廠',
+    'tips.title': '作品中出現的酒', 'tips.lead': '動畫、電影、電視劇等作品中出現的酒，以及它的釀造者。只刊載已確認出處的內容。',
+    'tips.none': '我們會從已確認出處的故事開始，依序增加。', 'tips.drink': '登場的酒', 'tips.src': '出處', 'tips.date': '確認日期',
+    'favs.title': '我的收藏', 'favs.lead': '按 ☆ 就會集中在這裡。', 'favs.none': '還沒有收藏。',
+    'sim.title': '口味相近的日本酒', 'sim.lead': '口味相近的人喜歡的酒，會在投票累積後顯示。在那之前，先顯示與您收藏酒廠口味相近的日本酒。', 'sim.none': '把日本酒酒廠加入收藏後，就會出現口味類型相近的品牌。',
+    'flav': ['華麗', '醇厚', '厚重', '柔和', '辛口', '輕快'],
+    'login.soon': '登入（準備中）', 'login.msg': '登入功能準備中。收藏與投票目前儲存在這個瀏覽器中。',
+    'info.title': '關於本網站',
+    'foot.1': '在日本，年滿 20 歲才可飲酒，酒後駕車為法律所禁止。',
+    'foot.2': '啤酒釀造所：北產業「精釀啤酒全國釀造所清單」（取得的部分）。位置由國土地理院的地址搜尋推算。2022 年創立的釀造所尚未收錄。',
+    'foot.3': '日本酒酒廠、品牌、口味傾向、人氣排名：使用 Sakenowa 的資料。酒廠位置是依名稱推算的大略位置。',
+    'foot.4': '歇業或搬遷可能尚未反映。出發前請確認官方資訊。',
+    'foot.5': '收藏與投票只儲存在您使用的瀏覽器中。',
+    'tx.hi': ['香氣華麗', '醇厚濃郁', '厚重飽滿', '柔和溫順', '乾淨俐落的辛口', '輕快好入口'],
+    'tx.lo': ['香氣含蓄', '濃郁度較低', '不厚重', '個性鮮明', '帶有甜味', '喝起來有份量'],
+    'tx.plain': '不突兀、均衡的口味', 'tx.join': '、', 'tx.then': '。',
+    'mood.fruity': '果香輕盈', 'mood.fruity.d': '華麗的香氣與輕盈感', 'mood.rich': '厚重濃郁', 'mood.rich.d': '有醇厚感與份量的口味',
+    'mood.dry': '清爽辛口', 'mood.dry.d': '俐落的辛口', 'mood.gentle': '柔和溫順', 'mood.gentle.d': '圓潤好入口的口味',
+    'sub.explore': '用地圖找啤酒釀造所與日本酒酒廠', 'sub.taste': '依今天的心情，用口味尋找', 'sub.popular': '日本酒為 Sakenowa {ym}，啤酒為訪客投票', 'sub.tips': '只列出已確認出處的作品', 'sub.favs': '您按 ☆ 的酒廠，以及口味相近的酒',
+    'bn.taste': '口味精選', 'bn.taste.d': '依今天的心情尋找', 'bn.pref': '縣市精選', 'bn.pref.d': '在當地要喝什麼',
+    'key.radar': '往外擴張的方向就是這款酒的口味。六種口味：華麗、醇厚、厚重、柔和、辛口、輕快。',
+    'taste.today': '今日一瓶', 'taste.today.d': '每天更換，從有口味資料的日本酒中挑選。', 'taste.pick': '選擇心情，就會推薦合適的日本酒。', 'taste.note': '有口味資料的只有日本酒。啤酒的口味介紹準備中。', 'taste.src': '口味資料：Sakenowa',
+    'pref.title': '在{p}要喝什麼', 'pref.go': '在{p}要喝什麼', 'pref.counts': '啤酒釀造所 {b} 家 · 日本酒酒廠 {s} 家', 'pref.tend': '與全國的日本酒相比，{x}。', 'pref.hi': '偏{a}', 'pref.lo': '{a}較低', 'pref.brands': '有口味資料的品牌（每日更換）', 'pref.old': '歷史悠久的釀造所', 'pref.open': '{y} 年創立', 'pref.none': '口味資料不足，無法呈現這個縣市的口味傾向。',
+    'fav.profile': '您的口味偏好', 'fav.profile.d': '收藏與「喜歡」的日本酒的平均值。', 'fav.near': '接近您口味的日本酒', 'fav.diff': '刻意不同的一瓶', 'fav.diff.up': '「{a}」比您的偏好強很多的品牌。', 'fav.diff.down': '「{a}」比您的偏好淡很多的品牌。', 'fav.diff.lead': '要不要也試試偏好以外的口味？',
+    'menu.favs': '收藏', 'tile.vote': '為這個品牌投票', 'tile.kura': '酒廠',
+    'search.ph': '以酒廠、品牌、釀造所名稱搜尋（日文）', 'search.none': '找不到。也可以用平假名、片假名搜尋。', 'near.title': '最近的酒廠', 'near.note': '日本酒只計算地圖上顯示的酒廠。',
+    'guide.how': '收藏的使用方式',
+    'bn.recent': '新增', 'sub.recent': '新開業的精釀啤酒釀造所', 'recent.ym': '{y} 年 {m} 月創立', 'recent.note': '創立年月依出處清單，清單的時間點約為 2026 年初。', 'news.all': '更新紀錄',
+    'bn.beerrank': '人氣啤酒', 'sub.beerrank': '依大家的投票決定的釀造所排名', 'brank.votes': '「喜歡」最多的順序', 'brank.rank': '名', 'brank.like': '喜歡 {n} 票（共 {a} 票）', 'brank.empty': '累積 3 票以上的釀造所會依序排在這裡。請在釀造所詳細頁按「喜歡、普通、不合口味」。', 'brank.seed': '參考：有得獎紀錄的釀造所', 'brank.aw': '得獎 {n} 次', 'brank.src': '{e}', 'brank.seed.note': '這是投票累積前的參考，並非訪客投票。得獎依據已公開的比賽結果。',
+    'doc.title': '造り手めぐり Brewery Trail | 日本精釀啤酒・日本酒酒廠地圖', 'typebar.l': '顯示的酒類', 'aw.title': '國際大賽得獎 {n} 次', 'aw.src': '出處（官方得獎結果）：',
+    'ssr.h': '尋找日本精釀啤酒釀造所與日本酒酒廠的網站', 'ssr.p1': '造り手めぐり（酒廠巡禮）是在旅途中找到「最近的酒廠」的網站。目前收錄精釀啤酒釀造所 {b} 家與日本酒酒廠 {s} 家。除了用地圖尋找，每個縣市都有列表頁，整理了釀造所的地址、創立年份、官方網站，以及日本酒酒廠的代表品牌與口味傾向。', 'ssr.p2': '資料來自北產業股份有限公司的「精釀啤酒全國釀造所清單」與 Sakenowa 的資料。', 'ssr.about': '關於本網站與資料出處', 'ssr.pref': '依縣市尋找',
+    'scope.now': '顯示中：{p}', 'scope.all': '回到全國', 'scope.near': '目前位置周邊', 'chip.all': '全國（選擇縣市）', 'scope.near.km': '目前位置周邊（{km}km）', 'place.label': '選擇地點', 'scope.none': '{p}目前還沒有可顯示的內容。', 'pop.pref.note': '數字是全國排名。', 'pop.pref.none': '{p}沒有品牌進入本月全國前 30 名。改為介紹{p}的日本酒。',
+    'pop.sub.beer': '啤酒（訪客投票）', 'pop.sub.sake': '日本酒（Sakenowa 排名）', 'recent.nosake': '日本酒的新增資訊尚未準備好。新的啤酒釀造所請選擇「啤酒」查看。', 'taste.nobeer': '啤酒的口味資料尚未準備好。可依口味選擇的是日本酒，請選擇「日本酒」。',
+    'link.about': '關於本網站・資料出處', 'link.privacy': '隱私權政策', 'err': '無法載入資料。',
+    'dist': '{km} km', 'near': '距目前位置',
+  },
 };
 
 export function t(k, v) {
   let s = (D[state.lang] || D.ja)[k];
+  if (s === undefined) s = D.en[k];
   if (s === undefined) s = D.ja[k];
   if (s === undefined) return k;
   if (v && typeof s === 'string') for (const a in v) s = s.split('{' + a + '}').join(v[a]);
   return s;
 }
-export const prefName = p => (state.lang === 'ja' ? p : PEN[p] || p);
-export const pick = o => (o ? o[state.lang] || o.ja : '');
+const PKO = {"北海道": "홋카이도", "青森": "아오모리", "岩手": "이와테", "宮城": "미야기", "秋田": "아키타", "山形": "야마가타", "福島": "후쿠시마", "茨城": "이바라키", "栃木": "도치기", "群馬": "군마", "埼玉": "사이타마", "千葉": "지바", "東京": "도쿄", "神奈川": "가나가와", "新潟": "니가타", "富山": "도야마", "石川": "이시카와", "福井": "후쿠이", "山梨": "야마나시", "長野": "나가노", "岐阜": "기후", "静岡": "시즈오카", "愛知": "아이치", "三重": "미에", "滋賀": "시가", "京都": "교토", "大阪": "오사카", "兵庫": "효고", "奈良": "나라", "和歌山": "와카야마", "鳥取": "돗토리", "島根": "시마네", "岡山": "오카야마", "広島": "히로시마", "山口": "야마구치", "徳島": "도쿠시마", "香川": "가가와", "愛媛": "에히메", "高知": "고치", "福岡": "후쿠오카", "佐賀": "사가", "長崎": "나가사키", "熊本": "구마모토", "大分": "오이타", "宮崎": "미야자키", "鹿児島": "가고시마", "沖縄": "오키나와"};
+const PZH = {"広島": "廣島", "沖縄": "沖繩", "鹿児島": "鹿兒島", "徳島": "德島", "静岡": "靜岡"};
+export const prefName = p => (state.lang === 'ja' ? p : state.lang === 'ko' ? PKO[p] || p : state.lang === 'zh' ? PZH[p] || p : PEN[p] || p);
+export const pick = o => (o ? o[state.lang] || (state.lang === 'ko' || state.lang === 'zh' ? o.en : '') || o.ja : '');

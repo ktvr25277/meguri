@@ -4,7 +4,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
 let lang = 'ja';
-try { const s = localStorage.getItem('bm_lang'); if (s) lang = s; else if (!/^ja/.test(navigator.language || 'ja')) lang = 'en'; } catch (e) {}
+try { const s = localStorage.getItem('bm_lang'); if (s) lang = s; else { const nl = (navigator.language || 'ja').toLowerCase(); lang = /^ja/.test(nl) ? 'ja' : /^ko/.test(nl) ? 'ko' : /^zh/.test(nl) ? 'zh' : 'en'; } if (!['ja', 'en', 'ko', 'zh'].includes(lang)) lang = 'ja'; } catch (e) {}
 
 export const state = {
   lang,

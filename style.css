@@ -408,3 +408,5 @@ body{line-break:strict;word-break:auto-phrase}
 .placebar::-webkit-scrollbar{display:none}.placebar .chip{flex:0 0 auto}.pb-l{font-size:18px}.pb-sep{flex:0 0 1px;height:24px;background:var(--line)}
 .placebar .chip.clr{border-color:#d9480f;color:#d9480f}
 #stage,#sec-explore{scroll-margin-top:calc(var(--topH) + 70px)}
+
+.langsel{appearance:none;-webkit-appearance:none;padding:0 12px;cursor:pointer;color:inherit;font-family:inherit;text-align:center;text-align-last:center}

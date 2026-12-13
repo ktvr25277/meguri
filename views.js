@@ -1,10 +1,10 @@
 // 画面(パネルの中身)。新しい画面は、関数を1つ作って VIEWS に登録し、config.js の TABS に足します。
-import { state, toggleFav, setVote } from './store.js?v=20261213j';
-import { t, prefName, pick, PREFS } from './i18n.js?v=20261213j';
-import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213j';
-import { FEATURES, iconSvg, MAP } from './config.js?v=20261213j';
-import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213j';
-import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213j';
+import { state, toggleFav, setVote } from './store.js?v=20261213l';
+import { t, prefName, pick, PREFS } from './i18n.js?v=20261213l';
+import { nameOf, typeOf, km, isFresh } from './data.js?v=20261213l';
+import { FEATURES, iconSvg, MAP } from './config.js?v=20261213l';
+import { radar, jpPin, prefCenter, svgEl } from './viz.js?v=20261213l';
+import { ready as tasteReady, oneLiner, MOODS, moodPicks, todayPick, profile, similarPicks, contrastPick, prefTaste, prefBrands, fromZ } from './taste.js?v=20261213l';
 const MAP_TILES = MAP.tiles;
 
 // ---- 小さな道具 ----
@@ -37,7 +37,7 @@ export function h(tag, props, ...kids) {
   for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
   return e;
 }
-const ymText = y => { y = String(y); return state.lang === 'ja' ? y.slice(0, 4) + '年' + +y.slice(4, 6) + '月' : y.slice(0, 4) + '-' + y.slice(4, 6); };
+const ymText = y => { y = String(y); return state.lang === 'ja' || state.lang === 'zh' ? y.slice(0, 4) + '年' + +y.slice(4, 6) + '月' : state.lang === 'ko' ? y.slice(0, 4) + '년 ' + +y.slice(4, 6) + '월' : y.slice(0, 4) + '-' + y.slice(4, 6); };
 const flavTags = f => (f ? f.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(o => t('flav')[o[1]]) : []);
 const subText = (d, noType) => [prefName(d.p), noType ? null : t('type.' + typeOf(d).id), d.y ? ymText(d.y) : null].filter(Boolean).join(' ・ ');
 
@@ -208,7 +208,7 @@ export function brandTile(ctx, o) {
   const d = o.d, f = o.f && o.f.length === 6 ? o.f : null, c = centerOf(ctx, d);
   const voted = state.votes['b:' + o.n + ':' + d.k];
   const face = h('span', { class: 't2-face' },
-    o.r ? h('span', { class: 't2-rank' }, String(o.r), h('small', {}, state.lang === 'ja' ? '位' : '')) : h('span', { class: 't2-ico' }, svgEl(iconSvg(d.t, 34))),
+    o.r ? h('span', { class: 't2-rank' }, String(o.r), h('small', {}, ({ ja: '位', ko: '위', zh: '名' })[state.lang] || '')) : h('span', { class: 't2-ico' }, svgEl(iconSvg(d.t, 34))),
     f ? svgEl(radar(f, 76)) : null);
   const body = h('span', { class: 't2-body' },
     h('span', { class: 't2-name' }, o.n), h('span', { class: 't2-kura' }, nameOf(d)),
@@ -272,7 +272,7 @@ export function prefModal(ctx, p) {
   const root = h('div', { class: 'mbody' }, h('p', { class: 'mrank' }, t('pref.counts', { b: nb, s: ns })), h('h3', {}, t('pref.title', { p: prefName(p) })));
   const pt = prefTaste(p);
   if (pt) {
-    const x = [pt.hi >= 0 ? t('pref.hi', { a: FL[pt.hi] }) : '', pt.lo >= 0 ? t('pref.lo', { a: FL[pt.lo] }) : ''].filter(Boolean).join(state.lang === 'ja' ? '、' : ', ');
+    const x = [pt.hi >= 0 ? t('pref.hi', { a: FL[pt.hi] }) : '', pt.lo >= 0 ? t('pref.lo', { a: FL[pt.lo] }) : ''].filter(Boolean).join(state.lang === 'ja' || state.lang === 'zh' ? '、' : ', ');
     root.append(h('div', { class: 'ptaste' }, svgEl(radar(pt.f, 170, FL)), x ? h('p', {}, t('pref.tend', { x })) : h('p', {}, t('tx.plain'))));
     const bs = prefBrands(p, 4);
     if (bs.length) root.append(h('h4', { class: 'sh4' }, t('pref.brands')), h('div', { class: 'tiles2' }, bs.map(b => brandTile(ctx, b))));

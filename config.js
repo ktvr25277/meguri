@@ -3,8 +3,8 @@
 
 // お酒の種類。data は読み込むデータファイル。t はデータ内の種類コード(キーの先頭文字)。
 export const TYPES = [
-  { id: 'beer', t: 'b', data: 'data.json', sprite: 'beer', label: { ja: 'ビール', en: 'Beer' } },
-  { id: 'sake', t: 's', data: 'sake.json', sprite: 'sake', label: { ja: '日本酒', en: 'Sake' } },
+  { id: 'beer', t: 'b', data: 'data.json', sprite: 'beer', label: { ja: 'ビール', en: 'Beer', ko: '맥주', zh: '啤酒' } },
+  { id: 'sake', t: 's', data: 'sake.json', sprite: 'sake', label: { ja: '日本酒', en: 'Sake', ko: '사케', zh: '日本酒' } },
   // 例: { id:'wine', t:'w', data:'wine.json', sprite:'wine', label:{ja:'ワイン',en:'Wine'} },
 ];
 
