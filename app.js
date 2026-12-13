@@ -1,12 +1,12 @@
 // アプリ本体: 部品(地図・パネル・タブ)をつなぎます。
-import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213s';
-import { state, on, set, toggleFav, setLang } from './store.js?v=20261213s';
-import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213s';
-import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213s';
-import { MapView } from './map.js?v=20261213s';
-import { initAuth, openAccount } from './auth.js?v=20261213s';
-import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213s';
-import { initTaste } from './taste.js?v=20261213s';
+import { TYPES, TABS, FEATURES, PHOTOS, iconSvg } from './config.js?v=20261213t';
+import { state, on, set, toggleFav, setLang } from './store.js?v=20261213t';
+import { t, PREFS, prefName, LANGS, LANG_NAMES, LANG_SHORT, HTML_LANG } from './i18n.js?v=20261213t';
+import { loadAll, typeOf, nameOf, km } from './data.js?v=20261213t';
+import { MapView } from './map.js?v=20261213t';
+import { initAuth, openAccount } from './auth.js?v=20261213t';
+import { VIEWS, h, footer, openTip, phr, renderNews, setScope } from './views.js?v=20261213t';
+import { initTaste } from './taste.js?v=20261213t';
 
 const $ = id => document.getElementById(id);
 const isDesk = () => matchMedia('(min-width:900px)').matches;
@@ -86,7 +86,7 @@ function renderSummary() {
 function renderTop() {
   $('age').textContent = t('age');
   document.title = t('doc.title'); renderSummary();
-  $('logo').textContent = t('app.title'); $('badge').textContent = t('beta');
+  $('logo').textContent = t('app.title');
   { const ls = $('langbtn'); if (!ls.children.length) LANGS.forEach(l => ls.append(h('button', { type: 'button', 'data-l': l, lang: HTML_LANG[l], title: LANG_NAMES[l], onclick: () => setLang(l) }, h('span', { class: 'f' }, LANG_NAMES[l]), h('span', { class: 's' }, LANG_SHORT[l]))));
     [...ls.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === state.lang))); }
   $('h1').replaceChildren(phr(t('tagline'))); $('hsub').replaceChildren(phr(t('tagline.sub')));
