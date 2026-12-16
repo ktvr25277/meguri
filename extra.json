@@ -981,5 +981,295 @@
   "k": "岐阜|株式会社BFBプランニング|Blade Factory Brewing",
   "miss": 1,
   "ck": "2026-12-15"
+ },
+ {
+  "k": "s438",
+  "site": "https://fuji-takasago.com/",
+  "est": 1830,
+  "langs": [
+   "ja"
+  ],
+  "note": "富士山の伏流水と能登杜氏による山廃仕込みなどで醸す富士宮の蔵。売店があり、公式に酒蔵見学のページがある。",
+  "src": [
+   "https://fuji-takasago.com/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s439",
+  "site": "https://izu-bandai.com/",
+  "est": 1935,
+  "langs": [
+   "ja"
+  ],
+  "note": "伊豆半島で唯一の酒蔵。清酒「萬燿」「大沢里」のほか焼酎やリキュールも造る。",
+  "src": [
+   "https://izu-bandai.com/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s440",
+  "site": "https://shidaizumi.com/",
+  "est": 1882,
+  "langs": [
+   "ja"
+  ],
+  "note": "藤枝市の蔵元。能登杜氏を中心に寒造りで仕込み、全国新酒鑑評会で3年連続金賞。出荷の約7割は県内向け。",
+  "src": [
+   "https://shidaizumi.com/summary.html"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s441",
+  "site": "https://www.isojiman-sake.jp/",
+  "est": 1830,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "焼津市の蔵元。大井川の名水と酒造好適米で本醸造から大吟醸までを造る。ヴィンテージ酒や輸出向けも扱う。",
+  "src": [
+   "https://www.isojiman-sake.jp/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s442",
+  "site": "https://www.garyubai.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "臥龍梅の蔵元。静岡市清水区にあり、清水の清流と受賞歴を掲げ、300年を超える歴史をうたう。",
+  "note_en": "Garyubai brewer in Shimizu ward, Shizuoka City; cites 300+ years of history and awards.",
+  "src": [
+   "https://www.garyubai.com/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s446",
+  "site": "https://www.makino-shuzo.com/",
+  "est": 1743,
+  "langs": [
+   "ja"
+  ],
+  "note": "富士宮市の白糸の滝近くの蔵。富士山の伏流水と能登杜氏の技で「白糸鼓」「富士山」を醸す。",
+  "note_en": "Fujinomiya brewery near Shiraito Falls using Mt. Fuji spring water and Noto toji.",
+  "src": [
+   "https://www.makino-shuzo.com/about"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s450",
+  "site": "https://hananomai.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "静岡県産米を使った特定名称酒を造る浜松の蔵。",
+  "src": [
+   "https://hananomai.co.jp/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s451",
+  "site": "https://kaiunsake.com/",
+  "tour": "no",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "掛川市の蔵。会社案内で蔵見学は現在受け付けていないと明記。英語ページあり。",
+  "src": [
+   "https://kaiunsake.com/company"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s918",
+  "site": "https://www.hakuinmasamune.com/",
+  "est": 1804,
+  "tour": "no",
+  "langs": [
+   "ja"
+  ],
+  "note": "沼津市の蔵。1804年に網元が酒造を始めたとされる。見学は基本的にお断り。",
+  "src": [
+   "https://www.hakuinmasamune.com/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s945",
+  "site": "https://www.e-senju.co.jp/",
+  "est": 1902,
+  "langs": [
+   "ja"
+  ],
+  "note": "「今の浦」の蔵。公式サイトの所在地は磐田市で、明治35年(1902年)創業。",
+  "src": [
+   "https://e-senju.co.jp/info/info.html"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s1050",
+  "site": "https://en.eikun.co.jp/",
+  "est": 1881,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "静岡市清水区由比の蔵。望月酒造として1881年に創業。英語ページを備える。",
+  "note_en": "Brewery in Yui, Shimizu Ward; opened in 1881 as Mochizuki Sake Brewery. Has an English site.",
+  "src": [
+   "https://en.eikun.co.jp/brewery/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s437",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s443",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s445",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s452",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s977",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s991",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "s998",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|（株）GKB（旧社名：御殿場高原ビール（株）） 御殿場高原ビール|",
+  "site": "https://www.gkb.co.jp/",
+  "est": 1994,
+  "langs": [
+   "ja"
+  ],
+  "note": "1994年設立の御殿場高原ビール。2020年にGKB株式会社へ社名変更。1998年にビール製造免許を取得。",
+  "note_en": "Founded 1994 as Gotemba Kogen Beer; renamed GKB Co., Ltd. in 2020; beer licence obtained 1998.",
+  "src": [
+   "https://www.gkb.co.jp/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|伊豆高原ビール（株）|伊豆高原ビール",
+  "site": "https://izubeer.com/",
+  "est": 1997,
+  "langs": [
+   "ja"
+  ],
+  "note": "1997年から伊東市で醸造と飲食店を営む。海鮮丼の店や日帰り温泉、スイーツ店も運営。",
+  "src": [
+   "https://izubeer.com/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|（株）蔵屋鳴沢|反射炉ビヤ",
+  "site": "https://kuraya-narusawa.co.jp/",
+  "est": 1997,
+  "langs": [
+   "ja"
+  ],
+  "note": "韮山反射炉の隣で醸造する反射炉ビヤ。一部は窒素入り缶。直営スタンドと物産館で買える。",
+  "src": [
+   "https://kuraya-narusawa.co.jp/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|酪農王国（株）|風の谷のビール",
+  "site": "https://oratche.com/",
+  "est": 1997,
+  "langs": [
+   "ja"
+  ],
+  "note": "函南町の酪農王国オラッチェ。1997年開国で、敷地内の醸造所で風の谷のビールを造る。",
+  "src": [
+   "https://oratche.com/about/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|（資）ベアードブルーイング|ベアードビール",
+  "site": "https://bairdbeer.com",
+  "est": 2000,
+  "tour": "res",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "2000年に沼津で設立。修善寺のブルワリーガーデンで、試飲付き見学ツアー(約1時間)を事前予約制で実施。",
+  "note_en": "Founded 2000 in Numazu; Shuzenji Brewery Gardens offers reservation-only tours with tasting.",
+  "src": [
+   "https://bairdbeer.com/pages/brewery-tour",
+   "https://old-shop.bairdbeer.com/baird-beer-way/history-of-baird-beer"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|日本ビール醸造（株）|サムライサーファービール",
+  "site": "https://www.samuraisurferbeer.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "沼津の水で仕込むオリジナルビールを造る沼津市の醸造会社。3種を展開。",
+  "src": [
+   "https://www.samuraisurferbeer.jp/"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|バイエルンマイスタービール（有）|バイエルンマイスタービール",
+  "site": "https://bmbier.com/",
+  "est": 2004,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "ドイツの純粋令に沿って醸造する富士宮市のドイツ式ビール会社。原料はドイツ輸入で、レストラン併設。",
+  "note_en": "German-style brewery in Fujinomiya brewing under the Reinheitsgebot; restaurant on site.",
+  "src": [
+   "https://bmbier.com/?mode=f6"
+  ],
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|宇佐美麦酒製造（株）|伊豆の地ビール",
+  "miss": 1,
+  "ck": "2026-12-16"
+ },
+ {
+  "k": "静岡|（株）浜松アクトビールコーポレーショ|はままつ地ビール",
+  "miss": 1,
+  "ck": "2026-12-16"
  }
 ]
