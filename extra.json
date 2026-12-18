@@ -1271,5 +1271,364 @@
   "k": "静岡|（株）浜松アクトビールコーポレーショ|はままつ地ビール",
   "miss": 1,
   "ck": "2026-12-16"
+ },
+ {
+  "k": "s470",
+  "site": "https://www.mienokanbai.jp/",
+  "est": 1867,
+  "langs": [
+   "ja"
+  ],
+  "note": "四日市の蔵。鈴鹿山系の水と山田錦だけで、すっきり澄んだ味わいを目指す。慶応3年の創業。",
+  "note_en": "Yokkaichi brewery using Suzuka mountain water and 100% Yamadanishiki rice. Founded 1867.",
+  "src": [
+   "https://www.mienokanbai.jp/about/index",
+   "https://www.mienokanbai.jp/about/history"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s471",
+  "site": "https://r.goope.jp/kigenyoshi/",
+  "est": 1860,
+  "langs": [
+   "ja"
+  ],
+  "note": "津市香良洲町の蔵元で、銘柄は「きげんよし」。万延元年(1860年)の創業。",
+  "note_en": "Kigenyoshi brewer in Karasu, Tsu City. Founded 1860.",
+  "src": [
+   "https://r.goope.jp/kigenyoshi/about"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s472",
+  "site": "https://ten-iti.com/",
+  "est": 1873,
+  "langs": [
+   "ja"
+  ],
+  "note": "川越町の蔵。旨味の濃い、燗にも向く食中酒を造る。明治6年創業で、蔵開きを年1回行う。",
+  "note_en": "Kawagoe Town brewery making rich, umami-forward sake. Founded 1873; holds an open-brewery event once a year.",
+  "src": [
+   "https://ten-iti.com/abaout-sakagura/",
+   "https://ten-iti.com/company/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s474",
+  "site": "https://hayakawa-syuzo.com/",
+  "est": 1915,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "菰野町の蔵。全量純米で、槽(ふね)でゆっくり搾る。釈迦ヶ岳の伏流水を使い、大正4年創業。",
+  "note_en": "Komono Town brewery making only junmai, pressed in a fune press. Founded 1915.",
+  "src": [
+   "https://hayakawa-syuzo.com/about/",
+   "https://hayakawa-syuzo.com/en"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s476",
+  "site": "https://www.hanzo-sake.com/",
+  "est": 1892,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "伊賀盆地の軟水と寒暖差を生かし、手作業中心の少量生産と木桶仕込みを行う蔵。",
+  "note_en": "Iga basin brewery making small-batch, hand-crafted sake, including wooden-vat brewing.",
+  "src": [
+   "https://www.hanzo-sake.com/profile/index.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s480",
+  "site": "https://morikishuzo.co.jp/",
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "伊賀の蔵。純米酒が中心で、漫画『夏子の酒』にちなむ「るみ子の酒」(1992年〜)が名物。",
+  "note_en": "Iga brewery focused on junmai sake; its Rumiko no Sake (since 1992) is inspired by the manga Natsuko no Sake.",
+  "src": [
+   "https://morikishuzo.co.jp/en/natsuko/index.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s481",
+  "site": "https://www.gensaka.com/",
+  "est": 1805,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "多気郡の蔵。三重県産米を主体に少人数で醸し、約900石を造る。看板銘柄は酒屋八兵衛。",
+  "note_en": "Brewery in Mie using mainly local rice, about 900 koku a year. Flagship brand: Sakaya Hachibei.",
+  "src": [
+   "https://www.gensaka.com/company/",
+   "https://www.gensaka.com/english"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s483",
+  "site": "https://www.takijiman.jp/",
+  "est": 1868,
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "名張市、赤目四十八滝の近くの蔵。明治初年の創業で、店頭販売があり英語・中国語ページもある。",
+  "note_en": "Brewery in Nabari, near Akame 48 Falls. Founded in early Meiji; has a retail shop and English/Chinese pages.",
+  "src": [
+   "https://www.takijiman.jp/?page_id=28",
+   "https://www.takijiman.jp/?page_id=30"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s484",
+  "site": "https://e-sakagura.co.jp/",
+  "est": 1830,
+  "langs": [
+   "ja"
+  ],
+  "note": "四日市市の蔵で、天保元年(1830年)創業。公式の通販サイトも運営している。",
+  "note_en": "Yokkaichi brewery founded in 1830, with an official online store.",
+  "src": [
+   "https://e-sakagura.co.jp/",
+   "https://online-store.e-sakagura.co.jp/about"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s486",
+  "est": 1850,
+  "langs": [
+   "ja"
+  ],
+  "note": "嘉永3年創業の細川酒造。純米酒「あげうま」と地ビールを手がける。",
+  "note_en": "Hosokawa Shuzo, founded 1850; makes the all-junmai Ageuma sake and craft beer.",
+  "src": [
+   "http://www.ji-beer.co.jp/company.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s487",
+  "site": "https://www.miyanoyuki.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "四日市の蔵元で、銘柄は宮の雪・勘兵衛。",
+  "note_en": "Yokkaichi brewer of the Miyanoyuki and Kanbei brands.",
+  "src": [
+   "https://www.miyanoyuki.co.jp/about/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s488",
+  "site": "https://kiyashow.com/",
+  "est": 1818,
+  "tour": "no",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "名張市の蔵で文政元年創業。醸造に専念するため、小売・見学・試飲は休止中。",
+  "note_en": "Nabari brewery founded in 1818. Retail, tours and tastings are suspended to focus on brewing.",
+  "src": [
+   "https://kiyashow.com/company/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s491",
+  "site": "https://www.wakaebis.co.jp/",
+  "est": 1853,
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "伊賀市の蔵元。青山高原の伏流水と三重産の酒米で、若戎・義左衛門・真秀を醸す。",
+  "note_en": "Iga brewery founded 1853; makes Wakaebis, Gizaemon and Maho with Aoyama highland water.",
+  "src": [
+   "https://www.wakaebis.co.jp/profile/index.html",
+   "https://www.wakaebis.co.jp/language/index.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s835",
+  "site": "https://seizaburo.jp/",
+  "est": 1869,
+  "tour": "no",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "鈴鹿市の蔵元。「作」と「鈴鹿川」を造り、近年は国内外の品評会でも受賞。蔵での販売・見学は無し。",
+  "note_en": "Suzuka brewery behind ZAKU and Suzukagawa; no on-site tours or sales.",
+  "src": [
+   "https://seizaburo.jp/en/",
+   "https://seizaburo.jp/en/company/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s479",
+  "miss": 1,
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s482",
+  "miss": 1,
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s489",
+  "miss": 1,
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s490",
+  "miss": 1,
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "s833",
+  "miss": 1,
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|（株）安全|乾杯のうた",
+  "site": "https://www.anzen-kameyama.jp",
+  "est": 1963,
+  "langs": [
+   "ja"
+  ],
+  "src": [
+   "https://www.anzen-kameyama.jp/company"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|細川酒造（株）|上馬ビール",
+  "est": 1850,
+  "langs": [
+   "ja"
+  ],
+  "note": "1850年創業の蔵元。有機原料のJAS認証ラガーを長く冷蔵熟成させて造る。",
+  "note_en": "Sake maker founded 1850; brews JAS-certified organic lager with long cold maturation.",
+  "src": [
+   "http://www.ji-beer.co.jp/company.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|（株）美杉リゾート|火の谷ビール",
+  "site": "https://www.misugi.com",
+  "est": 1954,
+  "langs": [
+   "ja"
+  ],
+  "note": "1954年設立。事業にビール製造を含み、火の谷ビール工場と石窯パン工房を案内している。",
+  "note_en": "Established 1954; operates the Hinotani brewery and a stone-oven bakery.",
+  "src": [
+   "https://www.misugi.com/overview/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|長島観光開発（株）|長島ビール",
+  "langs": [
+   "ja"
+  ],
+  "note": "なばなの里の長島ビール園は醸造所併設のレストランで、ドイツ式の地ビールを出す。",
+  "note_en": "Nagashima Beer Garden at Nabana no Sato: restaurant with on-site brewery, German-style beers.",
+  "src": [
+   "https://www.nagashima-onsen.co.jp/nabana/restaurant/beer.html"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|エール工房de伊賀|",
+  "site": "https://www.alecraftdeiga.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "伊賀市で手造りのクラフトビールを醸造・販売する小さな工房。",
+  "note_en": "Small craft brewery in Iga making and selling handcrafted beer.",
+  "src": [
+   "https://www.alecraftdeiga.jp/company"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|（有）二軒茶屋餅角屋本店|伊勢角屋ビール",
+  "site": "https://www.biyagura.jp/",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "約450年続く餅店が母体で、1997年にクラフトビールのISEKADOを始めた。英語版サイトあり。",
+  "note_en": "Run by a roughly 450-year-old mochi shop in Ise; ISEKADO craft beer began in 1997.",
+  "src": [
+   "https://www.biyagura.jp/f/recruit"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|サラヤブリュワリーラボ芭蕉庵|ヒルゴテル サンピア伊賀",
+  "site": "https://www.basho-an-iga.com/",
+  "est": 2022,
+  "langs": [
+   "ja"
+  ],
+  "note": "サラヤが伊賀市で運営する、発酵をテーマにしたクラフトビールとコンブチャの醸造所。",
+  "note_en": "Saraya-run fermentation lab in Iga making craft beer and kombucha.",
+  "src": [
+   "https://www.basho-an-iga.com/company"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|株式会社近鉄リテーリング|志摩醸造",
+  "site": "https://brewery-kintetsu.com/shima-brewery/",
+  "langs": [
+   "ja"
+  ],
+  "note": "近鉄グループの近鉄リテーリングが志摩市で運営。志摩の自然の恵みを生かしたビール造り。",
+  "note_en": "Shima brewery run by Kintetsu Retailing, making beer from Shima's natural resources.",
+  "src": [
+   "https://brewery-kintetsu.com/shima-brewery/about/"
+  ],
+  "ck": "2026-12-18"
+ },
+ {
+  "k": "三重|株式会社RICE HACK|RICE HACK BREWERY",
+  "site": "https://ricehack.jp/",
+  "est": 2024,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "桑名市の会社。米100%のグルテンフリービール「ORYVIA」を2025年6月に発売。",
+  "note_en": "Kuwana company brewing ORYVIA, a 100% rice gluten-free beer, on sale since June 2025.",
+  "src": [
+   "https://ricehack.jp/company/"
+  ],
+  "ck": "2026-12-18"
  }
 ]
