@@ -180,6 +180,33 @@ function extraBox(x) {
     note ? h('p', {}, note) : null,
     srcs.length ? h('p', { class: 'meta' }, t('x.src') + ': ', srcs.map((u, i) => [i ? ' ・ ' : '', h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, new URL(u).hostname)]).flat(), x.ck ? '(' + t('x.ck') + ' ' + x.ck + ')' : '') : null);
 }
+// 呑んべぇの本音(honne.json)。掲示板の書き込みを読み、要点を自分の言葉でまとめたもの(書き込みは転載しない)
+const HN = {
+  ja: { t: '呑んべぇの本音', s: '日本の日本酒好きが本当に言っていること', mood: '話題の中身', items: '人気の銘柄・商品', get: '手に入りやすさ', how: 'おすすめの飲み方',
+    m: '5ちゃんねるの日本酒スレッドで、この蔵の銘柄に触れた書き込み{n}件({a}〜{b})を読んで、要点をまとめました。書き込みはそのまま載せていません。好みは人それぞれです。' },
+  en: { t: "Drinkers' Real Talk", s: "What Japan's sake lovers really say", mood: 'The verdict', items: 'Most talked-about', get: 'How easy to find', how: 'How they drink it',
+    m: "Summarized from {n} posts mentioning this brewery on the sake threads of 5channel, Japan's largest anonymous forum ({a} to {b}). Posts are paraphrased, not quoted. Tastes vary." },
+  ko: { t: '술꾼들의 속마음', s: '일본 사케 애호가들의 진짜 이야기', mood: '평가', items: '인기 술', get: '구하기 쉬운 정도', how: '추천하는 마시는 법',
+    m: '일본 최대 익명 게시판 5ch의 사케 스레드에서 이 양조장의 술을 언급한 글 {n}건({a}~{b})을 읽고 요점을 정리했습니다. 글을 그대로 옮기지 않았습니다. 취향은 사람마다 다릅니다.' },
+  zh: { t: '酒客真心話', s: '日本清酒愛好者的真實評價', mood: '大家怎麼說', items: '人氣酒款', get: '好不好買', how: '推薦喝法',
+    m: '我們閱讀了日本最大匿名論壇5ch清酒討論串中提到這家酒造的{n}則留言({a}～{b})，整理出重點。未直接轉載留言。口味因人而異。' },
+};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function ym(s) {
+  const [y, m] = (s || '').split('-').map(Number);
+  if (!y || !m) return s || '';
+  return state.lang === 'en' ? MON[m - 1] + ' ' + y : state.lang === 'ko' ? y + '년 ' + m + '월' : y + '年' + m + '月';
+}
+function honneBox(o) {
+  const L = HN[state.lang] || HN.ja;
+  const rows = ['mood', 'items', 'get', 'how'].map(f => [L[f], pick(o[f])]).filter(r => r[1]);
+  if (!rows.length) return h('span');
+  return h('div', { class: 'xbox hnbox' },
+    h('b', {}, '🍶 ' + L.t),
+    h('p', { class: 'meta hnsub' }, L.s),
+    h('dl', {}, rows.map(r => [h('dt', {}, r[0]), h('dd', {}, r[1])]).flat()),
+    h('p', { class: 'meta' }, L.m.replace('{n}', o.n).replace('{a}', ym(o.from)).replace('{b}', ym(o.to))));
+}
 function detail(ctx, d) {
   const root = h('div', { class: 'detail' });
   if (!d) return root;
@@ -192,6 +219,7 @@ function detail(ctx, d) {
   if (d.t === 's' && d.la != null) root.append(h('div', { class: 'tags' }, h('span', { class: 'tag' }, t('loc.est'))));
   root.append(h('p', { class: 'meta' }, t('check')));
   if (d.a) root.append(h('p', { class: 'meta' }, d.a));
+  if (d.hn) root.append(honneBox(d.hn));
   if (d.x) root.append(extraBox(d.x));
   const q = d.t === 's' ? encodeURIComponent(d.c + ' ' + d.p) : d.la != null ? d.la + ',' + d.lo : '';
   root.append(h('div', { class: 'acts' },

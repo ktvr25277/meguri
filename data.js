@@ -22,13 +22,16 @@ export async function loadAll() {
     fetch('seed_awards.json?v=' + VER).then(r => r.ok ? r.json() : []).catch(() => []),
     fetch('news.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : []).catch(() => []),
     fetch('extra.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch('honne.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
-  const extra = rest.pop(), news = rest.pop(), seed = rest.pop(), works = rest.pop(), rank = rest.pop();
+  const honne = rest.pop(), extra = rest.pop(), news = rest.pop(), seed = rest.pop(), works = rest.pop(), rank = rest.pop();
   const items = [];
   TYPES.forEach((ty, i) => rest[i].forEach(d => { d.t = ty.t; if (d.la) { d.X = d.lo; d.Y = -mer(d.la); } items.push(d); }));
   const byKey = new Map(items.map(d => [d.k, d]));
   (Array.isArray(seed) ? seed : []).forEach(o => { const d = byKey.get(o.k); if (d) d.aw = o; });
   (Array.isArray(extra) ? extra : []).forEach(o => { const d = byKey.get(o.k); if (d && !o.miss) d.x = o; });
+  // 呑んべぇの本音(honne.json)。掲示板の書き込みを読んでまとめた要点
+  (Array.isArray(honne) ? honne : []).forEach(o => [o.k, ...(o.also || [])].forEach(k => { const d = byKey.get(k); if (d) d.hn = o; }));
   return { land, items, byKey, rank, works, seed: Array.isArray(seed) ? seed : [], news: Array.isArray(news) ? news : [] };
 }
 

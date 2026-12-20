@@ -1,0 +1,98 @@
+[
+{
+"k": "s76",
+"n": 221,
+"from": "2026-02",
+"to": "2026-12",
+"ck": "2026-12-20",
+"mood": {
+"ja": "熱心なファンが飛び抜けて多い蔵。ただ酸味がはっきりしていて、「酸っぱいだけ」と言う人もいます。地元の秋田でも苦手な人がいるほど、好き嫌いが分かれます。話題の量は一番ですが、味の話より「好きか嫌いか」の言い合いになりがちです。",
+"en": "No brewery has a more devoted following, but its sharp acidity splits opinion. Some call it simply sour, and even people in its home prefecture of Akita say it isn't for everyone. It is the most talked-about name by far, though the talk is often more about love-it-or-hate-it than about flavor.",
+"ko": "열성 팬이 압도적으로 많은 양조장입니다. 다만 산미가 뚜렷해서 \"시기만 하다\"는 사람도 있습니다. 고향인 아키타에서도 못 마시는 사람이 있을 만큼 호불호가 갈립니다. 화제의 양은 단연 1위지만, 맛 이야기보다 좋다·싫다 논쟁이 되기 쉽습니다.",
+"zh": "狂熱粉絲多到無人能比的酒造。不過酸味鮮明，也有人說「只是酸而已」。連故鄉秋田都有人喝不慣，喜好非常兩極。討論量遙遙領先，但比起味道，更常變成「愛或不愛」的爭論。"
+},
+"items": {
+"ja": "定番の「No.6」、とくに冬の生酒。カラーズシリーズの「コスモス」や「エクリュ」。冬のにごり酒や、お正月向けの限定ボトル。仕込みに木桶を使うこだわりもよく話題になります。",
+"en": "The signature No.6, especially the winter unpasteurized release; Colors series bottles such as Cosmos and Ecru; the winter nigori (cloudy sake) and New Year limited bottles. Its use of wooden vats in brewing is a frequent topic too.",
+"ko": "대표작 'No.6', 특히 겨울에 나오는 생주. 컬러즈 시리즈의 '코스모스'와 '에크뤼'. 겨울 니고리(탁한 사케)와 설날 한정 병. 나무통으로 빚는 고집도 자주 화제가 됩니다.",
+"zh": "招牌「No.6」，尤其是冬季的生酒；Colors系列的「Cosmos」「Ecru」；冬季濁酒與新年限定酒款。堅持用木桶釀造也常被拿出來討論。"
+},
+"get": {
+"ja": "手に入りにくい酒です。正規の取扱店で会員になれば定価で買えますが、転売サイトでは高値がつきます。十四代や而今よりは見つけやすく、居酒屋で飲むのが現実的、という声が多いです。",
+"en": "Hard to buy. Members of authorized liquor shops can get it at list price, but resale sites charge a premium. Fans say it is easier to find than Juyondai or Jikon, and that ordering it at an izakaya is the realistic option.",
+"ko": "구하기 어려운 술입니다. 정규 취급점의 회원이 되면 정가로 살 수 있지만, 되팔기 사이트에서는 비싸게 거래됩니다. 주욘다이나 지콘보다는 찾기 쉽고, 이자카야에서 마시는 게 현실적이라는 의견이 많습니다.",
+"zh": "不容易買到。成為正規經銷酒舖的會員就能以定價購買，但轉賣網站價格偏高。大家說比十四代、而今好找，在居酒屋點來喝最實際。"
+},
+"how": {
+"ja": "よく冷やして、フレッシュなうちに。開けた翌日には味がだれる、という声があるので、開けたら早めに飲み切るのがおすすめです。",
+"en": "Well chilled and fresh. Several drinkers say it goes flat by the day after opening, so finish the bottle soon.",
+"ko": "차갑게 해서 신선할 때 마시세요. 개봉 다음 날이면 맛이 풀어진다는 의견이 있어, 열면 빨리 비우는 것을 추천합니다.",
+"zh": "冰鎮後趁新鮮喝。有人說開瓶隔天味道就變鬆散，開了最好早點喝完。"
+}
+},
+{
+"k": "s381",
+"n": 23,
+"from": "2026-02",
+"to": "2026-12",
+"ck": "2026-12-20",
+"mood": {
+"ja": "「値段のわりにおいしい」で意見がほぼ一致しています。透明感があって後味がすっきり。スーパーで千円ちょっとの純米を試した人も、十分おいしいと報告していました。「安い酒を飲む人の銘柄」とからかう人はいても、味をけなす声は見当たりません。",
+"en": "Near-unanimous verdict: great for the price. Clean, clear, with a crisp finish. One drinker tried the supermarket junmai at just over ¥1,000 and reported it was genuinely good. A few tease it as a budget drinker's brand, but no one knocks the taste.",
+"ko": "\"가격 대비 맛있다\"는 데 의견이 거의 일치합니다. 투명감이 있고 뒷맛이 깔끔합니다. 슈퍼에서 1,000엔 남짓한 준마이를 마셔 본 사람도 충분히 맛있다고 했습니다. \"싼 술 마시는 사람의 술\"이라고 놀리는 사람은 있어도 맛을 깎아내리는 의견은 없습니다.",
+"zh": "「以價格來說很好喝」幾乎是共識。清透、尾韻俐落。有人特地買了超市一千多日圓的純米來試，結果也說很好喝。雖然有人調侃是「喝便宜酒的人的牌子」，卻沒人批評味道。"
+},
+"items": {
+"ja": "搾ったまま加水もろ過もしない生原酒、秋に出る新嘗祭の薄にごり、新酒の一番しぼり。上位品の「甲斐駒」や、スパークリング日本酒の名前も挙がります。",
+"en": "The undiluted, unfiltered nama genshu straight from the press; the lightly cloudy autumn Niinamesai release; and the first-press new sake. The premium Kaikoma and the sparkling sakes also get mentions.",
+"ko": "짜낸 그대로 물을 타지도 거르지도 않은 생원주, 가을에 나오는 니이나메사이 우스니고리(살짝 탁한 술), 햇술 '이치반시보리'. 상위 제품 '가이코마'와 스파클링 사케도 언급됩니다.",
+"zh": "榨好後不加水、不過濾的生原酒；秋天推出的新嘗祭薄濁酒；新酒「一番榨」。高階的「甲斐駒」和氣泡清酒也常被提到。"
+},
+"get": {
+"ja": "手に入りやすい酒です。スーパーにも並び、値上げ後もまだ安い。家で飲む酒として頼りにされています。",
+"en": "Easy to find, even in supermarkets, and still cheap after recent price rises. A trusted bottle for drinking at home.",
+"ko": "구하기 쉬운 술입니다. 슈퍼에도 있고, 가격 인상 후에도 여전히 저렴합니다. 집에서 마시는 술로 신뢰받고 있습니다.",
+"zh": "很好買，超市就有，漲價後依然便宜。是大家在家喝酒時的可靠選擇。"
+},
+"how": {
+"ja": "食事と一緒に。どんな料理でも邪魔しない軽さが評価されています。",
+"en": "With food. Drinkers praise how lightly it sits alongside almost any dish.",
+"ko": "식사와 함께. 어떤 요리와도 부딪치지 않는 가벼움이 높이 평가받습니다.",
+"zh": "搭配餐點。大家最欣賞它輕盈、不搶任何料理風頭。"
+},
+"also": [
+"s1546"
+]
+},
+{
+"k": "s273",
+"n": 42,
+"from": "2026-02",
+"to": "2026-12",
+"ck": "2026-12-20",
+"mood": {
+"ja": "居酒屋の定番として信頼されている酒です。「外れはないが大当たりもない」という辛めの声や、昔の純米吟醸のほうがよかったという声もあります。それでも、これだけの量を造りながら質を保っている点は素直に評価されています。",
+"en": "Trusted as an izakaya standard. Some say it never disappoints but never surprises, and a few miss how the junmai ginjo used to taste. Still, drinkers give it real credit for keeping quality steady at such large volumes.",
+"ko": "이자카야의 단골 술로 신뢰받고 있습니다. \"꽝은 없지만 대박도 없다\"는 박한 평가나, 예전 준마이긴조가 더 좋았다는 의견도 있습니다. 그래도 이만큼 많이 빚으면서 품질을 지키는 점은 솔직하게 인정받습니다.",
+"zh": "居酒屋常備款，深受信賴。也有人說「不會踩雷，但也不會驚豔」，或懷念以前的純米吟釀。即便如此，產量這麼大還能維持品質，這點大家都給予肯定。"
+},
+"items": {
+"ja": "圧倒的に特別本醸造（通称「特本」）。安い普通酒にも根強いファンがいます。特にほめられているのは、雪室で3年寝かせたものと、冬のしぼりたて原酒「越後で候」です。",
+"en": "Above all the Tokubetsu Honjozo, nicknamed tokuhon. The everyday futsu-shu has loyal fans too. Standouts: the version aged three years in a snow storehouse, and the winter fresh-pressed genshu Echigo de Soro.",
+"ko": "압도적으로 도쿠베쓰 혼조조(통칭 '도쿠혼'). 저렴한 보통주에도 꾸준한 팬이 있습니다. 특히 칭찬받는 것은 눈 창고에서 3년 숙성한 술과, 겨울 갓 짜낸 원주 '에치고데 소로'입니다.",
+"zh": "最受歡迎的絕對是特別本釀造（俗稱「特本」），平價的普通酒也有死忠粉。特別受好評的是在雪室熟成三年的酒款，以及冬季現榨原酒「越後で候」。"
+},
+"get": {
+"ja": "とても手に入りやすい酒です。スーパーやセブン-イレブンにも置いてあり、出張先のホテルで飲むという人もいます。",
+"en": "Very easy to find, from supermarkets to 7-Eleven. Some drinkers grab one for the hotel room on business trips.",
+"ko": "아주 구하기 쉬운 술입니다. 슈퍼나 세븐일레븐에도 있어, 출장지 호텔에서 마신다는 사람도 있습니다.",
+"zh": "非常好買，超市和7-Eleven都有，也有人出差時買回飯店房間喝。"
+},
+"how": {
+"ja": "燗酒が人気です。特別本醸造の燗が定番で、普通酒を電子レンジで温める人も。大晦日やお正月に駅伝を見ながら、という声もよく出ます。しぼりたて原酒は牡蠣に合わせたという人がいました。",
+"en": "Warm. Heated tokuhon is the classic, and some simply microwave the futsu-shu. Many make it their New Year's Eve and New Year relay-race-watching drink. One fan paired the fresh-pressed genshu with oysters.",
+"ko": "데운 술(간자케)이 인기입니다. 도쿠혼을 데워 마시는 게 정석이고, 보통주를 전자레인지로 데우는 사람도 있습니다. 섣달그믐이나 설날에 역전 마라톤을 보며 마신다는 의견도 자주 나옵니다. 갓 짜낸 원주는 굴과 곁들였다는 사람이 있었습니다.",
+"zh": "溫熱喝最受歡迎。溫熱的特本是經典喝法，也有人直接用微波爐加熱普通酒。很多人在除夕和新年邊看驛傳接力賽邊喝。也有人拿現榨原酒配牡蠣。"
+}
+}
+]

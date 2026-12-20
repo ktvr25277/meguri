@@ -439,3 +439,10 @@ body{line-break:strict;word-break:auto-phrase}
 .xbox dt{color:var(--muted,#667);font-size:.85em}
 .xbox dd{margin:0}
 .xbox p{margin:.4rem 0 0}
+/* 呑んべぇの本音 */
+.hnbox{border-color:var(--amber,#e0a030);border-left-width:4px}
+.hnbox>b{margin-bottom:0}
+.hnbox .hnsub{margin:.1rem 0 .4rem}
+.hnbox dl{grid-template-columns:1fr;gap:0}
+.hnbox dt{margin-top:.5rem;font-weight:700;color:var(--hero)}
+.hnbox dd{line-height:1.65}
