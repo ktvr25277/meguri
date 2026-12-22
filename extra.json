@@ -2471,5 +2471,212 @@
   "k": "大阪|株式会社JCTNBAK|BAK",
   "miss": 1,
   "ck": "2026-12-21"
+ },
+ {
+  "k": "s546",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s547",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s548",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s552",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s554",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s555",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s556",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s559",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s560",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s562",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s563",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s564",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s565",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s567",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s571",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|（株）三田屋|揮八郎ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|小西酒造（株）長寿蔵|KONISHI ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|（株）ニューミュンヘン|大使館ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|（有）山本屋|城崎ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|ユーアールエー（株）|あわぢビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|（有）アイエヌインターナショナル|六甲ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|明石ブルワリー（株）|明石ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|出石城山ビール（株）|出石城山ビール",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|Yama－Dream（株）|丹波篠山ジグザグブルワリー",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "兵庫|（株）スターボード|スターボードブルーイング",
+  "miss": 1,
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s568",
+  "site": "https://shushinkan.co.jp/",
+  "est": 1751,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "灘五郷の東灘区にある蔵元。醸造棟4棟に売店・レストラン・ホールを備え、見学と試飲、年1回の蔵開きを行う。地産地消の姿勢が特徴。",
+  "note_en": "Higashinada, Kobe brewery with four brewhouses, shop, restaurant and hall. Guided tours with tasting; annual open event.",
+  "src": [
+   "https://shushinkan.co.jp/common/pdf/csr/csr-en.pdf"
+  ],
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s569",
+  "site": "https://www.kamimusubi.co.jp/",
+  "est": 1893,
+  "tour": "res",
+  "langs": [
+   "ja"
+  ],
+  "note": "加東市の蔵。蔵見学は1月中旬〜3月初旬のみで事前連絡が必要。社名は社の傍らの二本の樫が一本に見えた故事に由来し、2月に新酒の宴を開く。",
+  "note_en": "Kato City brewery. Tours only mid-Jan to early Mar, advance contact required. Name comes from two oak trees that looked like one.",
+  "src": [
+   "https://www.kamimusubi.co.jp/company/com.htm"
+  ],
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s572",
+  "site": "https://www.hakushika.co.jp/",
+  "est": 1662,
+  "langs": [
+   "ja",
+   "en",
+   "zh",
+   "ko"
+  ],
+  "note": "西宮市に本社を置く灘五郷・西宮郷の老舗。「黒松白鹿」を主力に、清酒のほか焼酎やリキュール、酒粕、甘酒なども手がける。",
+  "note_en": "Long-established Nishinomiya (Nada) brewer behind Kuromatsu Hakushika; also makes shochu, liqueurs, sake lees and amazake.",
+  "src": [
+   "https://www.hakushika.co.jp/company/about.php"
+  ],
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s573",
+  "site": "https://www.fukunishiki.co.jp/",
+  "est": 1839,
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "加西市の蔵。1992年から全量純米、1996年から地元産米のみの地米酒に。直営店「ふく蔵」を持ち、2014年に新ブランド「純青」を始めた。",
+  "note_en": "Kasai City brewery. All junmai since 1992, local rice only since 1996. Runs the Fukukura shop; launched the Junsei brand in 2014.",
+  "src": [
+   "https://www.fukunishiki.co.jp/about.html",
+   "https://www.en.fukunishiki.co.jp/company.html"
+  ],
+  "ck": "2026-12-22"
+ },
+ {
+  "k": "s574",
+  "site": "https://www.hakutsuru.co.jp/",
+  "est": 1743,
+  "tour": "yes",
+  "langs": [
+   "ja",
+   "en",
+   "zh",
+   "ko"
+  ],
+  "note": "神戸市東灘区の灘の大手。大正初期築の旧本店壱号蔵を資料館として公開し、昔の酒造りを人形で再現。年に一度、酒蔵開放も実施。",
+  "note_en": "Major Nada brewer in Kobe. Its early-Taisho brewery building is open as a museum with life-size figures showing traditional sake making.",
+  "src": [
+   "https://www.hakutsuru.co.jp/corporate/gaiyo.html",
+   "https://www.hakutsuru.co.jp/community/shiryo/about/"
+  ],
+  "ck": "2026-12-22"
  }
 ]
