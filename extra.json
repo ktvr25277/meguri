@@ -2678,5 +2678,345 @@
    "https://www.hakutsuru.co.jp/community/shiryo/about/"
   ],
   "ck": "2026-12-22"
+ },
+ {
+  "k": "s581",
+  "site": "https://www.kitamurasyuzou.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "吉野町の蔵。新酒鑑評会で金賞を受けた酒を販売している。",
+  "src": [
+   "https://www.kitamurasyuzou.co.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s584",
+  "site": "https://miyokiku.com/",
+  "est": 1718,
+  "langs": [
+   "ja"
+  ],
+  "note": "橿原市で享保3年に創業した蔵。「御代菊」など大和の酒を造る。",
+  "src": [
+   "https://miyokiku.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s585",
+  "site": "https://www.hyakurakumon-sake.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "御所市の蔵。「百楽門」を醸し、どぶろくや純米大吟醸などを揃える。",
+  "src": [
+   "https://www.hyakurakumon-sake.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s586",
+  "site": "https://www.kankiko.jp/",
+  "est": 1830,
+  "langs": [
+   "ja"
+  ],
+  "note": "天保元年創業。清酒「歓喜光」が国内外の品評会で受賞を重ねている。",
+  "src": [
+   "https://www.kankiko.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s587",
+  "miss": 1,
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s589",
+  "site": "https://yucho-sake.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "御所市の蔵。「風の森」など蔵ごとに異なる酒造りを掲げ、クラフトジンも手がける。",
+  "src": [
+   "https://yucho-sake.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s590",
+  "site": "https://www.hanatomoe.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "吉野の蔵。蔵つき酵母と地元米で、酸とうまみが響き合う「花巴」を醸す。",
+  "src": [
+   "https://www.hanatomoe.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s592",
+  "site": "https://www.nara-toyosawa.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "手造りにこだわる蔵。「豊祝」「無上盃」などを蔵から直送で販売する。",
+  "src": [
+   "https://www.nara-toyosawa.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s594",
+  "site": "https://www.choryo.jp/",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "広陵町の蔵。日本酒とクラフトビールを造り、「ブリューパーク」を営業している。",
+  "src": [
+   "https://www.choryo.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s596",
+  "site": "https://chiyoshuzo.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "御所市の小さな蔵。純米酒にこだわり「篠峯」「櫛羅」を醸し、直営店もある。",
+  "src": [
+   "https://chiyoshuzo.co.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s597",
+  "site": "https://www.kitaoka-honten.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "吉野の蔵元。商標「八咫烏」は神武伝説にちなみ、本社直売所で試飲ができる。",
+  "note_en": "Yoshino, Nara brewer whose Yatagarasu brand draws on the Emperor Jinmu legend; tastings at the head-office shop.",
+  "src": [
+   "https://www.kitaoka-honten.com/feature/CompanyProfile"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s598",
+  "site": "https://www.umenoyado.com/",
+  "est": 1893,
+  "langs": [
+   "ja",
+   "en",
+   "zh"
+  ],
+  "note": "葛城市の蔵元。日本酒に加え梅酒などリキュールも手がけ、直営店や梅の体験施設を案内している。",
+  "src": [
+   "https://www.umenoyado.com/company/outline/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s599",
+  "site": "https://kinko-ookura.com/",
+  "est": 1896,
+  "langs": [
+   "ja"
+  ],
+  "note": "ほぼ全量を山廃酒母で仕込む蔵。自家栽培米を使い、水もと仕込みの濁酒も造る。",
+  "src": [
+   "https://kinko-ookura.com/kura/index.html"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s600",
+  "site": "https://imanishisyuzou.com/",
+  "est": 1660,
+  "langs": [
+   "ja"
+  ],
+  "note": "桜井市三輪の蔵。三輪山の伏流水を使い、「三輪を飲む」を掲げて酒を造る。",
+  "src": [
+   "https://imanishisyuzou.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s601",
+  "site": "https://www.harushika.com/",
+  "est": 1884,
+  "langs": [
+   "ja"
+  ],
+  "note": "奈良市の酒蔵。南部杜氏が醸し、新酒鑑評会の金賞歴があり、蔵ショップも運営する。",
+  "src": [
+   "https://www.harushika.com/fs/harushika/c/company/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s868",
+  "miss": 1,
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s882",
+  "site": "https://kubohonke.com/",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "宇陀市の蔵。生酛造りと長期熟成が持ち味で、酒蔵カフェも運営する。",
+  "src": [
+   "https://kubohonke.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s981",
+  "site": "https://www.sake-asaka.co.jp/",
+  "est": 1853,
+  "langs": [
+   "ja"
+  ],
+  "note": "大和郡山の蔵。現在は城下町の小さな醸造所で、酒造りの体験ができる。",
+  "src": [
+   "https://www.sake-asaka.co.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "s1018",
+  "miss": 1,
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|（財）曽爾村観光振興公社|曽爾高原ビール",
+  "site": "https://soni-kogen.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "曽爾高原の温泉・キャンプ場を運営する施設の公式サイト。ビールは食事のページで案内。",
+  "src": [
+   "https://soni-kogen.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|ゴールデンラビットビール|ゴールデンラビットビール",
+  "site": "https://www.goldenrabbitbeer.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "ならまちのタップルームの下で醸造。奈良の素材を使い、レコード音楽と楽しむ。",
+  "src": [
+   "https://www.goldenrabbitbeer.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|まほろのディアブルーイング（株）|なら麦酒",
+  "site": "https://narabeer.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "ならまちの醸造所。店内でできたてのビールを味わえる。",
+  "src": [
+   "https://narabeer.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|奈良醸造（株）|",
+  "site": "https://narabrewing.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "奈良市のクラフトビール醸造所。本とビールのイベントなどにも参加している。",
+  "src": [
+   "https://narabrewing.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|（株）近鉄リテーリング|大和醸造",
+  "site": "https://yamato-brewery.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "奈良市のクラフトビール店。毎月のように限定醸造ビールを出している。",
+  "src": [
+   "https://yamato-brewery.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|奥大和BREWING|奥大和ビール",
+  "site": "https://okuyamato-beer.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "スパイスやハーブを使った、ハーバルなクラフトビールを造る。",
+  "src": [
+   "https://okuyamato-beer.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|長龍酒造|CHORYO",
+  "site": "https://www.choryo.jp/",
+  "langs": [
+   "ja",
+   "en"
+  ],
+  "note": "長龍酒造のビール部門。日本酒とあわせて「ブリューパーク」で楽しめる。",
+  "src": [
+   "https://www.choryo.jp/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|有限会社銭谷小角堂|洞川温泉醸造所",
+  "site": "https://yama-beer.com/",
+  "langs": [
+   "ja"
+  ],
+  "note": "洞川温泉街の小さな醸造所。名水「ごろごろ水」で仕込み、タップルームで飲める。",
+  "src": [
+   "https://yama-beer.com/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|FARMENTRY|",
+  "site": "https://www.farmentry.net/",
+  "langs": [
+   "ja"
+  ],
+  "note": "橿原市の醸造所。ボトルショップを営業し、ギフトセットも販売する。",
+  "src": [
+   "https://www.farmentry.net/"
+  ],
+  "ck": "2026-12-23"
+ },
+ {
+  "k": "奈良|株式会社パル|KITO SHIMOICHI BREWING",
+  "site": "https://kito-shimoichi.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "旧小学校を改装した複合施設の中の醸造所。レストランでクラフトビールを出す。",
+  "src": [
+   "https://kito-shimoichi.jp/"
+  ],
+  "ck": "2026-12-23"
  }
 ]
