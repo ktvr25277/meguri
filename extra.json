@@ -3018,5 +3018,70 @@
    "https://kito-shimoichi.jp/"
   ],
   "ck": "2026-12-23"
+ },
+ {
+  "k": "s604",
+  "site": "https://www.heiwashuzou.co.jp/",
+  "est": 1928,
+  "langs": [
+   "ja"
+  ],
+  "note": "「紀土」「鶴梅」「平和クラフト」を造る蔵。蔵人が田植えから稲刈りまで手がけ、直営店で試飲もできる。",
+  "note_en": "Maker of Kid sake, Tsuruume plum wine and Heiwa Craft beer; its brewers also grow rice, and its own shops offer tastings.",
+  "src": [
+   "https://www.heiwashuzou.co.jp/"
+  ],
+  "ck": "2026-12-24"
+ },
+ {
+  "k": "s603",
+  "site": "https://sekaiitto.co.jp/",
+  "est": 1884,
+  "langs": [
+   "ja"
+  ],
+  "note": "博物学者・南方熊楠の生家として知られる和歌山市の蔵。「南方」「熊楠」「イチ」などの銘柄を醸す。",
+  "note_en": "Wakayama City brewery founded in 1884, linked to naturalist Minakata Kumagusu; brands include Minakata, Kumagusu and Ichi.",
+  "src": [
+   "https://sekaiitto.co.jp/about/"
+  ],
+  "ck": "2026-12-24"
+ },
+ {
+  "k": "s602",
+  "site": "https://ozakisyuzou.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "熊野三山地域で唯一の蔵元。熊野川の伏流水を使い、昔ながらの手造りで「太平洋」などを醸す。",
+  "note_en": "The only brewery in the Kumano Sanzan area; brews Taiheiyo and others by hand with Kumano River groundwater.",
+  "src": [
+   "https://ozakisyuzou.jp/ozaki/"
+  ],
+  "ck": "2026-12-24"
+ },
+ {
+  "k": "s608",
+  "site": "https://kuroushi.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "純米酒「黒牛」を中心に、大吟醸「一掴」、「菊御代」などを造る蔵。",
+  "src": [
+   "https://kuroushi.co.jp/"
+  ],
+  "ck": "2026-12-24"
+ },
+ {
+  "k": "和歌山|平和酒造（株）|HEIWA CRAFT",
+  "site": "https://www.heiwashuzou.co.jp/",
+  "langs": [
+   "ja"
+  ],
+  "note": "日本酒蔵の低温発酵の技術と高野山の伏流水で造るクラフトビール。柚子や山椒を使った品もある。",
+  "src": [
+   "https://www.heiwashuzou.co.jp/"
+  ],
+  "ck": "2026-12-24"
  }
 ]
